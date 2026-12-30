@@ -134,10 +134,18 @@ class ColabDiffusersBackend:
         self.kind = "colab_sdxl"
 
     def remove_background(self, im: Image.Image) -> Image.Image:
-        """Use BiRefNet if available, else rembg with edge cleanup."""
+        """Use cached rembg ONNX session with alpha matting and edge cleanup."""
         try:
-            from rembg import remove
-            out = remove(im.convert("RGBA"), alpha_matting=True, alpha_matting_foreground_threshold=240, alpha_matting_background_threshold=12)
+            from rembg import new_session, remove
+            if self.bg_remover is None:
+                self.bg_remover = new_session()
+            out = remove(
+                im.convert("RGBA"),
+                session=self.bg_remover,
+                alpha_matting=True,
+                alpha_matting_foreground_threshold=240,
+                alpha_matting_background_threshold=12,
+            )
             return clean_alpha_edges(out)
         except Exception:
             # White-background chroma-key fallback
