@@ -27,7 +27,7 @@ def main():
     # 1. Core directory structure
     req_files = [
         "AGENT_MASTER_PROMPT.md", "README.md", ".gitignore", "requirements.txt",
-        "configs/story_config.json", "configs/character_rig_schema.json", "configs/asset_catalog.json",
+        "configs/story_config.json", "configs/episode_01_story.json", "configs/character_rig_schema.json", "configs/asset_catalog.json", "assets/overlays/train_window_frame.png",
         "assets/asset_manifest.json", "assets/atlases/atlas_raju_motion.png", "assets/atlases/atlas_raju_motion.json",
         "notebooks/Colab_2D_Cartoon_Studio.ipynb",
         "src/tts_chatterbox_hindi.py", "src/audio_master.py", "src/animate_2d_studio.py",

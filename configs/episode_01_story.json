@@ -1,0 +1,426 @@
+{
+  "project_name": "chandpur_ghantaghar_sunhari_chabi",
+  "language": "hi",
+  "aspect_ratio": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "anti_reused_content": {
+    "episode_id": "ep_001_clocktower_mystery",
+    "outfit_palette_shift": "emerald_village",
+    "unique_opening_hook": true,
+    "unique_ending_beat": true,
+    "script_adaptation_rule": "100_percent_original_mystery_adventure"
+  },
+  "characters": {
+    "raju": {
+      "atlas_id": "atlas_raju_motion",
+      "image": "assets/characters/char_raju_front.png",
+      "voice_ref": "assets/voices/raju_ref.wav",
+      "cfg_weight": 0.35,
+      "exaggeration": 0.62
+    },
+    "meera": {
+      "atlas_id": "atlas_meera_motion",
+      "image": "assets/characters/char_meera_front.png",
+      "voice_ref": "assets/voices/meera_ref.wav",
+      "cfg_weight": 0.35,
+      "exaggeration": 0.64
+    },
+    "seth": {
+      "atlas_id": "atlas_seth_motion",
+      "image": "assets/characters/char_seth_front.png",
+      "voice_ref": "assets/voices/seth_ref.wav",
+      "cfg_weight": 0.32,
+      "exaggeration": 0.72
+    },
+    "sarpanch": {
+      "atlas_id": "atlas_elder_talk",
+      "asset_id": "male_sarpanch_elder",
+      "image": "assets/characters/char_seth_front.png",
+      "voice_ref": "assets/voices/sarpanch_ref.wav",
+      "cfg_weight": 0.38,
+      "exaggeration": 0.56
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "background": "assets/backgrounds/bg_village_morning.png",
+      "mood": "mystery_hook",
+      "camera": {
+        "zoom_start": 1.0,
+        "zoom_end": 1.08,
+        "pan_x": 0.02
+      },
+      "actors": [
+        {
+          "id": "raju",
+          "x": 0.34,
+          "y": 0.94,
+          "scale": 0.62,
+          "facing": "right",
+          "walk_in": true
+        },
+        {
+          "id": "sarpanch",
+          "x": 0.68,
+          "y": 0.94,
+          "scale": 0.63,
+          "facing": "left"
+        }
+      ],
+      "props": [
+        {
+          "image": "assets/props/prop_magic_pot.png",
+          "x": 0.51,
+          "y": 0.92,
+          "scale": 0.22
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "अस्सी साल में पहली बार, सुबह ठीक छह बजे चाँदपुर का पुराना घंटाघर अचानक खामोश हो गया! पूरे गाँव की सिंचाई नहर का पानी भी देखते ही देखते सूखने लगा।"
+        },
+        {
+          "speaker": "raju",
+          "reaction_speaker": "sarpanch",
+          "reaction_emotion": "shocked",
+          "text": "अरे बापू! यह तो अजीब बात है। कल रात तक तो घंटाघर की घड़ी बिल्कुल ठीक चल रही थी, फिर आज सुबह यह सुई बारह पर कैसे रुक गई?"
+        },
+        {
+          "speaker": "sarpanch",
+          "reaction_speaker": "raju",
+          "reaction_emotion": "sad",
+          "text": "राजू बेटा, मेरे दादाजी कहा करते थे कि जिस दिन इस घड़ी के पीछे का सुनहरा ताला बंद होगा, उस दिन पहाड़ से आने वाली नहर भी थम जाएगी।"
+        },
+        {
+          "speaker": "narrator",
+          "effect": "reverb",
+          "text": "तभी घड़ी के भीतर से एक गूँजती हुई रहस्यमयी आवाज़ आई — जो सच्चे मन से आधी रात तक सुनहरी चाबी पहाड़ से लौटाएगा, वही चाँदपुर को बचा पाएगा।"
+        }
+      ]
+    },
+    {
+      "id": "scene_02",
+      "background": "assets/backgrounds/bg_cozy_house_interior.png",
+      "mood": "warm_discovery",
+      "camera": {
+        "zoom_start": 1.02,
+        "zoom_end": 1.07,
+        "pan_x": -0.02
+      },
+      "actors": [
+        {
+          "id": "raju",
+          "x": 0.32,
+          "y": 0.95,
+          "scale": 0.65,
+          "facing": "right"
+        },
+        {
+          "id": "meera",
+          "x": 0.68,
+          "y": 0.95,
+          "scale": 0.63,
+          "facing": "left"
+        }
+      ],
+      "props": [
+        {
+          "asset_id": "prop_brass_lantern",
+          "image": "assets/props/prop_magic_pot.png",
+          "x": 0.5,
+          "y": 0.91,
+          "scale": 0.21
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "meera",
+          "reaction_speaker": "raju",
+          "reaction_emotion": "happy",
+          "text": "राजू, ज़रा यह पीतल की पुरानी लालटेन और मटके पर बना नक्शा देखो! मुझे स्कूल के पुराने बक्से में गाँव के संस्थापक की डायरी मिली है।"
+        },
+        {
+          "speaker": "raju",
+          "reaction_speaker": "meera",
+          "reaction_emotion": "shocked",
+          "text": "वाह मीरा! इसमें तो साफ लिखा है कि नहर का जल-द्वार नीलगिरि घाटी के पुराने पत्थर के नीचे है। पर वहाँ रात की आख़िरी रेलगाड़ी से ही पहुँचा जा सकता है।"
+        },
+        {
+          "speaker": "meera",
+          "reaction_speaker": "raju",
+          "reaction_emotion": "happy",
+          "text": "तो फिर देर किस बात की! अगर हम शाम की गाड़ी से अभी निकलें, तो आधी रात से पहले चाबी लेकर लौट सकते हैं। चलो अपना थैला उठाओ।"
+        },
+        {
+          "speaker": "narrator",
+          "text": "लेकिन उन दोनों को अंदाज़ा नहीं था कि खिड़की के बाहर खड़े सेठ दीनानाथ ने उनकी सारी बातें सुन ली थीं, और उनके मन में लालच जाग उठा था।"
+        }
+      ]
+    },
+    {
+      "id": "scene_03",
+      "background": "assets/backgrounds/bg_village_morning.png",
+      "mood": "night_train_journey",
+      "parallax_layers": [
+        {
+          "asset_id": "bg_starry_night_valley",
+          "image": "assets/backgrounds/bg_evening_panchayat.png",
+          "scroll_speed_x": -0.2,
+          "y": 0.0,
+          "scale_h": 1.0,
+          "motion_blur": 5
+        }
+      ],
+      "foreground_overlay": "assets/overlays/train_window_frame.png",
+      "camera": {
+        "zoom_start": 1.0,
+        "zoom_end": 1.06,
+        "pan_x": 0.01
+      },
+      "actors": [
+        {
+          "id": "raju",
+          "x": 0.28,
+          "y": 0.94,
+          "scale": 0.62,
+          "facing": "right",
+          "sitting": true
+        },
+        {
+          "id": "meera",
+          "x": 0.72,
+          "y": 0.94,
+          "scale": 0.6,
+          "facing": "left",
+          "sitting": true
+        }
+      ],
+      "props": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "शाम ढलते ही चाँदपुर की छोटी पहाड़ी रेलगाड़ी छुक-छुक करती हुई घने जंगलों और चाँदनी घाटियों के बीच से तेज़ी से आगे बढ़ने लगी।"
+        },
+        {
+          "speaker": "raju",
+          "reaction_speaker": "meera",
+          "reaction_emotion": "eyes_closed",
+          "text": "मीरा, खिड़की के बाहर देखो! पहाड़ों पर कोहरा कितना घना होता जा रहा है। मुझे थोड़ा डर भी लग रहा है कि कहीं हम रास्ता न भटक जाएँ।"
+        },
+        {
+          "speaker": "meera",
+          "reaction_speaker": "raju",
+          "reaction_emotion": "happy",
+          "text": "हिम्मत रखो राजू! जब इरादा पूरे गाँव की भलाई का हो, तो अँधेरे में भी रास्ता अपने आप चमक उठता है। बस नक्शे वाली लालटेन संभाल कर रखना।"
+        },
+        {
+          "speaker": "seth",
+          "reaction_speaker": "raju",
+          "reaction_emotion": "shocked",
+          "text": "अरे राजू और मीरा, तुम दोनों भी इस रात की गाड़ी में? भला इस सुनसान जंगल में इतनी रात गए किस ख़ज़ाने की तलाश में जा रहे हो?"
+        },
+        {
+          "speaker": "meera",
+          "reaction_speaker": "seth",
+          "reaction_emotion": "shocked",
+          "text": "सेठ जी, हम किसी निजी ख़ज़ाने के लिए नहीं, बल्कि गाँव की सूखी नहर और घंटाघर की सुनहरी चाबी बचाने जा रहे हैं।"
+        }
+      ]
+    },
+    {
+      "id": "scene_04",
+      "background": "assets/backgrounds/bg_village_market.png",
+      "mood": "confrontation_twist",
+      "camera": {
+        "zoom_start": 1.02,
+        "zoom_end": 1.08,
+        "pan_x": -0.015
+      },
+      "actors": [
+        {
+          "id": "seth",
+          "x": 0.3,
+          "y": 0.95,
+          "scale": 0.66,
+          "facing": "right"
+        },
+        {
+          "id": "raju",
+          "x": 0.56,
+          "y": 0.95,
+          "scale": 0.62,
+          "facing": "left"
+        },
+        {
+          "id": "meera",
+          "x": 0.77,
+          "y": 0.95,
+          "scale": 0.6,
+          "facing": "left"
+        }
+      ],
+      "props": [
+        {
+          "asset_id": "prop_brass_trunk",
+          "image": "assets/props/prop_magic_pot.png",
+          "x": 0.44,
+          "y": 0.93,
+          "scale": 0.2
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "पहाड़ी स्टेशन पर उतरते ही सेठ दीनानाथ ने मीरा के हाथ से नक्शा छीनने की कोशिश की, क्योंकि उन्हें लगा कि सुनहरी चाबी के पीछे भारी सोना छिपा है।"
+        },
+        {
+          "speaker": "seth",
+          "reaction_speaker": "meera",
+          "reaction_emotion": "sad",
+          "text": "मुझे वह चाबी अभी दे दो बच्चों! गाँव की नहर बाद में भी खुल जाएगी, पहले मैं देखूँगा कि उस पुराने संदूक में कितने सोने के सिक्के रखे हैं।"
+        },
+        {
+          "speaker": "raju",
+          "reaction_speaker": "seth",
+          "reaction_emotion": "shocked",
+          "text": "नहीं सेठ जी! यह चाबी किसी तिजोरी की नहीं, बल्कि पूरे चाँदपुर के खेतों और प्यासे बच्चों की जान बचाने के लिए है। आप स्वार्थ में अंधे मत बनिए।"
+        },
+        {
+          "speaker": "narrator",
+          "effect": "reverb",
+          "text": "तभी घाटी की चट्टानों से फिर वही गंभीर आवाज़ गूँज उठी — लालच करने वाले के हाथ में यह चाबी पत्थर बन जाएगी, केवल सेवा का हाथ इसे घुमा सकेगा।"
+        }
+      ]
+    },
+    {
+      "id": "scene_05",
+      "background": "assets/backgrounds/bg_evening_panchayat.png",
+      "background_id": "bg_misty_green_hills",
+      "mood": "climax_unlock",
+      "camera": {
+        "zoom_start": 1.0,
+        "zoom_end": 1.09,
+        "pan_x": 0.02
+      },
+      "actors": [
+        {
+          "id": "raju",
+          "x": 0.36,
+          "y": 0.95,
+          "scale": 0.63,
+          "facing": "right"
+        },
+        {
+          "id": "meera",
+          "x": 0.64,
+          "y": 0.95,
+          "scale": 0.61,
+          "facing": "left"
+        }
+      ],
+      "props": [
+        {
+          "image": "assets/props/prop_magic_pot.png",
+          "x": 0.5,
+          "y": 0.92,
+          "scale": 0.24,
+          "vanish": {
+            "start_sec": 215.0,
+            "duration_sec": 0.4
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "सेठ जी शर्मिंदा होकर पीछे हट गए। राजू और मीरा ने पीतल की लालटेन की रोशनी में जल-द्वार का पत्थर खोज निकाला और सुनहरी चाबी ताले में लगाई।"
+        },
+        {
+          "speaker": "meera",
+          "reaction_speaker": "raju",
+          "reaction_emotion": "happy",
+          "text": "सुनो राजू! ताले के अंदर से मीठे पानी की कलकल आवाज़ आने लगी है। पहाड़ का बांध खुल गया है और पानी सीधा चाँदपुर की नहर में जा रहा है!"
+        },
+        {
+          "speaker": "raju",
+          "reaction_speaker": "meera",
+          "reaction_emotion": "happy",
+          "text": "देखो मीरा, जैसे ही नहर में पानी बहा, पहाड़ के ऊपर चाँदपुर के पुराने घंटाघर की घड़ी फिर से टन-टन बज उठी। हमारी मेहनत सफल हो गई!"
+        },
+        {
+          "speaker": "narrator",
+          "text": "सुबह की पहली किरण के साथ ही पूरा चाँदपुर ताज़े पानी की धार देखकर खुशी से झूम उठा, और हर आँगन में राजू व मीरा की सूझबूझ की चर्चा होने लगी।"
+        }
+      ]
+    },
+    {
+      "id": "scene_06",
+      "background": "assets/backgrounds/bg_evening_panchayat.png",
+      "mood": "warm_moral_ending",
+      "camera": {
+        "zoom_start": 1.07,
+        "zoom_end": 1.0,
+        "pan_x": 0.0
+      },
+      "actors": [
+        {
+          "id": "sarpanch",
+          "x": 0.25,
+          "y": 0.95,
+          "scale": 0.63,
+          "facing": "right"
+        },
+        {
+          "id": "raju",
+          "x": 0.44,
+          "y": 0.95,
+          "scale": 0.62,
+          "facing": "right"
+        },
+        {
+          "id": "meera",
+          "x": 0.6,
+          "y": 0.95,
+          "scale": 0.6,
+          "facing": "left"
+        },
+        {
+          "id": "seth",
+          "x": 0.78,
+          "y": 0.95,
+          "scale": 0.64,
+          "facing": "left"
+        }
+      ],
+      "props": [],
+      "lines": [
+        {
+          "speaker": "seth",
+          "reaction_speaker": "sarpanch",
+          "reaction_emotion": "happy",
+          "text": "सरपंच बापू, मुझे माफ़ कर दीजिए। इन बच्चों ने मुझे सिखाया कि सोने से बड़ा ख़ज़ाना गाँव की खुशहाली है। मैं गाँव के नए पुस्तकालय के लिए पूरा धन दूँगा।"
+        },
+        {
+          "speaker": "raju",
+          "reaction_speaker": "meera",
+          "reaction_emotion": "happy",
+          "text": "हाँ मीरा, आज पूरा चाँदपुर फिर से हरा-भरा हो गया है। शाम की इस पंचायत में सबके चेहरों की मुस्कान ही हमारी सबसे बड़ी जीत है।"
+        },
+        {
+          "speaker": "sarpanch",
+          "reaction_speaker": "raju",
+          "reaction_emotion": "happy",
+          "text": "शाबाश राजू और मीरा! आज तुम दोनों ने साबित कर दिया कि निडरता, मित्रता और सच्चे ज्ञान के आगे कोई भी संकट टिक नहीं सकता।"
+        },
+        {
+          "speaker": "narrator",
+          "text": "उस दिन के बाद चाँदपुर का घंटाघर कभी नहीं रुका, और हर यात्री को यही सीख देता रहा कि स्वार्थ हमें छोटा बनाता है, जबकि निस्वार्थ सेवा पूरे समाज को रोशन कर देती है।"
+        }
+      ]
+    }
+  ]
+}

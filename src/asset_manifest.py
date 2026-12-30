@@ -156,6 +156,20 @@ def load_sprite_atlas(
     return atlas_img, meta
 
 
+POSE_ALIASES = {
+    "idle": "stand_idle",
+    "stand_idle": "idle",
+    "sit": "sit_idle",
+    "sit_idle": "sit",
+    "blink": "eyes_closed",
+    "eyes_closed": "blink",
+    "surprised": "shocked",
+    "shocked": "surprised",
+    "walk": "walk_1",
+    "closed": "stand_idle",
+}
+
+
 def crop_atlas_frame(
     atlas_img: Image.Image,
     atlas_meta: Dict[str, Any],
@@ -164,8 +178,15 @@ def crop_atlas_frame(
     """Crop a single frame from a sprite atlas and return (RGBA frame, (pivot_x, pivot_y))."""
     frames = atlas_meta.get("frames", {})
     if frame_name not in frames:
-        # Fallback to idle or first available frame
-        frame_name = "idle" if "idle" in frames else next(iter(frames))
+        alias = POSE_ALIASES.get(frame_name)
+        if alias and alias in frames:
+            frame_name = alias
+        elif "stand_idle" in frames:
+            frame_name = "stand_idle"
+        elif "idle" in frames:
+            frame_name = "idle"
+        else:
+            frame_name = next(iter(frames))
     info = frames[frame_name]
     x, y, w, h = int(info["x"]), int(info["y"]), int(info["w"]), int(info["h"])
     cropped = atlas_img.crop((x, y, x + w, y + h))

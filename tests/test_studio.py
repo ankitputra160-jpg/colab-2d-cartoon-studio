@@ -63,7 +63,7 @@ class TestStudioPipeline(unittest.TestCase):
     def test_sprite_atlas_cropping_with_foot_pivot(self):
         atlas_img, atlas_meta = am.load_sprite_atlas("assets/atlases/atlas_raju_motion.json")
         self.assertEqual(atlas_meta["pivot"], {"x": 0.5, "y": 1.0})
-        for frame_name in ("idle", "walk_1", "talk_open", "blink"):
+        for frame_name in ("stand_idle", "sit_idle", "talk_one_hand", "talk_both_hands", "eyes_closed", "closed", "shocked", "walk_1"):
             cropped, pivot = am.crop_atlas_frame(atlas_img, atlas_meta, frame_name)
             self.assertEqual(cropped.mode, "RGBA")
             self.assertEqual(cropped.size, (320, 480))
@@ -202,6 +202,72 @@ class TestStudioPipeline(unittest.TestCase):
                 os.environ.pop("TELEGRAM_CHAT_ID", None)
             else:
                 os.environ["TELEGRAM_CHAT_ID"] = old_cid
+
+    def test_tv_shot_cuts_and_lip_sync_poses(self):
+        scene_cfg = {
+            "id": "sc1",
+            "actors": [
+                {"id": "raju", "x": 0.32, "y": 0.95, "scale": 0.65, "sitting": True},
+                {"id": "meera", "x": 0.68, "y": 0.95, "scale": 0.63, "sitting": True},
+            ],
+        }
+        lines = [
+            {"speaker": "raju", "text": "पहला संवाद", "start_sec": 0.0, "end_sec": 7.5, "reaction_speaker": "meera", "reaction_emotion": "shocked"},
+            {"speaker": "meera", "text": "दूसरा संवाद", "start_sec": 8.0, "end_sec": 12.5},
+        ]
+        shots = anim.build_scene_shot_cuts(scene_cfg, 0.0, 13.0, lines)
+        types = [s["type"] for s in shots]
+        self.assertIn("wide", types)
+        self.assertIn("speaker_closeup", types)
+        self.assertIn("listener_reaction", types)
+        for sh in shots:
+            if sh["type"] in ("speaker_closeup", "listener_reaction"):
+                self.assertGreaterEqual(sh["zoom_start"], 1.70)
+                self.assertLessEqual(sh["zoom_end"], 2.00)
+
+        # Lip-sync RMS & blink selection
+        self.assertEqual(anim.select_lip_sync_pose(False, 0.02, 1.5, 0.2, scene_cfg["actors"][0]), "sit_idle")
+        self.assertEqual(anim.select_lip_sync_pose(False, 0.02, 3.1, 0.2, scene_cfg["actors"][0]), "eyes_closed")
+        self.assertIn(anim.select_lip_sync_pose(True, 0.25, 1.5, 0.2, scene_cfg["actors"][0]), ("talk_open", "talk_one_hand"))
+        self.assertIn(anim.select_lip_sync_pose(True, 0.75, 1.5, 0.2, scene_cfg["actors"][0]), ("talk_wide", "talk_both_hands"))
+
+    def test_scrolling_parallax_and_vanish_fx(self):
+        stage1 = Image.new("RGBA", (640, 360), (0, 0, 0, 255))
+        stage2 = Image.new("RGBA", (640, 360), (0, 0, 0, 255))
+        layer = Image.new("RGB", (640, 360), (20, 40, 80))
+        ImageDraw_mod = __import__("PIL.ImageDraw", fromlist=["ImageDraw"])
+        ImageDraw_mod.Draw(layer).rectangle((100, 50, 220, 250), fill=(240, 200, 80))
+        anim.render_scrolling_parallax_layer(stage1, layer, t_sec=0.0, scroll_speed_x=-0.25)
+        anim.render_scrolling_parallax_layer(stage2, layer, t_sec=1.0, scroll_speed_x=-0.25)
+        self.assertGreater(np.abs(np.array(stage1, dtype=int) - np.array(stage2, dtype=int)).mean(), 5.0)
+
+        prop = Image.new("RGBA", (120, 120), (200, 120, 60, 255))
+        v_cfg = {"start_sec": 10.0, "duration_sec": 0.4}
+        mid, op = anim.apply_vanish_fx(prop, 10.2, v_cfg)
+        self.assertIsNotNone(mid)
+        self.assertLess(op, 0.9)
+        gone, op_end = anim.apply_vanish_fx(prop, 10.5, v_cfg)
+        self.assertIsNone(gone)
+        self.assertEqual(op_end, 0.0)
+
+    def test_episode_01_story_config_and_reverb_sfx(self):
+        ep = json.loads((REPO_ROOT / "configs/episode_01_story.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(ep["scenes"]), 6)
+        self.assertEqual((ep["width"], ep["height"], ep["fps"]), (1920, 1080, 24))
+        words = sum(len(ln["text"].split()) for s in ep["scenes"] for ln in s["lines"])
+        self.assertGreaterEqual(words, 650)
+        self.assertLessEqual(words, 750)
+        self.assertTrue(any(ln.get("effect") == "reverb" for s in ep["scenes"] for ln in s["lines"]))
+        self.assertTrue(any(s.get("parallax_layers") for s in ep["scenes"]))
+
+        # Test FFmpeg aecho reverb helper
+        with tempfile.TemporaryDirectory() as td:
+            sr = 24000
+            t = np.arange(sr, dtype=np.float32) / sr
+            wav = (0.2 * np.sin(2 * np.pi * 220 * t)).astype(np.float32)
+            out_wav = tts.apply_voice_effect(wav, sr, "reverb", Path(td))
+            self.assertGreaterEqual(len(out_wav), len(wav))
+            self.assertGreater(float(np.abs(out_wav[:len(wav)] - wav).mean()), 0.005)
 
 if __name__ == "__main__":
     unittest.main()

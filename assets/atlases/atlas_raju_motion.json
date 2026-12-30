@@ -2,19 +2,22 @@
   "id": "atlas_raju_motion",
   "name": "Raju Walk Talk & Emotion Atlas",
   "image": "atlas_raju_motion.png",
-  "sheet_width": 1920,
-  "sheet_height": 960,
+  "sheet_width": 1600,
+  "sheet_height": 1440,
   "frame_order": [
-    "idle",
-    "blink",
-    "walk_1",
-    "walk_2",
+    "stand_idle",
+    "sit_idle",
+    "closed",
     "talk_open",
     "talk_wide",
+    "talk_one_hand",
+    "talk_both_hands",
+    "eyes_closed",
     "happy",
     "sad",
-    "surprised",
-    "sit",
+    "shocked",
+    "walk_1",
+    "walk_2",
     "hold_prop"
   ],
   "fps": 12,
@@ -23,7 +26,7 @@
     "y": 1.0
   },
   "frames": {
-    "idle": {
+    "stand_idle": {
       "x": 0,
       "y": 0,
       "w": 320,
@@ -33,7 +36,7 @@
         "y": 1.0
       }
     },
-    "blink": {
+    "sit_idle": {
       "x": 320,
       "y": 0,
       "w": 320,
@@ -43,18 +46,8 @@
         "y": 1.0
       }
     },
-    "walk_1": {
+    "closed": {
       "x": 640,
-      "y": 0,
-      "w": 320,
-      "h": 480,
-      "pivot": {
-        "x": 0.5,
-        "y": 1.0
-      }
-    },
-    "walk_2": {
-      "x": 960,
       "y": 0,
       "w": 320,
       "h": 480,
@@ -64,7 +57,7 @@
       }
     },
     "talk_open": {
-      "x": 1280,
+      "x": 960,
       "y": 0,
       "w": 320,
       "h": 480,
@@ -74,7 +67,7 @@
       }
     },
     "talk_wide": {
-      "x": 1600,
+      "x": 1280,
       "y": 0,
       "w": 320,
       "h": 480,
@@ -83,7 +76,7 @@
         "y": 1.0
       }
     },
-    "happy": {
+    "talk_one_hand": {
       "x": 0,
       "y": 480,
       "w": 320,
@@ -93,7 +86,7 @@
         "y": 1.0
       }
     },
-    "sad": {
+    "talk_both_hands": {
       "x": 320,
       "y": 480,
       "w": 320,
@@ -103,7 +96,7 @@
         "y": 1.0
       }
     },
-    "surprised": {
+    "eyes_closed": {
       "x": 640,
       "y": 480,
       "w": 320,
@@ -113,7 +106,7 @@
         "y": 1.0
       }
     },
-    "sit": {
+    "happy": {
       "x": 960,
       "y": 480,
       "w": 320,
@@ -123,9 +116,49 @@
         "y": 1.0
       }
     },
-    "hold_prop": {
+    "sad": {
       "x": 1280,
       "y": 480,
+      "w": 320,
+      "h": 480,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "shocked": {
+      "x": 0,
+      "y": 960,
+      "w": 320,
+      "h": 480,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "walk_1": {
+      "x": 320,
+      "y": 960,
+      "w": 320,
+      "h": 480,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "walk_2": {
+      "x": 640,
+      "y": 960,
+      "w": 320,
+      "h": 480,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "hold_prop": {
+      "x": 960,
+      "y": 960,
       "w": 320,
       "h": 480,
       "pivot": {

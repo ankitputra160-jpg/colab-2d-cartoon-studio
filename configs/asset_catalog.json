@@ -857,8 +857,8 @@
           "sad"
         ],
         "mode": "RGBA",
-        "width": 1920,
-        "height": 960,
+        "width": 1600,
+        "height": 1440,
         "pivot": {
           "x": 0.5,
           "y": 1.0
@@ -866,16 +866,19 @@
         "base_character_seed": "characters/char_raju_front.png",
         "outfit_shift": "raju_potter_cycle",
         "poses": [
-          "idle",
-          "blink",
-          "walk_1",
-          "walk_2",
+          "stand_idle",
+          "sit_idle",
+          "closed",
           "talk_open",
           "talk_wide",
+          "talk_one_hand",
+          "talk_both_hands",
+          "eyes_closed",
           "happy",
           "sad",
-          "surprised",
-          "sit",
+          "shocked",
+          "walk_1",
+          "walk_2",
           "hold_prop"
         ],
         "prompt": "2D character animation sprite sheet for Raju Walk Talk & Emotion Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
@@ -896,8 +899,8 @@
           "sad"
         ],
         "mode": "RGBA",
-        "width": 1920,
-        "height": 960,
+        "width": 1600,
+        "height": 1440,
         "pivot": {
           "x": 0.5,
           "y": 1.0
@@ -905,16 +908,19 @@
         "base_character_seed": "characters/char_meera_front.png",
         "outfit_shift": "meera_village_cycle",
         "poses": [
-          "idle",
-          "blink",
-          "walk_1",
-          "walk_2",
+          "stand_idle",
+          "sit_idle",
+          "closed",
           "talk_open",
           "talk_wide",
+          "talk_one_hand",
+          "talk_both_hands",
+          "eyes_closed",
           "happy",
           "sad",
-          "surprised",
-          "sit",
+          "shocked",
+          "walk_1",
+          "walk_2",
           "hold_prop"
         ],
         "prompt": "2D character animation sprite sheet for Meera Walk Talk & Emotion Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
@@ -934,8 +940,8 @@
           "surprised"
         ],
         "mode": "RGBA",
-        "width": 1920,
-        "height": 960,
+        "width": 1600,
+        "height": 1440,
         "pivot": {
           "x": 0.5,
           "y": 1.0
@@ -943,16 +949,19 @@
         "base_character_seed": "characters/char_seth_front.png",
         "outfit_shift": "seth_merchant_cycle",
         "poses": [
-          "idle",
-          "blink",
-          "walk_1",
-          "walk_2",
+          "stand_idle",
+          "sit_idle",
+          "closed",
           "talk_open",
           "talk_wide",
+          "talk_one_hand",
+          "talk_both_hands",
+          "eyes_closed",
           "happy",
           "sad",
-          "surprised",
-          "sit",
+          "shocked",
+          "walk_1",
+          "walk_2",
           "hold_prop"
         ],
         "prompt": "2D character animation sprite sheet for Seth Ji Walk Talk & Emotion Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
@@ -970,8 +979,8 @@
           "hold_prop"
         ],
         "mode": "RGBA",
-        "width": 1920,
-        "height": 960,
+        "width": 1600,
+        "height": 1440,
         "pivot": {
           "x": 0.5,
           "y": 1.0
@@ -979,16 +988,19 @@
         "base_character_seed": "characters/char_raju_front.png",
         "outfit_shift": "emerald_village",
         "poses": [
-          "idle",
-          "blink",
-          "walk_1",
-          "walk_2",
+          "stand_idle",
+          "sit_idle",
+          "closed",
           "talk_open",
           "talk_wide",
+          "talk_one_hand",
+          "talk_both_hands",
+          "eyes_closed",
           "happy",
           "sad",
-          "surprised",
-          "sit",
+          "shocked",
+          "walk_1",
+          "walk_2",
           "hold_prop"
         ],
         "prompt": "2D character animation sprite sheet for Farmer Walk & Field Pose Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
@@ -1007,8 +1019,8 @@
           "blink"
         ],
         "mode": "RGBA",
-        "width": 1920,
-        "height": 960,
+        "width": 1600,
+        "height": 1440,
         "pivot": {
           "x": 0.5,
           "y": 1.0
@@ -1016,16 +1028,19 @@
         "base_character_seed": "characters/char_seth_front.png",
         "outfit_shift": "saffron_festive",
         "poses": [
-          "idle",
-          "blink",
-          "walk_1",
-          "walk_2",
+          "stand_idle",
+          "sit_idle",
+          "closed",
           "talk_open",
           "talk_wide",
+          "talk_one_hand",
+          "talk_both_hands",
+          "eyes_closed",
           "happy",
           "sad",
-          "surprised",
-          "sit",
+          "shocked",
+          "walk_1",
+          "walk_2",
           "hold_prop"
         ],
         "prompt": "2D character animation sprite sheet for Elder Sarpanch Talk & Gesture Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
@@ -1044,8 +1059,8 @@
           "surprised"
         ],
         "mode": "RGBA",
-        "width": 1920,
-        "height": 960,
+        "width": 1600,
+        "height": 1440,
         "pivot": {
           "x": 0.5,
           "y": 1.0
@@ -1053,16 +1068,19 @@
         "base_character_seed": "characters/char_raju_front.png",
         "outfit_shift": "mustard_warm",
         "poses": [
-          "idle",
-          "blink",
-          "walk_1",
-          "walk_2",
+          "stand_idle",
+          "sit_idle",
+          "closed",
           "talk_open",
           "talk_wide",
+          "talk_one_hand",
+          "talk_both_hands",
+          "eyes_closed",
           "happy",
           "sad",
-          "surprised",
-          "sit",
+          "shocked",
+          "walk_1",
+          "walk_2",
           "hold_prop"
         ],
         "prompt": "2D character animation sprite sheet for Village Boy Happy Jump & Walk Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
@@ -1081,8 +1099,8 @@
           "idle"
         ],
         "mode": "RGBA",
-        "width": 1920,
-        "height": 960,
+        "width": 1600,
+        "height": 1440,
         "pivot": {
           "x": 0.5,
           "y": 1.0
@@ -1090,16 +1108,19 @@
         "base_character_seed": "characters/char_meera_front.png",
         "outfit_shift": "crimson_royal",
         "poses": [
-          "idle",
-          "blink",
-          "walk_1",
-          "walk_2",
+          "stand_idle",
+          "sit_idle",
+          "closed",
           "talk_open",
           "talk_wide",
+          "talk_one_hand",
+          "talk_both_hands",
+          "eyes_closed",
           "happy",
           "sad",
-          "surprised",
-          "sit",
+          "shocked",
+          "walk_1",
+          "walk_2",
           "hold_prop"
         ],
         "prompt": "2D character animation sprite sheet for Village Girl Talk & Cheer Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
@@ -1118,8 +1139,8 @@
           "blink"
         ],
         "mode": "RGBA",
-        "width": 1920,
-        "height": 960,
+        "width": 1600,
+        "height": 1440,
         "pivot": {
           "x": 0.5,
           "y": 1.0
@@ -1127,16 +1148,19 @@
         "base_character_seed": "characters/char_meera_front.png",
         "outfit_shift": "indigo_night",
         "poses": [
-          "idle",
-          "blink",
-          "walk_1",
-          "walk_2",
+          "stand_idle",
+          "sit_idle",
+          "closed",
           "talk_open",
           "talk_wide",
+          "talk_one_hand",
+          "talk_both_hands",
+          "eyes_closed",
           "happy",
           "sad",
-          "surprised",
-          "sit",
+          "shocked",
+          "walk_1",
+          "walk_2",
           "hold_prop"
         ],
         "prompt": "2D character animation sprite sheet for Grandmother Sit & Storyteller Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
@@ -1155,8 +1179,8 @@
           "idle"
         ],
         "mode": "RGBA",
-        "width": 1920,
-        "height": 960,
+        "width": 1600,
+        "height": 1440,
         "pivot": {
           "x": 0.5,
           "y": 1.0
@@ -1164,16 +1188,19 @@
         "base_character_seed": "characters/char_raju_front.png",
         "outfit_shift": "indigo_night",
         "poses": [
-          "idle",
-          "blink",
-          "walk_1",
-          "walk_2",
+          "stand_idle",
+          "sit_idle",
+          "closed",
           "talk_open",
           "talk_wide",
+          "talk_one_hand",
+          "talk_both_hands",
+          "eyes_closed",
           "happy",
           "sad",
-          "surprised",
-          "sit",
+          "shocked",
+          "walk_1",
+          "walk_2",
           "hold_prop"
         ],
         "prompt": "2D character animation sprite sheet for Teacher Pointing & Lip-Sync Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
@@ -1192,8 +1219,8 @@
           "talk"
         ],
         "mode": "RGBA",
-        "width": 1920,
-        "height": 960,
+        "width": 1600,
+        "height": 1440,
         "pivot": {
           "x": 0.5,
           "y": 1.0
@@ -1201,16 +1228,19 @@
         "base_character_seed": "characters/char_meera_front.png",
         "outfit_shift": "saffron_festive",
         "poses": [
-          "idle",
-          "blink",
-          "walk_1",
-          "walk_2",
+          "stand_idle",
+          "sit_idle",
+          "closed",
           "talk_open",
           "talk_wide",
+          "talk_one_hand",
+          "talk_both_hands",
+          "eyes_closed",
           "happy",
           "sad",
-          "surprised",
-          "sit",
+          "shocked",
+          "walk_1",
+          "walk_2",
           "hold_prop"
         ],
         "prompt": "2D character animation sprite sheet for Mother Holding Prop & Smile Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
@@ -1229,8 +1259,8 @@
           "talk"
         ],
         "mode": "RGBA",
-        "width": 1920,
-        "height": 960,
+        "width": 1600,
+        "height": 1440,
         "pivot": {
           "x": 0.5,
           "y": 1.0
@@ -1238,16 +1268,19 @@
         "base_character_seed": "characters/char_seth_front.png",
         "outfit_shift": "crimson_royal",
         "poses": [
-          "idle",
-          "blink",
-          "walk_1",
-          "walk_2",
+          "stand_idle",
+          "sit_idle",
+          "closed",
           "talk_open",
           "talk_wide",
+          "talk_one_hand",
+          "talk_both_hands",
+          "eyes_closed",
           "happy",
           "sad",
-          "surprised",
-          "sit",
+          "shocked",
+          "walk_1",
+          "walk_2",
           "hold_prop"
         ],
         "prompt": "2D character animation sprite sheet for Merchant Surprised & Sad Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
@@ -1266,8 +1299,8 @@
           "happy"
         ],
         "mode": "RGBA",
-        "width": 1920,
-        "height": 960,
+        "width": 1600,
+        "height": 1440,
         "pivot": {
           "x": 0.5,
           "y": 1.0
@@ -1275,16 +1308,19 @@
         "base_character_seed": "characters/char_raju_front.png",
         "outfit_shift": "mustard_warm",
         "poses": [
-          "idle",
-          "blink",
-          "walk_1",
-          "walk_2",
+          "stand_idle",
+          "sit_idle",
+          "closed",
           "talk_open",
           "talk_wide",
+          "talk_one_hand",
+          "talk_both_hands",
+          "eyes_closed",
           "happy",
           "sad",
-          "surprised",
-          "sit",
+          "shocked",
+          "walk_1",
+          "walk_2",
           "hold_prop"
         ],
         "prompt": "2D character animation sprite sheet for Artisan Working & Sitting Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
@@ -1303,8 +1339,8 @@
           "walk"
         ],
         "mode": "RGBA",
-        "width": 1920,
-        "height": 960,
+        "width": 1600,
+        "height": 1440,
         "pivot": {
           "x": 0.5,
           "y": 1.0
@@ -1312,16 +1348,19 @@
         "base_character_seed": "characters/char_meera_front.png",
         "outfit_shift": "mustard_warm",
         "poses": [
-          "idle",
-          "blink",
-          "walk_1",
-          "walk_2",
+          "stand_idle",
+          "sit_idle",
+          "closed",
           "talk_open",
           "talk_wide",
+          "talk_one_hand",
+          "talk_both_hands",
+          "eyes_closed",
           "happy",
           "sad",
-          "surprised",
-          "sit",
+          "shocked",
+          "walk_1",
+          "walk_2",
           "hold_prop"
         ],
         "prompt": "2D character animation sprite sheet for Market Vendor Calling Out Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
@@ -1340,8 +1379,8 @@
           "happy"
         ],
         "mode": "RGBA",
-        "width": 1920,
-        "height": 960,
+        "width": 1600,
+        "height": 1440,
         "pivot": {
           "x": 0.5,
           "y": 1.0
@@ -1349,16 +1388,19 @@
         "base_character_seed": "characters/char_raju_front.png",
         "outfit_shift": "sky_blue_kurta_v1",
         "poses": [
-          "idle",
-          "blink",
-          "walk_1",
-          "walk_2",
+          "stand_idle",
+          "sit_idle",
+          "closed",
           "talk_open",
           "talk_wide",
+          "talk_one_hand",
+          "talk_both_hands",
+          "eyes_closed",
           "happy",
           "sad",
-          "surprised",
-          "sit",
+          "shocked",
+          "walk_1",
+          "walk_2",
           "hold_prop"
         ],
         "prompt": "2D character animation sprite sheet for Student Walking With Satchel Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
@@ -1377,8 +1419,8 @@
           "blink"
         ],
         "mode": "RGBA",
-        "width": 1920,
-        "height": 960,
+        "width": 1600,
+        "height": 1440,
         "pivot": {
           "x": 0.5,
           "y": 1.0
@@ -1386,16 +1428,19 @@
         "base_character_seed": "characters/char_meera_front.png",
         "outfit_shift": "emerald_village",
         "poses": [
-          "idle",
-          "blink",
-          "walk_1",
-          "walk_2",
+          "stand_idle",
+          "sit_idle",
+          "closed",
           "talk_open",
           "talk_wide",
+          "talk_one_hand",
+          "talk_both_hands",
+          "eyes_closed",
           "happy",
           "sad",
-          "surprised",
-          "sit",
+          "shocked",
+          "walk_1",
+          "walk_2",
           "hold_prop"
         ],
         "prompt": "2D character animation sprite sheet for Panchayat Leader Speech Visemes Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
@@ -1414,8 +1459,8 @@
           "surprised"
         ],
         "mode": "RGBA",
-        "width": 1920,
-        "height": 960,
+        "width": 1600,
+        "height": 1440,
         "pivot": {
           "x": 0.5,
           "y": 1.0
@@ -1423,16 +1468,19 @@
         "base_character_seed": "characters/char_seth_front.png",
         "outfit_shift": "indigo_night",
         "poses": [
-          "idle",
-          "blink",
-          "walk_1",
-          "walk_2",
+          "stand_idle",
+          "sit_idle",
+          "closed",
           "talk_open",
           "talk_wide",
+          "talk_one_hand",
+          "talk_both_hands",
+          "eyes_closed",
           "happy",
           "sad",
-          "surprised",
-          "sit",
+          "shocked",
+          "walk_1",
+          "walk_2",
           "hold_prop"
         ],
         "prompt": "2D character animation sprite sheet for Night Watchman Patrol Walk Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
@@ -1451,8 +1499,8 @@
           "hold_prop"
         ],
         "mode": "RGBA",
-        "width": 1920,
-        "height": 960,
+        "width": 1600,
+        "height": 1440,
         "pivot": {
           "x": 0.5,
           "y": 1.0
@@ -1460,16 +1508,19 @@
         "base_character_seed": "characters/char_raju_front.png",
         "outfit_shift": "crimson_royal",
         "poses": [
-          "idle",
-          "blink",
-          "walk_1",
-          "walk_2",
+          "stand_idle",
+          "sit_idle",
+          "closed",
           "talk_open",
           "talk_wide",
+          "talk_one_hand",
+          "talk_both_hands",
+          "eyes_closed",
           "happy",
           "sad",
-          "surprised",
-          "sit",
+          "shocked",
+          "walk_1",
+          "walk_2",
           "hold_prop"
         ],
         "prompt": "2D character animation sprite sheet for Folk Musician Festive Rhythm Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
@@ -1488,8 +1539,8 @@
           "blink"
         ],
         "mode": "RGBA",
-        "width": 1920,
-        "height": 960,
+        "width": 1600,
+        "height": 1440,
         "pivot": {
           "x": 0.5,
           "y": 1.0
@@ -1497,16 +1548,19 @@
         "base_character_seed": "characters/char_meera_front.png",
         "outfit_shift": "sky_blue_kurta_v1",
         "poses": [
-          "idle",
-          "blink",
-          "walk_1",
-          "walk_2",
+          "stand_idle",
+          "sit_idle",
+          "closed",
           "talk_open",
           "talk_wide",
+          "talk_one_hand",
+          "talk_both_hands",
+          "eyes_closed",
           "happy",
           "sad",
-          "surprised",
-          "sit",
+          "shocked",
+          "walk_1",
+          "walk_2",
           "hold_prop"
         ],
         "prompt": "2D character animation sprite sheet for Curious Child Surprised & Blink Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"

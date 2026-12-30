@@ -81,12 +81,18 @@ def validate_asset_file(path: Path, item: Dict[str, Any]) -> Tuple[bool, Dict[st
             ok = alpha_pct >= 12.0
             if cat == "motion_poses_atlases":
                 atlas_rel = item.get("atlas_json")
-                if atlas_rel:
-                    atlas_p = path.parent / Path(atlas_rel).name if path.parent.name != "assets" else path.with_suffix(".json")
-                    if not atlas_p.exists():
-                        atlas_p = path.with_suffix(".json")
-                    if not atlas_p.exists():
-                        return False, {"width": w, "height": h, "mode": mode, "alpha_pct": round(alpha_pct, 1), "reason": "missing_atlas_json"}
+                atlas_p = path.with_suffix(".json")
+                if atlas_rel and not atlas_p.exists():
+                    atlas_p = path.parent / Path(atlas_rel).name
+                if not atlas_p.exists():
+                    return False, {"width": w, "height": h, "mode": mode, "alpha_pct": round(alpha_pct, 1), "reason": "missing_atlas_json"}
+                try:
+                    meta = json.loads(atlas_p.read_text(encoding="utf-8"))
+                    frames = meta.get("frames", {})
+                    if "sit_idle" not in frames or "talk_one_hand" not in frames:
+                        return False, {"width": w, "height": h, "mode": mode, "alpha_pct": round(alpha_pct, 1), "reason": "outdated_atlas_schema"}
+                except Exception:
+                    return False, {"width": w, "height": h, "mode": mode, "alpha_pct": round(alpha_pct, 1), "reason": "invalid_atlas_json"}
             return ok, {"width": w, "height": h, "mode": mode, "alpha_pct": round(alpha_pct, 1)}
     except Exception as exc:
         return False, {"reason": str(exc)}
@@ -248,20 +254,18 @@ def generate_modular_character(item: Dict[str, Any], seed_root: Path) -> Image.I
 
 
 def _pose_transform(base_char: Image.Image, pose_name: str, cell_w: int, cell_h: int) -> Image.Image:
-    """Articulate a base character RGBA cutout into distinct walk/talk/emotion frames with foot-pivot anchor."""
+    """Articulate a base character RGBA cutout into walk/sit/gesture/expression frames with foot/seat-pivot anchor."""
     cropped = _crop_to_content(base_char)
     max_h = int(cell_h * 0.88)
-    scale = min((cell_w * 0.80) / cropped.width, max_h / cropped.height)
+    scale = min((cell_w * 0.78) / cropped.width, max_h / cropped.height)
     bw, bh = max(16, int(cropped.width * scale)), max(16, int(cropped.height * scale))
     char = cropped.resize((bw, bh), Image.Resampling.LANCZOS)
 
-    # Overlap upper & lower split by 14px so there is never a gap seam
     split_y = int(bh * 0.67)
     overlap = 14
     upper = char.crop((0, 0, bw, min(bh, split_y + overlap)))
     legs = char.crop((0, max(0, split_y - 2), bw, bh))
 
-    # Locate head horizontal center from opaque pixels in top 20%
     head_alpha = np.array(char.crop((0, 0, bw, max(8, int(bh * 0.20)))))[:, :, 3]
     xs = np.where(head_alpha > 40)[1]
     head_rel_cx = float(np.mean(xs)) / max(1, bw) if len(xs) > 0 else 0.5
@@ -274,16 +278,10 @@ def _pose_transform(base_char: Image.Image, pose_name: str, cell_w: int, cell_h:
     dx_l, dy_l, rot_l = 0, 0, 0.0
     sx, sy = 1.0, 1.0
 
-    if pose_name == "walk_1":
-        rot_u = 2.6
-        dy_u = -5
-        dx_l = -8
-        rot_l = -5.5
+    if pose_name in ("walk_1", "walk"):
+        rot_u, dy_u, dx_l, rot_l = 2.6, -5, -8, -5.5
     elif pose_name == "walk_2":
-        rot_u = -2.6
-        dy_u = -5
-        dx_l = 8
-        rot_l = 5.5
+        rot_u, dy_u, dx_l, rot_l = -2.6, -5, 8, 5.5
     elif pose_name == "talk_open":
         sy = 1.02
         sx = 1.0 / math.sqrt(sy)
@@ -291,29 +289,32 @@ def _pose_transform(base_char: Image.Image, pose_name: str, cell_w: int, cell_h:
     elif pose_name == "talk_wide":
         sy = 1.045
         sx = 1.0 / math.sqrt(sy)
-        rot_u = -2.0
+        rot_u, dy_u = -2.0, -4
+    elif pose_name == "talk_one_hand":
+        sy = 1.025
+        sx = 1.0 / math.sqrt(sy)
+        rot_u, dx_u = 2.0, -3
+    elif pose_name == "talk_both_hands":
+        sy = 1.04
+        sx = 1.0 / math.sqrt(sy)
         dy_u = -4
     elif pose_name == "happy":
         sy = 1.05
         sx = 1.0 / math.sqrt(sy)
-        dy_u = -12
-        dy_l = -10
+        dy_u, dy_l = -12, -10
     elif pose_name == "sad":
         sy = 0.95
         sx = 1.0 / math.sqrt(sy)
-        rot_u = -4.2
-        dy_u = 8
-    elif pose_name == "surprised":
+        rot_u, dy_u = -4.2, 8
+    elif pose_name in ("shocked", "surprised"):
         sy = 1.06
         sx = 0.96
-        dy_u = -8
-        rot_u = 2.2
-    elif pose_name == "sit":
-        legs = legs.resize((bw, max(12, int(legs.height * 0.62))), Image.Resampling.LANCZOS)
-        dy_u = int(bh * 0.11)
+        dy_u, rot_u = -8, 2.2
+    elif pose_name in ("sit_idle", "sit"):
+        legs = legs.resize((bw, max(12, int(legs.height * 0.56))), Image.Resampling.LANCZOS)
+        dy_u = int(bh * 0.13)
     elif pose_name == "hold_prop":
-        rot_u = -2.8
-        dx_u = -4
+        rot_u, dx_u = -2.8, -4
 
     legs_r = legs.rotate(rot_l, resample=Image.Resampling.BICUBIC, expand=True) if abs(rot_l) > 0.1 else legs
     lx = cx - legs_r.width // 2 + dx_l
@@ -323,27 +324,48 @@ def _pose_transform(base_char: Image.Image, pose_name: str, cell_w: int, cell_h:
     uw = max(12, int(upper.width * sx))
     uh = max(12, int(upper.height * sy))
     upper_s = upper.resize((uw, uh), Image.Resampling.LANCZOS)
+
+    # Expressive outward hand-gesture articulation for talk_one_hand / talk_both_hands
+    if pose_name in ("talk_one_hand", "talk_both_hands"):
+        arm_y0, arm_y1 = int(uh * 0.44), int(uh * 0.96)
+        arm_w = max(8, int(uw * 0.19))
+        right_arm = upper_s.crop((uw - arm_w, arm_y0, uw, arm_y1)).rotate(28, resample=Image.Resampling.BICUBIC, expand=True)
+        u_arr = np.array(upper_s)
+        u_arr[int(uh * 0.52):arm_y1, uw - int(arm_w * 0.85):, 3] = 0
+        if pose_name == "talk_both_hands":
+            left_arm = upper_s.crop((0, arm_y0, arm_w, arm_y1)).rotate(-28, resample=Image.Resampling.BICUBIC, expand=True)
+            u_arr[int(uh * 0.52):arm_y1, :int(arm_w * 0.85), 3] = 0
+        upper_s = Image.fromarray(u_arr, mode="RGBA")
+        ry_pos = max(4, foot_y - legs.height - uh + arm_y0 - 8)
+        rx_pos = min(cell_w - right_arm.width, max(0, cx + uw // 2 - int(arm_w * 0.65)))
+        frame.alpha_composite(right_arm, dest=(rx_pos, ry_pos))
+        if pose_name == "talk_both_hands":
+            lx_pos = max(0, cx - uw // 2 - int(right_arm.width * 0.35))
+            frame.alpha_composite(left_arm, dest=(lx_pos, ry_pos))
+
     if abs(rot_u) > 0.1:
         upper_s = upper_s.rotate(rot_u, resample=Image.Resampling.BICUBIC, expand=True)
     ux = cx - upper_s.width // 2 + dx_u
     uy = foot_y - legs.height - upper_s.height + overlap + 4 + dy_u
     frame.alpha_composite(upper_s, dest=(max(0, ux), max(0, uy)))
 
-    # Anchor facial overlays accurately to the detected face center
     face_cx = max(16, min(cell_w - 16, ux + int(upper_s.width * head_rel_cx)))
     eye_y = max(8, uy + int(uh * 0.212))
     mouth_y = max(12, uy + int(uh * 0.278))
     draw = ImageDraw.Draw(frame, "RGBA")
-    if pose_name == "blink":
+    if pose_name in ("eyes_closed", "blink"):
         draw.ellipse((face_cx - 21, eye_y - 6, face_cx - 5, eye_y + 6), fill=(214, 152, 108, 235))
         draw.ellipse((face_cx + 5, eye_y - 6, face_cx + 21, eye_y + 6), fill=(214, 152, 108, 235))
         draw.arc((face_cx - 20, eye_y - 2, face_cx - 6, eye_y + 5), 0, 180, fill=(55, 32, 20, 245), width=3)
         draw.arc((face_cx + 6, eye_y - 2, face_cx + 20, eye_y + 5), 0, 180, fill=(55, 32, 20, 245), width=3)
-    elif pose_name == "talk_open":
+    elif pose_name == "closed":
+        draw.rectangle((face_cx - 12, mouth_y - 4, face_cx + 12, mouth_y + 5), fill=(212, 148, 104, 210))
+        draw.arc((face_cx - 10, mouth_y - 2, face_cx + 10, mouth_y + 5), 10, 170, fill=(65, 30, 22, 240), width=2)
+    elif pose_name in ("talk_open", "talk_one_hand"):
         draw.ellipse((face_cx - 7, mouth_y - 3, face_cx + 7, mouth_y + 5), fill=(125, 38, 34, 235), outline=(55, 22, 18, 245), width=2)
-    elif pose_name == "talk_wide":
+    elif pose_name in ("talk_wide", "talk_both_hands"):
         draw.ellipse((face_cx - 9, mouth_y - 5, face_cx + 9, mouth_y + 7), fill=(115, 30, 28, 240), outline=(55, 22, 18, 245), width=2)
-    elif pose_name == "surprised":
+    elif pose_name in ("shocked", "surprised"):
         draw.ellipse((face_cx - 6, mouth_y - 5, face_cx + 6, mouth_y + 7), fill=(95, 26, 26, 240), outline=(45, 18, 16, 245), width=2)
     elif pose_name == "sad":
         draw.arc((face_cx - 10, mouth_y - 1, face_cx + 10, mouth_y + 8), 195, 345, fill=(68, 32, 24, 245), width=3)
@@ -358,8 +380,13 @@ def generate_sprite_atlas(item: Dict[str, Any], seed_root: Path, out_png: Path, 
     if item.get("outfit_shift"):
         base = swap_outfit_palette(base, item["outfit_shift"])
 
-    poses = item.get("poses") or ["idle", "blink", "walk_1", "walk_2", "talk_open", "talk_wide", "happy", "sad", "surprised", "sit", "hold_prop"]
-    cols = 6
+    poses = item.get("poses") or [
+        "stand_idle", "sit_idle", "closed",
+        "talk_open", "talk_wide", "talk_one_hand", "talk_both_hands",
+        "eyes_closed", "happy", "sad", "shocked",
+        "walk_1", "walk_2", "hold_prop",
+    ]
+    cols = 5
     rows = max(2, math.ceil(len(poses) / cols))
     cell_w, cell_h = 320, 480
     sheet = Image.new("RGBA", (cols * cell_w, rows * cell_h), (0, 0, 0, 0))

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Broadcast audio mastering (-14 LUFS, -1.0 dBTP) with warm scene-adaptive BGM and sidechain ducking."""
+"""Broadcast audio mastering (-14 LUFS, -1.0 dBTP) with scene-adaptive BGM, subtle atmospheric ambience, and sidechain ducking."""
 
 import math
 import subprocess
@@ -11,14 +11,13 @@ import soundfile as sf
 SR = 44100
 
 
-def _lowpass_2600(sig: np.ndarray, sr: int = SR, cutoff: float = 2600.0) -> np.ndarray:
-    """Apply smooth 2600 Hz lowpass via scipy.signal if available, else pure-numpy 2nd-order Butterworth."""
+def _lowpass(sig: np.ndarray, sr: int = SR, cutoff: float = 2600.0) -> np.ndarray:
+    """Apply smooth lowpass via scipy.signal if available, else pure-numpy 2nd-order Butterworth."""
     try:
         from scipy.signal import butter, sosfilt
         sos = butter(3, cutoff / (sr / 2.0), btype="low", output="sos")
         return sosfilt(sos, sig).astype(np.float32)
     except ImportError:
-        # Pure-numpy RBJ 2nd-order lowpass biquad (zero external deps)
         w0 = 2.0 * math.pi * cutoff / sr
         alpha = math.sin(w0) / (2.0 * 0.70710678)
         cos_w0 = math.cos(w0)
@@ -41,6 +40,7 @@ def _lowpass_2600(sig: np.ndarray, sr: int = SR, cutoff: float = 2600.0) -> np.n
 
 
 def synth_warm_bed(n_samples: int, seed: int = 42) -> np.ndarray:
+    """Synthesize warm folk-melody pad + subtle atmospheric breeze/cricket ambience."""
     rng = np.random.default_rng(seed)
     t = np.arange(n_samples, dtype=np.float32) / SR
     lfo = 0.78 + 0.22 * np.sin(2 * np.pi * 0.13 * t)
@@ -53,12 +53,12 @@ def synth_warm_bed(n_samples: int, seed: int = 42) -> np.ndarray:
     idx = 0
     dur = n_samples / SR
     while pos < dur - 0.5:
-        if rng.random() < 0.7:
+        if rng.random() < 0.72:
             f = scale[int(rng.integers(0, len(scale)))]
             pn = int(min(1.2, dur - pos) * SR)
             pt = np.arange(pn, dtype=np.float32) / SR
             env = np.exp(-pt * 4.5) * (1.0 - np.exp(-pt * 140.0))
-            sig = (0.7 * np.sin(2 * np.pi * f * pt) + 0.3 * np.sin(2 * np.pi * 2 * f * pt)) * env * 0.075
+            sig = (0.7 * np.sin(2 * np.pi * f * pt) + 0.3 * np.sin(2 * np.pi * 2 * f * pt)) * env * 0.072
             s = int(pos * SR)
             e = min(n_samples, s + pn)
             pan = 0.35 + 0.3 * (idx % 2)
@@ -67,7 +67,12 @@ def synth_warm_bed(n_samples: int, seed: int = 42) -> np.ndarray:
             idx += 1
         pos += 0.65
 
-    return np.stack([_lowpass_2600(left), _lowpass_2600(right)], axis=1).astype(np.float32)
+    # Subtle filtered atmospheric breeze ambience (-30 dB bed)
+    noise = rng.normal(0.0, 0.008, n_samples).astype(np.float32)
+    breeze_l = _lowpass(noise, SR, cutoff=680.0) * (0.65 + 0.35 * np.sin(2 * np.pi * 0.09 * t))
+    breeze_r = _lowpass(np.roll(noise, 1100), SR, cutoff=680.0) * (0.65 + 0.35 * np.cos(2 * np.pi * 0.09 * t))
+
+    return np.stack([_lowpass(left) + breeze_l, _lowpass(right) + breeze_r], axis=1).astype(np.float32)
 
 
 def master_audio(raw_wav: str, out_mp3: str):

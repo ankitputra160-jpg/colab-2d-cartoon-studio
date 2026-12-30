@@ -1,14 +1,5 @@
 #!/usr/bin/env python3
-"""2.5D Studio Cutout & Sprite-Atlas Animator.
-
-Features:
-- Auto-discovery via asset_manifest.json (Google Drive -> local fallback)
-- Single RGBA cutout + JSON sprite-atlas animation with foot-pivot alignment
-- Skin-tone-safe outfit palette swapping (Anti-Reused-Content)
-- 12-principles motion: cubic Bezier camera zoom/pan, parallax, breathing, volume-preserving squash & stretch
-- 0.35s scene cross-dissolve transitions
-- 16:9 (1920x1080) YouTube default & 9:16 (1080x1920) Shorts mode with RAQM Devanagari captions
-"""
+"""2.5D TV-Cartoon Studio Animator: Auto Speaker/Reaction Close-Ups, RMS Lip-Sync, Blinking, Gestures, Parallax Scroll & Vanish FX."""
 
 import argparse
 import json
@@ -19,7 +10,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont, features
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, features
 
 from asset_manifest import (
     AssetLibrary,
@@ -90,26 +81,93 @@ def draw_shorts_caption(canvas: Image.Image, text: str, line_prog: float, font: 
     draw.text((cx - tw // 2 - bbox[0], cy - th // 2 - bbox[1]), caption, font=font, fill=(255, 255, 255, 255))
 
 
-def crop_zoom_pan(bg_img: Image.Image, out_w: int, out_h: int, zoom: float, pan_x_frac: float) -> Image.Image:
-    bw, bh = bg_img.size
+def apply_horizontal_motion_blur(im: Image.Image, radius: int = 6) -> Image.Image:
+    """Fast directional horizontal blur for moving train/scenery or vanish effect."""
+    if radius <= 1:
+        return im
+    arr = np.array(im, dtype=np.float32)
+    k = min(15, max(3, int(radius) | 1))
+    out = np.zeros_like(arr)
+    half = k // 2
+    for dx in range(-half, half + 1):
+        out += np.roll(arr, dx, axis=1)
+    out /= float(k)
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), mode=im.mode)
+
+
+def render_scrolling_parallax_layer(
+    stage: Image.Image,
+    layer_img: Image.Image,
+    t_sec: float,
+    scroll_speed_x: float = -0.18,
+    y_frac: float = 0.0,
+) -> None:
+    """Tile and scroll a seamless horizontal scenery layer behind foreground windows/cutouts."""
+    W, H = stage.size
+    lw, lh = layer_img.size
+    offset = int((t_sec * scroll_speed_x * lw)) % lw
+    y_px = int(H * y_frac)
+    # Blit wrapped tiles across full stage width
+    x = -offset
+    if x > 0:
+        x -= lw
+    while x < W:
+        if layer_img.mode == "RGBA":
+            stage.alpha_composite(layer_img, dest=(x, y_px))
+        else:
+            stage.paste(layer_img, (x, y_px))
+        x += lw
+
+
+def apply_vanish_fx(im: Image.Image, t_sec: float, vanish_cfg: Optional[Dict[str, Any]]) -> Tuple[Optional[Image.Image], float]:
+    """Optional 0.4s motion-blur + fade-out vanish effect; returns (processed_img_or_None, opacity)."""
+    if not vanish_cfg:
+        return im, 1.0
+    v_start = float(vanish_cfg.get("start_sec", 0.0))
+    v_dur = max(0.05, float(vanish_cfg.get("duration_sec", 0.4)))
+    if t_sec < v_start:
+        return im, 1.0
+    prog = (t_sec - v_start) / v_dur
+    if prog >= 1.0:
+        return None, 0.0
+    opacity = max(0.0, 1.0 - ease_in_out_cubic(prog))
+    blurred = apply_horizontal_motion_blur(im, radius=int(3 + 10 * prog))
+    arr = np.array(blurred, dtype=np.float32)
+    arr[..., 3] *= opacity
+    return Image.fromarray(arr.astype(np.uint8), mode="RGBA"), opacity
+
+
+def crop_zoom_pan_stage(
+    stage_img: Image.Image,
+    out_w: int,
+    out_h: int,
+    zoom: float,
+    focus_x: float = 0.5,
+    focus_y: float = 0.5,
+) -> Image.Image:
+    """Apply virtual camera zoom & focus crop on the unified scene stage."""
+    bw, bh = stage_img.size
     target_aspect = out_w / max(1, out_h)
     src_aspect = bw / max(1, bh)
 
     if src_aspect > target_aspect:
-        # Source is wider than target (e.g. 16:9 bg cropped to 9:16 Shorts)
         base_h = bh
         base_w = int(round(bh * target_aspect))
     else:
         base_w = bw
         base_h = int(round(bw / target_aspect))
 
-    cw = max(1, int(base_w / zoom))
-    ch = max(1, int(base_h / zoom))
-    max_dx = max(0, bw - cw)
-    cx = int(max_dx * (0.5 + pan_x_frac))
-    cx = max(0, min(max_dx, cx))
-    cy = max(0, (bh - ch) // 2)
-    return bg_img.crop((cx, cy, cx + cw, cy + ch)).resize((out_w, out_h), Image.Resampling.BICUBIC)
+    zoom = max(1.0, zoom)
+    cw = max(2, int(base_w / zoom))
+    ch = max(2, int(base_h / zoom))
+    cx_center = int(bw * focus_x)
+    cy_center = int(bh * focus_y)
+    cx = max(0, min(bw - cw, cx_center - cw // 2))
+    cy = max(0, min(bh - ch, cy_center - ch // 2))
+
+    if cw == bw and ch == bh and (out_w, out_h) == (bw, bh):
+        return stage_img
+    return stage_img.crop((cx, cy, cx + cw, cy + ch)).resize((out_w, out_h), Image.Resampling.BILINEAR)
 
 
 def composite_actor(
@@ -129,58 +187,231 @@ def composite_actor(
     target_h = max(10, int(H * scale_h * stretch_y))
     aspect = actor_img.width / max(1, actor_img.height)
     target_w = max(10, int(target_h * aspect * squash_x))
-    im = actor_img.resize((target_w, target_h), Image.Resampling.LANCZOS)
+    im = actor_img.resize((target_w, target_h), Image.Resampling.BILINEAR)
 
     piv_x, piv_y = pivot
     if facing == "left":
         im = im.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
         piv_x = 1.0 - piv_x
-    if abs(tilt_deg) > 0.05:
-        im = im.rotate(tilt_deg, resample=Image.Resampling.BICUBIC, expand=True)
+    if abs(tilt_deg) > 0.15:
+        im = im.rotate(tilt_deg, resample=Image.Resampling.BILINEAR, expand=True)
 
     px = int(W * x_frac - im.width * piv_x)
     py = int(H * y_frac - im.height * piv_y + breath_dy)
     canvas.alpha_composite(im, dest=(px, py))
 
 
-def _resolve_background(scene: Dict[str, Any], lib: Optional[AssetLibrary], asset_root: Path) -> Image.Image:
+def build_scene_shot_cuts(
+    scene_cfg: Dict[str, Any],
+    s_start: float,
+    s_end: float,
+    lines: List[Dict[str, Any]],
+) -> List[Dict[str, Any]]:
+    """Build dynamic TV-cartoon shot list: Wide Establishing, 1.7x-2.0x Speaker Close-Up, and Listener Reaction Cuts."""
+    if scene_cfg.get("auto_cuts") is False:
+        cam = scene_cfg.get("camera", {})
+        return [{
+            "start": s_start, "end": s_end, "type": "wide",
+            "zoom_start": cam.get("zoom_start", 1.0), "zoom_end": cam.get("zoom_end", 1.06),
+            "focus_x": 0.5 + cam.get("pan_x", 0.0), "focus_y": 0.5,
+            "target_actor": None, "reaction_emotion": None,
+        }]
+
+    actors = scene_cfg.get("actors", [])
+    actor_map = {a["id"]: a for a in actors}
+    cam = scene_cfg.get("camera", {})
+    shots: List[Dict[str, Any]] = []
+
+    if not lines:
+        # Subdivide non-timed scene into 3.5s wide/close-up beats
+        dur = max(0.5, s_end - s_start)
+        beat = min(4.0, max(2.5, dur / 2.0))
+        cur = s_start
+        idx = 0
+        while cur < s_end - 0.05:
+            nxt = min(s_end, cur + beat)
+            if idx % 2 == 1 and actors:
+                act = actors[(idx // 2) % len(actors)]
+                shots.append({
+                    "start": cur, "end": nxt, "type": "speaker_closeup",
+                    "zoom_start": 1.75, "zoom_end": 1.84,
+                    "focus_x": act["x"], "focus_y": max(0.28, act["y"] - act["scale"] * 0.62),
+                    "target_actor": act["id"], "reaction_emotion": None,
+                })
+            else:
+                shots.append({
+                    "start": cur, "end": nxt, "type": "wide",
+                    "zoom_start": cam.get("zoom_start", 1.0), "zoom_end": cam.get("zoom_end", 1.06),
+                    "focus_x": 0.5 + cam.get("pan_x", 0.0), "focus_y": 0.5,
+                    "target_actor": None, "reaction_emotion": None,
+                })
+            cur = nxt
+            idx += 1
+        return shots
+
+    # Opening establishing wide shot (first 3.2s or first line's start)
+    cursor = s_start
+    for l_idx, ln in enumerate(lines):
+        ls = max(cursor, float(ln.get("start_sec", cursor)))
+        le = max(ls + 0.4, float(ln.get("end_sec", s_end)))
+        spk = ln.get("speaker", "narrator")
+        dur = le - ls
+
+        # First beat in scene opens wide for 3.2s before cutting in
+        if l_idx == 0:
+            wide_end = min(le, ls + 2.8)
+            shots.append({
+                "start": cursor, "end": wide_end, "type": "wide",
+                "zoom_start": cam.get("zoom_start", 1.0), "zoom_end": cam.get("zoom_end", 1.07),
+                "focus_x": 0.5, "focus_y": 0.5,
+                "target_actor": None, "reaction_emotion": None,
+            })
+            cursor = wide_end
+            if cursor >= le - 0.5:
+                continue
+            ls = cursor
+            dur = le - ls
+
+        if spk in actor_map:
+            act = actor_map[spk]
+            others = [a for a in actors if a["id"] != spk]
+            react_id = ln.get("reaction_speaker") or (others[0]["id"] if others else None)
+            react_emo = ln.get("reaction_emotion", "shocked")
+
+            if dur >= 3.6 and react_id and react_id in actor_map:
+                # Split long dialogue: Speaker Close-Up -> Listener Reaction Cut -> Speaker Close-Up
+                t1 = ls + dur * 0.48
+                t2 = ls + dur * 0.74
+                r_act = actor_map[react_id]
+                shots.append({
+                    "start": ls, "end": t1, "type": "speaker_closeup",
+                    "zoom_start": 1.78, "zoom_end": 1.88,
+                    "focus_x": act["x"], "focus_y": max(0.28, act["y"] - act["scale"] * 0.62),
+                    "target_actor": spk, "reaction_emotion": None,
+                })
+                shots.append({
+                    "start": t1, "end": t2, "type": "listener_reaction",
+                    "zoom_start": 1.74, "zoom_end": 1.80,
+                    "focus_x": r_act["x"], "focus_y": max(0.28, r_act["y"] - r_act["scale"] * 0.62),
+                    "target_actor": react_id, "reaction_emotion": react_emo,
+                })
+                shots.append({
+                    "start": t2, "end": le, "type": "speaker_closeup",
+                    "zoom_start": 1.82, "zoom_end": 1.92,
+                    "focus_x": act["x"], "focus_y": max(0.28, act["y"] - act["scale"] * 0.62),
+                    "target_actor": spk, "reaction_emotion": None,
+                })
+            else:
+                shots.append({
+                    "start": ls, "end": le, "type": "speaker_closeup",
+                    "zoom_start": 1.76, "zoom_end": 1.86,
+                    "focus_x": act["x"], "focus_y": max(0.28, act["y"] - act["scale"] * 0.62),
+                    "target_actor": spk, "reaction_emotion": None,
+                })
+        else:
+            # Narrator beat: alternate Wide and 1.72x Medium/Close-Up every ~4.2s
+            cur = ls
+            sub_idx = 0
+            while cur < le - 0.1:
+                nxt = min(le, cur + 4.2)
+                if sub_idx % 2 == 1 and actors:
+                    act = actors[(l_idx + sub_idx) % len(actors)]
+                    shots.append({
+                        "start": cur, "end": nxt, "type": "speaker_closeup",
+                        "zoom_start": 1.70, "zoom_end": 1.76,
+                        "focus_x": act["x"], "focus_y": max(0.30, act["y"] - act["scale"] * 0.58),
+                        "target_actor": act["id"], "reaction_emotion": None,
+                    })
+                else:
+                    shots.append({
+                        "start": cur, "end": nxt, "type": "wide",
+                        "zoom_start": 1.01, "zoom_end": 1.07,
+                        "focus_x": 0.5, "focus_y": 0.5,
+                        "target_actor": None, "reaction_emotion": None,
+                    })
+                cur = nxt
+                sub_idx += 1
+        cursor = le
+
+    if cursor < s_end - 0.05:
+        shots.append({
+            "start": cursor, "end": s_end, "type": "wide",
+            "zoom_start": 1.02, "zoom_end": 1.0,
+            "focus_x": 0.5, "focus_y": 0.5,
+            "target_actor": None, "reaction_emotion": None,
+        })
+    return shots or [{
+        "start": s_start, "end": s_end, "type": "wide",
+        "zoom_start": 1.0, "zoom_end": 1.05, "focus_x": 0.5, "focus_y": 0.5,
+        "target_actor": None, "reaction_emotion": None,
+    }]
+
+
+def _resolve_background(scene: Dict[str, Any], lib: Optional[AssetLibrary], asset_root: Path, W: int, H: int) -> Image.Image:
+    if lib is not None and scene.get("background_id"):
+        item = lib.get(scene["background_id"])
+        if item:
+            p = lib.resolve_path(item)
+            if p.exists():
+                return Image.open(p).convert("RGB").resize((W, H), Image.Resampling.BILINEAR)
     if "background" in scene and scene["background"]:
         p = resolve_asset_file(scene["background"], asset_root=asset_root)
         if p.exists():
-            return Image.open(p).convert("RGB")
+            return Image.open(p).convert("RGB").resize((W, H), Image.Resampling.BILINEAR)
     if lib is not None:
-        if scene.get("background_id"):
-            item = lib.get(scene["background_id"])
-            if item:
-                p = lib.resolve_path(item)
-                if p.exists():
-                    return Image.open(p).convert("RGB")
         auto = scene.get("auto_pick_background")
         if auto:
             item = lib.pick(auto.get("category", "village_house_town_backgrounds"), tags=auto.get("tags"))
             if item:
                 p = lib.resolve_path(item)
                 if p.exists():
-                    return Image.open(p).convert("RGB")
+                    return Image.open(p).convert("RGB").resize((W, H), Image.Resampling.BILINEAR)
     raise FileNotFoundError(f"Could not resolve background for scene {scene.get('id')}")
 
 
-def _select_atlas_pose(is_talking: bool, talk_energy: float, t_sec: float, s_prog: float, actor_cfg: Dict[str, Any]) -> str:
-    if actor_cfg.get("pose"):
+def select_lip_sync_pose(
+    is_talking: bool,
+    norm_amp: float,
+    t_sec: float,
+    s_prog: float,
+    actor_cfg: Dict[str, Any],
+    shot: Optional[Dict[str, Any]] = None,
+) -> str:
+    """Select sprite-atlas pose from real audio RMS amplitude, blink cadence, sitting state, and shot reaction."""
+    aid = actor_cfg["id"]
+    if shot and shot.get("type") == "listener_reaction" and shot.get("target_actor") == aid:
+        if shot.get("reaction_emotion"):
+            return str(shot["reaction_emotion"])
+
+    if actor_cfg.get("pose") and not is_talking:
         return str(actor_cfg["pose"])
-    if s_prog < 0.14 and actor_cfg.get("walk_in", False):
+
+    if s_prog < 0.12 and actor_cfg.get("walk_in", False):
         return "walk_1" if int(t_sec * 6.0) % 2 == 0 else "walk_2"
-    if is_talking and talk_energy > 0.18:
-        return "talk_wide" if (int(t_sec * 8.0) % 2 == 0 and talk_energy > 0.45) else "talk_open"
-    # Periodic natural blink (~180ms every 3.4 seconds)
-    if (t_sec % 3.4) < 0.18:
-        return "blink"
-    return "idle"
+
+    # Natural eye blink (~180ms every 3.4s, staggered by actor x)
+    blink_phase = (t_sec + actor_cfg.get("x", 0.5) * 1.1) % 3.4
+    if blink_phase < 0.18 and not is_talking:
+        return "eyes_closed"
+
+    if is_talking:
+        if norm_amp >= 0.48:
+            return "talk_both_hands" if int(t_sec * 3.0) % 3 == 0 else "talk_wide"
+        if norm_amp >= 0.14:
+            return "talk_one_hand" if int(t_sec * 3.0) % 3 == 0 else "talk_open"
+        return "closed"
+
+    if actor_cfg.get("sitting", False):
+        return "sit_idle"
+    if actor_cfg.get("emotion"):
+        return str(actor_cfg["emotion"])
+    return "stand_idle"
 
 
 def _render_scene_frame(
     scene_cfg: Dict[str, Any],
     lines: List[Dict[str, Any]],
+    shots: List[Dict[str, Any]],
     t_sec: float,
     s_start: float,
     s_end: float,
@@ -189,59 +420,77 @@ def _render_scene_frame(
     H: int,
     is_shorts: bool,
     bgs: Dict[str, Image.Image],
+    parallax_cache: Dict[str, List[Tuple[Image.Image, float, float]]],
+    overlays_cache: Dict[str, Image.Image],
     chars: Dict[str, Image.Image],
     atlases: Dict[str, Tuple[Image.Image, Dict[str, Any]]],
+    pose_crop_cache: Dict[Tuple[str, str], Tuple[Image.Image, Tuple[float, float]]],
     props_cache: Dict[str, Image.Image],
     rms: List[float],
+    rms_p90: float,
     caption_font: Optional[ImageFont.FreeTypeFont],
 ) -> Image.Image:
+    sid = scene_cfg["id"]
     s_prog = (t_sec - s_start) / max(0.01, (s_end - s_start))
-    eased = ease_in_out_cubic(s_prog)
 
-    cam = scene_cfg.get("camera", {})
-    z = cam.get("zoom_start", 1.0) + (cam.get("zoom_end", 1.06) - cam.get("zoom_start", 1.0)) * eased
-    px = cam.get("pan_x", 0.0) * (eased - 0.5) * 2.0
+    # Build base stage at world resolution (bg + scrolling parallax + window/coach overlay)
+    stage = bgs[sid].convert("RGBA")
+    for layer_img, speed_x, y_frac in parallax_cache.get(sid, []):
+        render_scrolling_parallax_layer(stage, layer_img, t_sec, scroll_speed_x=speed_x, y_frac=y_frac)
+    if sid in overlays_cache:
+        stage.alpha_composite(overlays_cache[sid], dest=(0, 0))
 
-    frame = crop_zoom_pan(bgs[scene_cfg["id"]], W, H, z, px).convert("RGBA")
+    # Active shot cut
+    active_shot = shots[-1]
+    for sh in shots:
+        if sh["start"] <= t_sec <= sh["end"] + 0.05:
+            active_shot = sh
+            break
+    sh_prog = ease_in_out_cubic((t_sec - active_shot["start"]) / max(0.05, active_shot["end"] - active_shot["start"]))
+    zoom = active_shot["zoom_start"] + (active_shot["zoom_end"] - active_shot["zoom_start"]) * sh_prog
 
+    # Audio RMS & active speaker
     amp = rms[f_idx] if f_idx < len(rms) else (0.04 if (f_idx % 20) < 10 else 0.005)
+    norm_amp = min(1.0, amp / max(0.02, rms_p90))
     speaking_id = None
     active_line = None
     for ln in lines:
-        if ln["start_sec"] <= t_sec <= ln["end_sec"]:
+        if ln.get("start_sec", 0.0) <= t_sec <= ln.get("end_sec", 0.0):
             speaking_id = ln["speaker"]
             active_line = ln
             break
 
-    # Adjust vertical/scale slightly for 9:16 vertical framing
-    scale_mul = 0.58 if is_shorts else 1.0
-    y_shift = -0.10 if is_shorts else 0.0
+    scale_mul = 0.72 if is_shorts else 1.0
+    y_shift = -0.05 if is_shorts else 0.0
 
     for a_idx, actor in enumerate(scene_cfg.get("actors", [])):
         aid = actor["id"]
-        is_talking = (speaking_id == aid) or (speaking_id is None and a_idx == 0)
-        breath_dy = math.sin(t_sec * 2.4 + a_idx * 1.3) * 4.5
-        talk_energy = min(1.0, amp * 11.0) if is_talking else 0.0
-        stretch_y = 1.0 + 0.022 * talk_energy * abs(math.sin(t_sec * 12.0))
+        is_talking = (speaking_id == aid) or (speaking_id is None and a_idx == 0 and norm_amp >= 0.14)
+        breath_dy = math.sin(t_sec * 2.4 + a_idx * 1.3) * 3.5
+        talk_energy = norm_amp if is_talking else 0.0
+        stretch_y = 1.0 + 0.020 * talk_energy * abs(math.sin(t_sec * 12.0))
         squash_x = 1.0 / math.sqrt(stretch_y)
-        tilt = math.sin(t_sec * 5.0 + a_idx) * (2.6 * talk_energy + 0.45)
+        tilt = math.sin(t_sec * 4.5 + a_idx) * (2.2 * talk_energy + 0.35)
 
         if aid in atlases:
-            a_img, a_meta = atlases[aid]
-            pose_name = _select_atlas_pose(is_talking, talk_energy, t_sec, s_prog, actor)
-            actor_im, pivot = crop_atlas_frame(a_img, a_meta, pose_name)
+            pose_name = select_lip_sync_pose(is_talking, norm_amp, t_sec, s_prog, actor, shot=active_shot)
+            key = (aid, pose_name)
+            if key not in pose_crop_cache:
+                a_img, a_meta = atlases[aid]
+                pose_crop_cache[key] = crop_atlas_frame(a_img, a_meta, pose_name)
+            actor_im, pivot = pose_crop_cache[key]
         else:
             actor_im = chars[aid]
             pivot = (0.5, 1.0)
 
-        x_pos = actor["x"] - px * 0.12
-        if is_shorts:
-            x_pos = 0.5 + (x_pos - 0.5) * 0.78
+        actor_im, opacity = apply_vanish_fx(actor_im, t_sec, actor.get("vanish"))
+        if actor_im is None or opacity <= 0.01:
+            continue
 
         composite_actor(
-            frame,
+            stage,
             actor_im,
-            x_pos,
+            actor["x"],
             actor["y"] + y_shift,
             actor["scale"] * scale_mul,
             actor.get("facing", "right"),
@@ -254,13 +503,13 @@ def _render_scene_frame(
 
     for prop in scene_cfg.get("props", []):
         p_img = props_cache[prop["image"]]
-        px_prop = prop["x"] - px * 0.18
-        if is_shorts:
-            px_prop = 0.5 + (px_prop - 0.5) * 0.78
+        p_img, opacity = apply_vanish_fx(p_img, t_sec, prop.get("vanish"))
+        if p_img is None or opacity <= 0.01:
+            continue
         composite_actor(
-            frame,
+            stage,
             p_img,
-            px_prop,
+            prop["x"],
             prop["y"] + y_shift,
             prop["scale"] * scale_mul,
             "right",
@@ -271,7 +520,16 @@ def _render_scene_frame(
             pivot=(0.5, 1.0),
         )
 
-    # 9:16 YouTube Shorts captions only (keep 16:9 clean without bottom subtitles)
+    # Apply virtual camera close-up / wide crop across the unified stage
+    frame = crop_zoom_pan_stage(
+        stage,
+        W,
+        H,
+        zoom=zoom,
+        focus_x=active_shot.get("focus_x", 0.5),
+        focus_y=active_shot.get("focus_y", 0.5),
+    )
+
     if is_shorts and active_line and caption_font is not None:
         l_prog = (t_sec - active_line["start_sec"]) / max(0.05, active_line["end_sec"] - active_line["start_sec"])
         draw_shorts_caption(frame, active_line["text"], l_prog, caption_font)
@@ -305,6 +563,9 @@ def render_video(
         lib = None
 
     rms = json.loads(Path(rms_path).read_text()) if (rms_path and Path(rms_path).exists()) else []
+    rms_nonzero = [v for v in rms if v > 0.002]
+    rms_p90 = float(np.percentile(rms_nonzero, 90)) if rms_nonzero else 0.08
+
     timeline = (
         json.loads(Path(timeline_path).read_text(encoding="utf-8"))
         if (timeline_path and Path(timeline_path).exists())
@@ -339,13 +600,43 @@ def render_video(
 
     total_frames = max(1, int(round(total_dur * FPS)))
 
-    # Preload backgrounds
-    bgs = {s["id"]: _resolve_background(s, lib, asset_root) for s in cfg["scenes"]}
+    # Preload backgrounds (at stage size) + scrolling parallax layers + window overlays
+    stage_w, stage_h = (1920, 1080) if is_shorts else (W, H)
+    bgs = {s["id"]: _resolve_background(s, lib, asset_root, stage_w, stage_h) for s in cfg["scenes"]}
 
-    # Preload characters & optional sprite atlases + episode outfit palette swap
+    parallax_cache: Dict[str, List[Tuple[Image.Image, float, float]]] = {}
+    overlays_cache: Dict[str, Image.Image] = {}
+    for s in cfg["scenes"]:
+        sid = s["id"]
+        layers = []
+        for pl in s.get("parallax_layers", []):
+            pl_ref = pl.get("image", "")
+            if lib is not None and pl.get("asset_id"):
+                pl_item = lib.get(pl["asset_id"])
+                if pl_item and lib.resolve_path(pl_item).exists():
+                    pl_ref = str(lib.resolve_path(pl_item))
+            p_path = resolve_asset_file(pl_ref, asset_root=asset_root)
+            if p_path.exists():
+                lim = Image.open(p_path).convert("RGBA" if pl.get("alpha", 1.0) < 1.0 else "RGB")
+                scale_h = float(pl.get("scale_h", 1.0))
+                th = max(10, int(stage_h * scale_h))
+                tw = max(10, int(th * (lim.width / max(1, lim.height))))
+                lim = lim.resize((tw, th), Image.Resampling.BILINEAR)
+                if pl.get("motion_blur", 0) > 1:
+                    lim = apply_horizontal_motion_blur(lim, radius=int(pl["motion_blur"]))
+                layers.append((lim, float(pl.get("scroll_speed_x", -0.18)), float(pl.get("y", 0.0))))
+        if layers:
+            parallax_cache[sid] = layers
+        if s.get("foreground_overlay"):
+            ov_p = resolve_asset_file(s["foreground_overlay"], asset_root=asset_root)
+            if ov_p.exists():
+                overlays_cache[sid] = Image.open(ov_p).convert("RGBA").resize((stage_w, stage_h), Image.Resampling.BILINEAR)
+
+    # Preload characters & sprite atlases + episode outfit palette swap
     episode_palette = cfg.get("anti_reused_content", {}).get("outfit_palette_shift")
     chars: Dict[str, Image.Image] = {}
     atlases: Dict[str, Tuple[Image.Image, Dict[str, Any]]] = {}
+    pose_crop_cache: Dict[Tuple[str, str], Tuple[Image.Image, Tuple[float, float]]] = {}
 
     for cid, c in cfg.get("characters", {}).items():
         palette = c.get("outfit_shift", episode_palette)
@@ -372,7 +663,6 @@ def render_video(
             im = swap_outfit_palette(im, palette)
         chars[cid] = im
 
-    # Preload props
     props_cache: Dict[str, Image.Image] = {}
     for s in cfg["scenes"]:
         for p in s.get("props", []):
@@ -387,6 +677,10 @@ def render_video(
                 p["image"] = key
 
     scene_map = {s["id"]: s for s in cfg["scenes"]}
+    scene_shots = {
+        sid: build_scene_shot_cuts(scene_map[sid], s_start, s_end, lines)
+        for sid, s_start, s_end, lines in scene_spans
+    }
     caption_font = load_devanagari_font(size=54) if is_shorts else None
     Path(out_mp4).parent.mkdir(parents=True, exist_ok=True)
 
@@ -399,7 +693,7 @@ def render_video(
     if audio_path and Path(audio_path).exists():
         cmd += ["-i", str(audio_path), "-shortest"]
     cmd += [
-        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "medium", "-crf", "20",
+        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "medium", "-crf", "21",
         "-c:a", "aac", "-b:a", "192k", "-ar", "44100",
         "-movflags", "+faststart",
         str(out_mp4),
@@ -417,17 +711,18 @@ def render_video(
 
             sid, s_start, s_end, lines = scene_spans[sp_idx]
             curr_frame = _render_scene_frame(
-                scene_map[sid], lines, t_sec, s_start, s_end, f_idx, W, H, is_shorts,
-                bgs, chars, atlases, props_cache, rms, caption_font,
+                scene_map[sid], lines, scene_shots[sid], t_sec, s_start, s_end, f_idx, W, H, is_shorts,
+                bgs, parallax_cache, overlays_cache, chars, atlases, pose_crop_cache, props_cache,
+                rms, rms_p90, caption_font,
             )
 
-            # Smooth 0.35s cross-dissolve transition from previous scene
             dt_in = t_sec - s_start
             if sp_idx > 0 and 0.0 <= dt_in < CROSS_DISSOLVE_SEC:
                 prev_sid, p_start, p_end, p_lines = scene_spans[sp_idx - 1]
                 prev_frame = _render_scene_frame(
-                    scene_map[prev_sid], p_lines, t_sec, p_start, p_end, f_idx, W, H, is_shorts,
-                    bgs, chars, atlases, props_cache, rms, caption_font,
+                    scene_map[prev_sid], p_lines, scene_shots[prev_sid], t_sec, p_start, p_end, f_idx, W, H, is_shorts,
+                    bgs, parallax_cache, overlays_cache, chars, atlases, pose_crop_cache, props_cache,
+                    rms, rms_p90, caption_font,
                 )
                 blend_alpha = ease_in_out_cubic(dt_in / CROSS_DISSOLVE_SEC)
                 curr_frame = Image.blend(prev_frame, curr_frame, blend_alpha)
@@ -443,7 +738,7 @@ def render_video(
 
 
 def main():
-    parser = argparse.ArgumentParser(description="2.5D Studio Cutout & Sprite-Atlas Animator")
+    parser = argparse.ArgumentParser(description="2.5D TV-Cartoon Studio Animator")
     parser.add_argument("config", help="Path to story_config.json")
     parser.add_argument("audio", help="Path to mastered MP3/WAV")
     parser.add_argument("out_mp4", help="Output MP4 path")

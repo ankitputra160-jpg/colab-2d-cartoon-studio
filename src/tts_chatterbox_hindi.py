@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate multi-character Hindi voiceovers using Chatterbox Multilingual V3 on Colab GPU (with edge-tts fallback)."""
+"""Generate multi-character Hindi voiceovers using Chatterbox Multilingual V3 on Colab GPU (with aecho reverb & edge-tts fallback)."""
 
 import asyncio
 import json
@@ -21,7 +21,6 @@ def chunk_hindi_text(text: str, max_chars: int = 175):
         if not p:
             continue
         if len(p) > max_chars:
-            # Hard-split oversized sentence cleanly at word boundaries
             words = p.split()
             for w in words:
                 if len(cur) + len(w) + 1 <= max_chars:
@@ -40,6 +39,27 @@ def chunk_hindi_text(text: str, max_chars: int = 175):
     if cur:
         chunks.append(cur)
     return chunks or [text.strip()]
+
+
+def apply_voice_effect(wav_np: np.ndarray, sr: int, effect: Optional[str], work_dir: Path) -> np.ndarray:
+    """Apply optional dramatic FFmpeg aecho reverb to a line audio array."""
+    if not effect or effect.lower() not in ("reverb", "echo", "dramatic", "mystery"):
+        return wav_np
+    in_w = work_dir / "_fx_in.wav"
+    out_w = work_dir / "_fx_out.wav"
+    try:
+        sf.write(str(in_w), wav_np, sr)
+        subprocess.run(
+            ["ffmpeg", "-y", "-i", str(in_w), "-af", "aecho=0.8:0.88:60:0.4", str(out_w)],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        processed, _ = sf.read(str(out_w), dtype="float32")
+        return processed.astype(np.float32)
+    except Exception:
+        return wav_np
+    finally:
+        in_w.unlink(missing_ok=True)
+        out_w.unlink(missing_ok=True)
 
 
 def _load_chatterbox(device: str = "cuda"):
@@ -97,8 +117,8 @@ def generate_story_audio(config_path: str, out_dir: str, device: str = "cuda"):
     timeline = []
     full_audio = []
     cursor_sec = 0.0
-    pause_samples = int(0.35 * sr)
-    scene_gap_samples = int(0.85 * sr)
+    pause_samples = int(0.32 * sr)
+    scene_gap_samples = int(0.75 * sr)
 
     char_cfgs = cfg.get("characters", {})
     lang_id = cfg.get("language", "hi")
@@ -116,6 +136,7 @@ def generate_story_audio(config_path: str, out_dir: str, device: str = "cuda"):
 
             cfg_w = float(spk_cfg.get("cfg_weight", 0.35))
             exag = float(spk_cfg.get("exaggeration", 0.60))
+            effect = line.get("effect") or spk_cfg.get("effect")
 
             chunks = chunk_hindi_text(text)
             line_wavs = []
@@ -128,8 +149,17 @@ def generate_story_audio(config_path: str, out_dir: str, device: str = "cuda"):
                     }
                     if ref_path:
                         kwargs["audio_prompt_path"] = str(ref_path)
-                    wav_t = model.generate(ch, **kwargs)
-                    wav_np = wav_t.squeeze().detach().cpu().numpy().astype(np.float32)
+                    try:
+                        wav_t = model.generate(ch, **kwargs)
+                        wav_np = wav_t.squeeze().detach().cpu().numpy().astype(np.float32)
+                    except Exception:
+                        tmp_w = out / f"_tmp_{scene['id']}_{l_idx}_{ch_idx}.wav"
+                        try:
+                            wav_np = _edge_tts_synth(ch, spk, tmp_w, sr=sr)
+                        except Exception:
+                            wav_np = _offline_synth_fallback(ch, sr=sr)
+                        finally:
+                            tmp_w.unlink(missing_ok=True)
                 else:
                     tmp_w = out / f"_tmp_{scene['id']}_{l_idx}_{ch_idx}.wav"
                     try:
@@ -139,9 +169,11 @@ def generate_story_audio(config_path: str, out_dir: str, device: str = "cuda"):
                     finally:
                         tmp_w.unlink(missing_ok=True)
                 line_wavs.append(wav_np)
-                line_wavs.append(np.zeros(int(0.18 * sr), dtype=np.float32))
+                if ch_idx < len(chunks) - 1:
+                    line_wavs.append(np.zeros(int(0.16 * sr), dtype=np.float32))
 
             line_audio = np.concatenate(line_wavs)
+            line_audio = apply_voice_effect(line_audio, sr, effect, out)
             clip_file = out / f"{scene['id']}_line_{l_idx:02d}_{spk}.wav"
             sf.write(str(clip_file), line_audio, sr)
 
@@ -149,6 +181,9 @@ def generate_story_audio(config_path: str, out_dir: str, device: str = "cuda"):
             line_entries.append({
                 "speaker": spk,
                 "text": text,
+                "emotion": line.get("emotion", "neutral"),
+                "reaction_speaker": line.get("reaction_speaker"),
+                "reaction_emotion": line.get("reaction_emotion", "shocked"),
                 "start_sec": round(cursor_sec, 3),
                 "end_sec": round(cursor_sec + l_dur, 3),
                 "clip": str(clip_file),
@@ -180,6 +215,7 @@ def generate_story_audio(config_path: str, out_dir: str, device: str = "cuda"):
 
     meta = {
         "sample_rate": sr,
+        "fps": fps,
         "backend": backend,
         "duration_sec": round(len(master_raw) / sr, 3),
         "raw_wav": str(raw_wav),
@@ -187,7 +223,7 @@ def generate_story_audio(config_path: str, out_dir: str, device: str = "cuda"):
     }
     (out / "timeline.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     (out / "rms_30fps.json").write_text(json.dumps(rms_vals), encoding="utf-8")
-    print(f"[TTS] Done ({backend})! Duration={meta['duration_sec']}s -> {raw_wav}")
+    print(f"[TTS] Done ({backend})! Duration={meta['duration_sec']}s @ {fps}fps -> {raw_wav}")
     return meta
 
 
