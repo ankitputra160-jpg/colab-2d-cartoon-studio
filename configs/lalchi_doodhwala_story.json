@@ -1,0 +1,193 @@
+{
+  "project_name": "lalchi_doodhwala",
+  "language": "hi",
+  "style_group": "indian_2d_saral",
+  "aspect_ratio": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "anti_reused_content": {
+    "episode_id": "lalchi_doodhwala_01",
+    "unique_opening_hook": true,
+    "script_adaptation_rule": "original_hindi_moral_story"
+  },
+  "characters": {
+    "doodhwala": {
+      "sheet": "characters_modular/saral_mohan_farmer.png",
+      "layout": "saral_standard_v1",
+      "style_group": "indian_2d_saral",
+      "voice_ref": "assets/voices/raju_ref.wav",
+      "cfg_weight": 0.35,
+      "exaggeration": 0.65
+    },
+    "meera": {
+      "sheet": "characters_modular/saral_meera_saree.png",
+      "layout": "saral_standard_v1",
+      "style_group": "indian_2d_saral",
+      "voice_ref": "assets/voices/meera_ref.wav",
+      "cfg_weight": 0.35,
+      "exaggeration": 0.64
+    },
+    "sarpanch": {
+      "sheet": "characters_modular/saral_pandit_sharma.png",
+      "layout": "saral_standard_v1",
+      "style_group": "indian_2d_saral",
+      "voice_ref": "assets/voices/seth_ref.wav",
+      "cfg_weight": 0.30,
+      "exaggeration": 0.70
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "mood": "indian village morning",
+      "scale_profile": "wide_outdoor",
+      "background": "backgrounds_2d/bg_village_morning.png",
+      "camera": {
+        "zoom_start": 1.0,
+        "zoom_end": 1.05,
+        "pan_x": 0.02
+      },
+      "actors": [
+        {
+          "id": "doodhwala",
+          "x": 0.34,
+          "y": 0.88,
+          "scale": 0.43,
+          "facing": "right"
+        },
+        {
+          "id": "meera",
+          "x": 0.66,
+          "y": 0.88,
+          "scale": 0.42,
+          "facing": "left"
+        }
+      ],
+      "props": [],
+      "lines": [
+        {
+          "speaker": "doodhwala",
+          "text": "ताज़ा दूध ले लो! आज तो नदी का थोड़ा पानी मिलाकर दोगुना मुनाफा कमाऊँगा, किसी को पता भी नहीं चलेगा!",
+          "reaction_speaker": "meera",
+          "reaction_emotion": "shocked"
+        },
+        {
+          "speaker": "meera",
+          "text": "अरे भैया, आज तुम्हारा दूध इतना पतला क्यों दिख रहा है?",
+          "reaction_speaker": "doodhwala",
+          "reaction_emotion": "happy"
+        }
+      ]
+    },
+    {
+      "id": "scene_02",
+      "mood": "indian village market",
+      "scale_profile": "wide_outdoor",
+      "background": "backgrounds_2d/bg_village_market.png",
+      "camera": {
+        "zoom_start": 1.0,
+        "zoom_end": 1.06,
+        "pan_x": -0.02
+      },
+      "actors": [
+        {
+          "id": "meera",
+          "x": 0.32,
+          "y": 0.88,
+          "scale": 0.42,
+          "facing": "right"
+        },
+        {
+          "id": "sarpanch",
+          "x": 0.68,
+          "y": 0.88,
+          "scale": 0.44,
+          "facing": "left"
+        }
+      ],
+      "props": [],
+      "lines": [
+        {
+          "speaker": "meera",
+          "text": "सरपंच जी, देखिए! इस दूध में तो आधा पानी मिला हुआ है!",
+          "reaction_speaker": "sarpanch",
+          "reaction_emotion": "shocked"
+        }
+      ]
+    },
+    {
+      "id": "scene_03",
+      "mood": "evening sunset panchayat",
+      "scale_profile": "wide_outdoor",
+      "background": "backgrounds_2d/bg_evening_panchayat.png",
+      "camera": {
+        "zoom_start": 1.02,
+        "zoom_end": 1.06,
+        "pan_x": 0.0
+      },
+      "actors": [
+        {
+          "id": "sarpanch",
+          "x": 0.32,
+          "y": 0.88,
+          "scale": 0.44,
+          "facing": "right"
+        },
+        {
+          "id": "doodhwala",
+          "x": 0.68,
+          "y": 0.88,
+          "scale": 0.43,
+          "facing": "left"
+        }
+      ],
+      "props": [],
+      "lines": [
+        {
+          "speaker": "sarpanch",
+          "text": "भोला, लालच में आकर तुमने गाँव का भरोसा तोड़ा है! बेईमानी का पैसा कभी टिकता नहीं!",
+          "effect": "reverb",
+          "reaction_speaker": "doodhwala",
+          "reaction_emotion": "sad"
+        }
+      ]
+    },
+    {
+      "id": "scene_04",
+      "mood": "indian cozy house interior",
+      "scale_profile": "wide_outdoor",
+      "background": "backgrounds_2d/bg_cozy_house_interior.png",
+      "camera": {
+        "zoom_start": 1.0,
+        "zoom_end": 1.05,
+        "pan_x": 0.01
+      },
+      "actors": [
+        {
+          "id": "doodhwala",
+          "x": 0.34,
+          "y": 0.88,
+          "scale": 0.43,
+          "facing": "right"
+        },
+        {
+          "id": "meera",
+          "x": 0.66,
+          "y": 0.88,
+          "scale": 0.42,
+          "facing": "left"
+        }
+      ],
+      "props": [],
+      "lines": [
+        {
+          "speaker": "doodhwala",
+          "text": "मुझे माफ़ कर दो बहन! आज से मैं हमेशा सौ प्रतिशत शुद्ध दूध ही बेचूँगा। ईमानदारी ही सबसे बड़ी कमाई है!",
+          "reaction_speaker": "meera",
+          "reaction_emotion": "happy"
+        }
+      ]
+    }
+  ]
+}
