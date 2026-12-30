@@ -1,0 +1,198 @@
+{
+  "project_name": "raju_kumhar_anokha_ghada",
+  "language": "hi",
+  "aspect_ratio": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "anti_reused_content": {
+    "episode_id": "ep_001",
+    "outfit_palette_shift": "sky_blue_kurta_v1",
+    "unique_opening_hook": true,
+    "unique_ending_beat": true,
+    "script_adaptation_rule": "90_percent_story_10_percent_fresh_phrasing"
+  },
+  "characters": {
+    "raju": {
+      "image": "assets/characters/char_raju_front.png",
+      "voice_ref": "assets/voices/raju_ref.wav",
+      "cfg_weight": 0.35,
+      "exaggeration": 0.6
+    },
+    "meera": {
+      "image": "assets/characters/char_meera_front.png",
+      "voice_ref": "assets/voices/meera_ref.wav",
+      "cfg_weight": 0.35,
+      "exaggeration": 0.62
+    },
+    "seth": {
+      "image": "assets/characters/char_seth_front.png",
+      "voice_ref": "assets/voices/seth_ref.wav",
+      "cfg_weight": 0.3,
+      "exaggeration": 0.72
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "background": "assets/backgrounds/bg_village_morning.png",
+      "mood": "warm_village",
+      "camera": {
+        "zoom_start": 1.0,
+        "zoom_end": 1.08,
+        "pan_x": 0.02
+      },
+      "actors": [
+        {
+          "id": "raju",
+          "x": 0.36,
+          "y": 0.94,
+          "scale": 0.62,
+          "facing": "right"
+        }
+      ],
+      "props": [
+        {
+          "image": "assets/props/prop_magic_pot.png",
+          "x": 0.56,
+          "y": 0.92,
+          "scale": 0.24
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "चंदनपुर गाँव की सुबह हमेशा राजू कुम्हार के चाक की मीठी आवाज़ से शुरू होती थी।"
+        }
+      ]
+    },
+    {
+      "id": "scene_02",
+      "background": "assets/backgrounds/bg_cozy_house_interior.png",
+      "mood": "warm_home",
+      "camera": {
+        "zoom_start": 1.02,
+        "zoom_end": 1.07,
+        "pan_x": -0.02
+      },
+      "actors": [
+        {
+          "id": "raju",
+          "x": 0.32,
+          "y": 0.95,
+          "scale": 0.66,
+          "facing": "right"
+        },
+        {
+          "id": "meera",
+          "x": 0.68,
+          "y": 0.95,
+          "scale": 0.64,
+          "facing": "left"
+        }
+      ],
+      "props": [
+        {
+          "image": "assets/props/prop_magic_pot.png",
+          "x": 0.5,
+          "y": 0.92,
+          "scale": 0.22
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "raju",
+          "text": "मीरा, ज़रा देखो तो! तीन दिनों की मेहनत के बाद मेरा सबसे खास घड़ा तैयार हो गया है।"
+        },
+        {
+          "speaker": "meera",
+          "text": "अरे वाह राजू! इस पर मोर की नक्काशी तो सच में कमाल की लग रही है।"
+        }
+      ]
+    },
+    {
+      "id": "scene_03",
+      "background": "assets/backgrounds/bg_village_market.png",
+      "mood": "tension_deal",
+      "camera": {
+        "zoom_start": 1.0,
+        "zoom_end": 1.09,
+        "pan_x": 0.015
+      },
+      "actors": [
+        {
+          "id": "seth",
+          "x": 0.3,
+          "y": 0.95,
+          "scale": 0.68,
+          "facing": "right"
+        },
+        {
+          "id": "raju",
+          "x": 0.7,
+          "y": 0.95,
+          "scale": 0.64,
+          "facing": "left"
+        }
+      ],
+      "props": [
+        {
+          "image": "assets/props/prop_magic_pot.png",
+          "x": 0.52,
+          "y": 0.93,
+          "scale": 0.23
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "seth",
+          "text": "अरे ओ राजू कुम्हार! मुझे अगले सोमवार सुबह तक पूरे सौ घड़े चाहिए, बिना किसी दाग के।"
+        },
+        {
+          "speaker": "raju",
+          "text": "चिंता मत कीजिए सेठ जी, सोमवार सुबह पूरे सौ घड़े आपकी हवेली में होंगे।"
+        }
+      ]
+    },
+    {
+      "id": "scene_04",
+      "background": "assets/backgrounds/bg_evening_panchayat.png",
+      "mood": "warm_ending",
+      "camera": {
+        "zoom_start": 1.06,
+        "zoom_end": 1.0,
+        "pan_x": 0.0
+      },
+      "actors": [
+        {
+          "id": "raju",
+          "x": 0.3,
+          "y": 0.95,
+          "scale": 0.62,
+          "facing": "right"
+        },
+        {
+          "id": "meera",
+          "x": 0.48,
+          "y": 0.95,
+          "scale": 0.6,
+          "facing": "right"
+        },
+        {
+          "id": "seth",
+          "x": 0.72,
+          "y": 0.95,
+          "scale": 0.65,
+          "facing": "left"
+        }
+      ],
+      "props": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "उस दिन पूरे गाँव ने देखा कि सच्ची मेहनत और ईमानदारी के आगे बड़े से बड़ा घमंड भी झुक जाता है।"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+# Secrets & Environment
+.env
+.env.*
+*.key
+*.pem
+*token*
+
+# Heavy AI Models & Weights (Download inside Colab, never push to GitHub)
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.bin
+*.onnx
+models/
+checkpoints/
+
+# Bulk Generated Assets (Stored persistently in Google Drive inside Colab)
+assets/generated/
+
+# Rendered Videos & Large Audio Outputs
+output/
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+!assets/voices/*.wav
+
+# Python & Notebook Cache
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+tmp_verify/

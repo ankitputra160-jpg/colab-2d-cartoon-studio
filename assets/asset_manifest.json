@@ -1,0 +1,2304 @@
+{
+  "schema_version": "2.0",
+  "asset_root": "assets",
+  "category_counts": {
+    "male_characters": 18,
+    "female_characters": 18,
+    "motion_poses_atlases": 18,
+    "village_house_town_backgrounds": 18,
+    "nature_mountain_forest_river_backgrounds": 18,
+    "props_animals": 18
+  },
+  "categories": {
+    "male_characters": [
+      {
+        "id": "male_raju_potter",
+        "name": "Raju the Young Potter",
+        "category": "male_characters",
+        "path": "characters/char_raju_front.png",
+        "tags": [
+          "potter",
+          "young_man",
+          "hero",
+          "kurta",
+          "dhoti"
+        ],
+        "ready": true,
+        "source": "starter_pack",
+        "width": 612,
+        "height": 979,
+        "mode": "RGBA",
+        "alpha_pct": 66.5,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "male_seth_merchant",
+        "name": "Seth Ji the Merchant",
+        "category": "male_characters",
+        "path": "characters/char_seth_front.png",
+        "tags": [
+          "merchant",
+          "rich",
+          "elder",
+          "turban",
+          "vest"
+        ],
+        "ready": true,
+        "source": "starter_pack",
+        "width": 677,
+        "height": 939,
+        "mode": "RGBA",
+        "alpha_pct": 59.6,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "male_kisan_farmer",
+        "name": "Hariram the Farmer",
+        "category": "male_characters",
+        "path": "generated/male_characters/male_kisan_farmer.png",
+        "tags": [
+          "farmer",
+          "villager",
+          "turban",
+          "dhoti",
+          "kind"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "male_sarpanch_elder",
+        "name": "Sarpanch Bapu",
+        "category": "male_characters",
+        "path": "generated/male_characters/male_sarpanch_elder.png",
+        "tags": [
+          "elder",
+          "sarpanch",
+          "leader",
+          "wise",
+          "spectacles"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "male_master_teacher",
+        "name": "Master Ji School Teacher",
+        "category": "male_characters",
+        "path": "generated/male_characters/male_master_teacher.png",
+        "tags": [
+          "teacher",
+          "educated",
+          "glasses",
+          "kurta"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "male_munna_boy",
+        "name": "Munna Village Boy",
+        "category": "male_characters",
+        "path": "generated/male_characters/male_munna_boy.png",
+        "tags": [
+          "boy",
+          "child",
+          "kid",
+          "playful",
+          "shorts"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "male_chotu_chaiwala",
+        "name": "Chotu Tea Seller",
+        "category": "male_characters",
+        "path": "generated/male_characters/male_chotu_chaiwala.png",
+        "tags": [
+          "tea_seller",
+          "youth",
+          "apron",
+          "vest"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "male_badhai_carpenter",
+        "name": "Mohan the Carpenter",
+        "category": "male_characters",
+        "path": "generated/male_characters/male_badhai_carpenter.png",
+        "tags": [
+          "carpenter",
+          "artisan",
+          "strong",
+          "kurta"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "male_vaidya_healer",
+        "name": "Vaidya Dhanvantari",
+        "category": "male_characters",
+        "path": "generated/male_characters/male_vaidya_healer.png",
+        "tags": [
+          "doctor",
+          "healer",
+          "elder",
+          "wise"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "male_dakiya_postman",
+        "name": "Ramu the Postman",
+        "category": "male_characters",
+        "path": "generated/male_characters/male_dakiya_postman.png",
+        "tags": [
+          "postman",
+          "khaki",
+          "cap",
+          "courier"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "male_halwai_sweetmaker",
+        "name": "Gopal the Sweet Maker",
+        "category": "male_characters",
+        "path": "generated/male_characters/male_halwai_sweetmaker.png",
+        "tags": [
+          "sweetmaker",
+          "shopkeeper",
+          "jolly",
+          "kurta"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "male_gadariya_shepherd",
+        "name": "Bhola the Shepherd",
+        "category": "male_characters",
+        "path": "generated/male_characters/male_gadariya_shepherd.png",
+        "tags": [
+          "shepherd",
+          "nature",
+          "stick",
+          "dhoti"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "male_aarav_student",
+        "name": "Aarav Town Student",
+        "category": "male_characters",
+        "path": "generated/male_characters/male_aarav_student.png",
+        "tags": [
+          "student",
+          "teen",
+          "school",
+          "backpack"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "male_lala_grocer",
+        "name": "Lala Dinanath Grocer",
+        "category": "male_characters",
+        "path": "generated/male_characters/male_lala_grocer.png",
+        "tags": [
+          "grocer",
+          "shopkeeper",
+          "merchant",
+          "glasses"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "male_dholak_musician",
+        "name": "Birju Folk Musician",
+        "category": "male_characters",
+        "path": "generated/male_characters/male_dholak_musician.png",
+        "tags": [
+          "musician",
+          "festive",
+          "artist",
+          "colorful"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "male_pehredar_watchman",
+        "name": "Sheru Village Watchman",
+        "category": "male_characters",
+        "path": "generated/male_characters/male_pehredar_watchman.png",
+        "tags": [
+          "watchman",
+          "guard",
+          "night",
+          "strong"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "male_darzi_tailor",
+        "name": "Karim Master Tailor",
+        "category": "male_characters",
+        "path": "generated/male_characters/male_darzi_tailor.png",
+        "tags": [
+          "tailor",
+          "artisan",
+          "measuring_tape",
+          "vest"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "male_maharaj_cook",
+        "name": "Maharaj Feast Cook",
+        "category": "male_characters",
+        "path": "generated/male_characters/male_maharaj_cook.png",
+        "tags": [
+          "cook",
+          "festive",
+          "elder",
+          "cheerful"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      }
+    ],
+    "female_characters": [
+      {
+        "id": "female_meera_homemaker",
+        "name": "Meera Village Woman",
+        "category": "female_characters",
+        "path": "characters/char_meera_front.png",
+        "tags": [
+          "woman",
+          "heroine",
+          "saree",
+          "kind"
+        ],
+        "ready": true,
+        "source": "starter_pack",
+        "width": 698,
+        "height": 966,
+        "mode": "RGBA",
+        "alpha_pct": 66.8,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "female_dadi_amma",
+        "name": "Dadi Amma Grandmother",
+        "category": "female_characters",
+        "path": "generated/female_characters/female_dadi_amma.png",
+        "tags": [
+          "grandmother",
+          "elder",
+          "wise",
+          "white_saree"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "female_kamla_mother",
+        "name": "Kamla Caring Mother",
+        "category": "female_characters",
+        "path": "generated/female_characters/female_kamla_mother.png",
+        "tags": [
+          "mother",
+          "homemaker",
+          "saree",
+          "warm"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "female_gudiya_girl",
+        "name": "Gudiya Village Girl",
+        "category": "female_characters",
+        "path": "generated/female_characters/female_gudiya_girl.png",
+        "tags": [
+          "girl",
+          "child",
+          "kid",
+          "lehenga",
+          "playful"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "female_kavita_teacher",
+        "name": "Kavita Madam Teacher",
+        "category": "female_characters",
+        "path": "generated/female_characters/female_kavita_teacher.png",
+        "tags": [
+          "teacher",
+          "educated",
+          "glasses",
+          "saree"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "female_radha_potter",
+        "name": "Radha Artisan Wife",
+        "category": "female_characters",
+        "path": "generated/female_characters/female_radha_potter.png",
+        "tags": [
+          "artisan",
+          "potter",
+          "saree",
+          "village"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "female_laxmi_vendor",
+        "name": "Laxmi Flower Vendor",
+        "category": "female_characters",
+        "path": "generated/female_characters/female_laxmi_vendor.png",
+        "tags": [
+          "vendor",
+          "market",
+          "saree",
+          "energetic"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "female_ananya_student",
+        "name": "Ananya Town Student",
+        "category": "female_characters",
+        "path": "generated/female_characters/female_ananya_student.png",
+        "tags": [
+          "student",
+          "girl",
+          "salwar",
+          "teen"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "female_priya_festive",
+        "name": "Priya Festive Sister",
+        "category": "female_characters",
+        "path": "generated/female_characters/female_priya_festive.png",
+        "tags": [
+          "festive",
+          "celebration",
+          "lehenga",
+          "young_woman"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "female_savitri_weaver",
+        "name": "Savitri the Weaver",
+        "category": "female_characters",
+        "path": "generated/female_characters/female_savitri_weaver.png",
+        "tags": [
+          "weaver",
+          "artisan",
+          "craft",
+          "saree"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "female_nani_storyteller",
+        "name": "Nani Storyteller",
+        "category": "female_characters",
+        "path": "generated/female_characters/female_nani_storyteller.png",
+        "tags": [
+          "elder",
+          "grandmother",
+          "storyteller",
+          "kind"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "female_sunita_nurse",
+        "name": "Sunita Clinic Didi",
+        "category": "female_characters",
+        "path": "generated/female_characters/female_sunita_nurse.png",
+        "tags": [
+          "nurse",
+          "doctor",
+          "clinic",
+          "salwar"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "female_gauri_milkmaid",
+        "name": "Gauri Dairy Keeper",
+        "category": "female_characters",
+        "path": "generated/female_characters/female_gauri_milkmaid.png",
+        "tags": [
+          "dairy",
+          "village",
+          "saree",
+          "cheerful"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "female_suman_baker",
+        "name": "Suman Sweet Seller",
+        "category": "female_characters",
+        "path": "generated/female_characters/female_suman_baker.png",
+        "tags": [
+          "shopkeeper",
+          "sweet",
+          "salwar",
+          "warm"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "female_rekha_artist",
+        "name": "Rekha Rangoli Artist",
+        "category": "female_characters",
+        "path": "generated/female_characters/female_rekha_artist.png",
+        "tags": [
+          "artist",
+          "creative",
+          "saree",
+          "young_woman"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "female_tara_singer",
+        "name": "Tara Folk Singer",
+        "category": "female_characters",
+        "path": "generated/female_characters/female_tara_singer.png",
+        "tags": [
+          "singer",
+          "musician",
+          "festive",
+          "saree"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "female_devi_sarpanch",
+        "name": "Sarpanch Devi Leader",
+        "category": "female_characters",
+        "path": "generated/female_characters/female_devi_sarpanch.png",
+        "tags": [
+          "leader",
+          "panchayat",
+          "confident",
+          "saree"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "female_chutki_child",
+        "name": "Chutki Little Sister",
+        "category": "female_characters",
+        "path": "generated/female_characters/female_chutki_child.png",
+        "tags": [
+          "child",
+          "girl",
+          "playful",
+          "frock"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 720,
+        "height": 1024,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      }
+    ],
+    "motion_poses_atlases": [
+      {
+        "id": "atlas_raju_motion",
+        "name": "Raju Walk Talk & Emotion Atlas",
+        "category": "motion_poses_atlases",
+        "path": "atlases/atlas_raju_motion.png",
+        "tags": [
+          "male",
+          "raju",
+          "walk",
+          "talk",
+          "idle",
+          "happy",
+          "sad"
+        ],
+        "ready": true,
+        "source": "starter_pack",
+        "width": 1920,
+        "height": 960,
+        "mode": "RGBA",
+        "alpha_pct": 77.5,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "atlas_json": "atlases/atlas_raju_motion.json"
+      },
+      {
+        "id": "atlas_meera_motion",
+        "name": "Meera Walk Talk & Emotion Atlas",
+        "category": "motion_poses_atlases",
+        "path": "generated/motion_poses_atlases/atlas_meera_motion.png",
+        "tags": [
+          "female",
+          "meera",
+          "walk",
+          "talk",
+          "idle",
+          "happy",
+          "sad"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 960,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "atlas_json": "generated/motion_poses_atlases/atlas_meera_motion.json"
+      },
+      {
+        "id": "atlas_seth_motion",
+        "name": "Seth Ji Walk Talk & Emotion Atlas",
+        "category": "motion_poses_atlases",
+        "path": "generated/motion_poses_atlases/atlas_seth_motion.png",
+        "tags": [
+          "male",
+          "seth",
+          "walk",
+          "talk",
+          "idle",
+          "surprised"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 960,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "atlas_json": "generated/motion_poses_atlases/atlas_seth_motion.json"
+      },
+      {
+        "id": "atlas_farmer_walk",
+        "name": "Farmer Walk & Field Pose Atlas",
+        "category": "motion_poses_atlases",
+        "path": "generated/motion_poses_atlases/atlas_farmer_walk.png",
+        "tags": [
+          "male",
+          "farmer",
+          "walk",
+          "hold_prop"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 960,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "atlas_json": "generated/motion_poses_atlases/atlas_farmer_walk.json"
+      },
+      {
+        "id": "atlas_elder_talk",
+        "name": "Elder Sarpanch Talk & Gesture Atlas",
+        "category": "motion_poses_atlases",
+        "path": "generated/motion_poses_atlases/atlas_elder_talk.png",
+        "tags": [
+          "male",
+          "elder",
+          "talk",
+          "idle",
+          "blink"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 960,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "atlas_json": "generated/motion_poses_atlases/atlas_elder_talk.json"
+      },
+      {
+        "id": "atlas_boy_run_jump",
+        "name": "Village Boy Happy Jump & Walk Atlas",
+        "category": "motion_poses_atlases",
+        "path": "generated/motion_poses_atlases/atlas_boy_run_jump.png",
+        "tags": [
+          "male",
+          "boy",
+          "happy",
+          "walk",
+          "surprised"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 960,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "atlas_json": "generated/motion_poses_atlases/atlas_boy_run_jump.json"
+      },
+      {
+        "id": "atlas_girl_dance_talk",
+        "name": "Village Girl Talk & Cheer Atlas",
+        "category": "motion_poses_atlases",
+        "path": "generated/motion_poses_atlases/atlas_girl_dance_talk.png",
+        "tags": [
+          "female",
+          "girl",
+          "happy",
+          "talk",
+          "idle"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 960,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "atlas_json": "generated/motion_poses_atlases/atlas_girl_dance_talk.json"
+      },
+      {
+        "id": "atlas_grandma_sit_talk",
+        "name": "Grandmother Sit & Storyteller Atlas",
+        "category": "motion_poses_atlases",
+        "path": "generated/motion_poses_atlases/atlas_grandma_sit_talk.png",
+        "tags": [
+          "female",
+          "elder",
+          "sit",
+          "talk",
+          "blink"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 960,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "atlas_json": "generated/motion_poses_atlases/atlas_grandma_sit_talk.json"
+      },
+      {
+        "id": "atlas_teacher_point",
+        "name": "Teacher Pointing & Lip-Sync Atlas",
+        "category": "motion_poses_atlases",
+        "path": "generated/motion_poses_atlases/atlas_teacher_point.png",
+        "tags": [
+          "male",
+          "teacher",
+          "talk",
+          "hold_prop",
+          "idle"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 960,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "atlas_json": "generated/motion_poses_atlases/atlas_teacher_point.json"
+      },
+      {
+        "id": "atlas_mother_care",
+        "name": "Mother Holding Prop & Smile Atlas",
+        "category": "motion_poses_atlases",
+        "path": "generated/motion_poses_atlases/atlas_mother_care.png",
+        "tags": [
+          "female",
+          "mother",
+          "hold_prop",
+          "happy",
+          "talk"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 960,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "atlas_json": "generated/motion_poses_atlases/atlas_mother_care.json"
+      },
+      {
+        "id": "atlas_merchant_shock",
+        "name": "Merchant Surprised & Sad Atlas",
+        "category": "motion_poses_atlases",
+        "path": "generated/motion_poses_atlases/atlas_merchant_shock.png",
+        "tags": [
+          "male",
+          "merchant",
+          "surprised",
+          "sad",
+          "talk"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 960,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "atlas_json": "generated/motion_poses_atlases/atlas_merchant_shock.json"
+      },
+      {
+        "id": "atlas_artisan_work",
+        "name": "Artisan Working & Sitting Atlas",
+        "category": "motion_poses_atlases",
+        "path": "generated/motion_poses_atlases/atlas_artisan_work.png",
+        "tags": [
+          "male",
+          "artisan",
+          "sit",
+          "hold_prop",
+          "happy"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 960,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "atlas_json": "generated/motion_poses_atlases/atlas_artisan_work.json"
+      },
+      {
+        "id": "atlas_vendor_call",
+        "name": "Market Vendor Calling Out Atlas",
+        "category": "motion_poses_atlases",
+        "path": "generated/motion_poses_atlases/atlas_vendor_call.png",
+        "tags": [
+          "female",
+          "vendor",
+          "talk",
+          "happy",
+          "walk"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 960,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "atlas_json": "generated/motion_poses_atlases/atlas_vendor_call.json"
+      },
+      {
+        "id": "atlas_student_walk",
+        "name": "Student Walking With Satchel Atlas",
+        "category": "motion_poses_atlases",
+        "path": "generated/motion_poses_atlases/atlas_student_walk.png",
+        "tags": [
+          "male",
+          "student",
+          "walk",
+          "idle",
+          "happy"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 960,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "atlas_json": "generated/motion_poses_atlases/atlas_student_walk.json"
+      },
+      {
+        "id": "atlas_leader_speech",
+        "name": "Panchayat Leader Speech Visemes Atlas",
+        "category": "motion_poses_atlases",
+        "path": "generated/motion_poses_atlases/atlas_leader_speech.png",
+        "tags": [
+          "female",
+          "leader",
+          "talk",
+          "idle",
+          "blink"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 960,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "atlas_json": "generated/motion_poses_atlases/atlas_leader_speech.json"
+      },
+      {
+        "id": "atlas_watchman_patrol",
+        "name": "Night Watchman Patrol Walk Atlas",
+        "category": "motion_poses_atlases",
+        "path": "generated/motion_poses_atlases/atlas_watchman_patrol.png",
+        "tags": [
+          "male",
+          "watchman",
+          "walk",
+          "hold_prop",
+          "surprised"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 960,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "atlas_json": "generated/motion_poses_atlases/atlas_watchman_patrol.json"
+      },
+      {
+        "id": "atlas_musician_celebrate",
+        "name": "Folk Musician Festive Rhythm Atlas",
+        "category": "motion_poses_atlases",
+        "path": "generated/motion_poses_atlases/atlas_musician_celebrate.png",
+        "tags": [
+          "male",
+          "musician",
+          "happy",
+          "talk",
+          "hold_prop"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 960,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "atlas_json": "generated/motion_poses_atlases/atlas_musician_celebrate.json"
+      },
+      {
+        "id": "atlas_child_curious",
+        "name": "Curious Child Surprised & Blink Atlas",
+        "category": "motion_poses_atlases",
+        "path": "generated/motion_poses_atlases/atlas_child_curious.png",
+        "tags": [
+          "female",
+          "child",
+          "surprised",
+          "idle",
+          "blink"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 960,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "atlas_json": "generated/motion_poses_atlases/atlas_child_curious.json"
+      }
+    ],
+    "village_house_town_backgrounds": [
+      {
+        "id": "bg_village_morning",
+        "name": "Chandanpur Village Morning Lane",
+        "category": "village_house_town_backgrounds",
+        "path": "backgrounds/bg_village_morning.png",
+        "tags": [
+          "village",
+          "morning",
+          "lane",
+          "houses"
+        ],
+        "ready": true,
+        "source": "starter_pack",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_cozy_house_interior",
+        "name": "Cozy Village House Interior",
+        "category": "village_house_town_backgrounds",
+        "path": "backgrounds/bg_cozy_house_interior.png",
+        "tags": [
+          "house",
+          "interior",
+          "room",
+          "warm"
+        ],
+        "ready": true,
+        "source": "starter_pack",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_village_market",
+        "name": "Bustling Empty Village Market",
+        "category": "village_house_town_backgrounds",
+        "path": "backgrounds/bg_village_market.png",
+        "tags": [
+          "market",
+          "stalls",
+          "town",
+          "bazaar"
+        ],
+        "ready": true,
+        "source": "starter_pack",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_evening_panchayat",
+        "name": "Evening Banyan Panchayat Courtyard",
+        "category": "village_house_town_backgrounds",
+        "path": "backgrounds/bg_evening_panchayat.png",
+        "tags": [
+          "panchayat",
+          "evening",
+          "banyan",
+          "courtyard"
+        ],
+        "ready": true,
+        "source": "starter_pack",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_rustic_kitchen",
+        "name": "Traditional Clay Chulha Kitchen",
+        "category": "village_house_town_backgrounds",
+        "path": "generated/village_house_town_backgrounds/bg_rustic_kitchen.png",
+        "tags": [
+          "kitchen",
+          "house",
+          "interior",
+          "pots"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_house_courtyard",
+        "name": "Village Home Aangan Courtyard",
+        "category": "village_house_town_backgrounds",
+        "path": "generated/village_house_town_backgrounds/bg_house_courtyard.png",
+        "tags": [
+          "courtyard",
+          "house",
+          "tulsi",
+          "morning"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_village_schoolroom",
+        "name": "Open-Air Village Schoolroom",
+        "category": "village_house_town_backgrounds",
+        "path": "generated/village_house_town_backgrounds/bg_village_schoolroom.png",
+        "tags": [
+          "school",
+          "classroom",
+          "chalkboard",
+          "learning"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_temple_courtyard",
+        "name": "Stone Temple Courtyard Dawn",
+        "category": "village_house_town_backgrounds",
+        "path": "generated/village_house_town_backgrounds/bg_temple_courtyard.png",
+        "tags": [
+          "temple",
+          "courtyard",
+          "bells",
+          "peaceful"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_potter_workshop",
+        "name": "Potter Clay Wheel Courtyard",
+        "category": "village_house_town_backgrounds",
+        "path": "generated/village_house_town_backgrounds/bg_potter_workshop.png",
+        "tags": [
+          "potter",
+          "workshop",
+          "clay",
+          "shed"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_haveli_hall",
+        "name": "Seth Ji Grand Haveli Hall",
+        "category": "village_house_town_backgrounds",
+        "path": "generated/village_house_town_backgrounds/bg_haveli_hall.png",
+        "tags": [
+          "haveli",
+          "rich",
+          "interior",
+          "arch"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_town_bus_stop",
+        "name": "Small Town Bus & Tea Stand",
+        "category": "village_house_town_backgrounds",
+        "path": "generated/village_house_town_backgrounds/bg_town_bus_stop.png",
+        "tags": [
+          "town",
+          "road",
+          "tea_stall",
+          "day"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_night_lantern_street",
+        "name": "Moonlit Lantern Village Street",
+        "category": "village_house_town_backgrounds",
+        "path": "generated/village_house_town_backgrounds/bg_night_lantern_street.png",
+        "tags": [
+          "night",
+          "street",
+          "lanterns",
+          "moonlight"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_sweet_shop_front",
+        "name": "Halwai Sweet Shop Exterior",
+        "category": "village_house_town_backgrounds",
+        "path": "generated/village_house_town_backgrounds/bg_sweet_shop_front.png",
+        "tags": [
+          "shop",
+          "sweet",
+          "town",
+          "festive"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_study_library",
+        "name": "Scholar Wooden Study Room",
+        "category": "village_house_town_backgrounds",
+        "path": "generated/village_house_town_backgrounds/bg_study_library.png",
+        "tags": [
+          "study",
+          "books",
+          "interior",
+          "lamp"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_diwali_street",
+        "name": "Festive Diya Lit Village Lane",
+        "category": "village_house_town_backgrounds",
+        "path": "generated/village_house_town_backgrounds/bg_diwali_street.png",
+        "tags": [
+          "festival",
+          "diwali",
+          "night",
+          "lights"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_village_clinic",
+        "name": "Clean Rural Health Clinic",
+        "category": "village_house_town_backgrounds",
+        "path": "generated/village_house_town_backgrounds/bg_village_clinic.png",
+        "tags": [
+          "clinic",
+          "doctor",
+          "interior",
+          "day"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_tailor_veranda",
+        "name": "Master Tailor Veranda Shop",
+        "category": "village_house_town_backgrounds",
+        "path": "generated/village_house_town_backgrounds/bg_tailor_veranda.png",
+        "tags": [
+          "tailor",
+          "shop",
+          "town",
+          "colorful"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_rooftop_dusk",
+        "name": "Terrace Rooftop at Sunset",
+        "category": "village_house_town_backgrounds",
+        "path": "generated/village_house_town_backgrounds/bg_rooftop_dusk.png",
+        "tags": [
+          "rooftop",
+          "terrace",
+          "sunset",
+          "house"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      }
+    ],
+    "nature_mountain_forest_river_backgrounds": [
+      {
+        "id": "bg_himalayan_peaks",
+        "name": "Snowy Himalayan Mountain Peaks",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "path": "generated/nature_mountain_forest_river_backgrounds/bg_himalayan_peaks.png",
+        "tags": [
+          "mountain",
+          "snow",
+          "himalaya",
+          "dawn"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_misty_green_hills",
+        "name": "Misty Monsoon Green Hills",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "path": "generated/nature_mountain_forest_river_backgrounds/bg_misty_green_hills.png",
+        "tags": [
+          "hills",
+          "mist",
+          "monsoon",
+          "valley"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_pine_forest_path",
+        "name": "Sunlit Pine & Deodar Forest",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "path": "generated/nature_mountain_forest_river_backgrounds/bg_pine_forest_path.png",
+        "tags": [
+          "forest",
+          "pine",
+          "trees",
+          "trail"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_winding_river_bank",
+        "name": "Winding Village River Bank",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "path": "generated/nature_mountain_forest_river_backgrounds/bg_winding_river_bank.png",
+        "tags": [
+          "river",
+          "water",
+          "pebbles",
+          "trees"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_cascading_waterfall",
+        "name": "Jungle Rock Waterfall Pool",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "path": "generated/nature_mountain_forest_river_backgrounds/bg_cascading_waterfall.png",
+        "tags": [
+          "waterfall",
+          "forest",
+          "rocks",
+          "pool"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_golden_mustard_farm",
+        "name": "Golden Mustard & Wheat Fields",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "path": "generated/nature_mountain_forest_river_backgrounds/bg_golden_mustard_farm.png",
+        "tags": [
+          "farm",
+          "fields",
+          "mustard",
+          "harvest"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_sunrise_meadow",
+        "name": "Dewy Sunrise Wildflower Meadow",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "path": "generated/nature_mountain_forest_river_backgrounds/bg_sunrise_meadow.png",
+        "tags": [
+          "sunrise",
+          "meadow",
+          "morning",
+          "flowers"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_sunset_lakeside",
+        "name": "Calm Sunset Temple Lake",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "path": "generated/nature_mountain_forest_river_backgrounds/bg_sunset_lakeside.png",
+        "tags": [
+          "sunset",
+          "lake",
+          "reflection",
+          "evening"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_starry_night_valley",
+        "name": "Starry Moonlight Mountain Valley",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "path": "generated/nature_mountain_forest_river_backgrounds/bg_starry_night_valley.png",
+        "tags": [
+          "night",
+          "stars",
+          "valley",
+          "moon"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_bamboo_grove",
+        "name": "Emerald Bamboo Grove Trail",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "path": "generated/nature_mountain_forest_river_backgrounds/bg_bamboo_grove.png",
+        "tags": [
+          "bamboo",
+          "forest",
+          "green",
+          "peaceful"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_lotus_pond",
+        "name": "Blooming Pink Lotus Pond",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "path": "generated/nature_mountain_forest_river_backgrounds/bg_lotus_pond.png",
+        "tags": [
+          "pond",
+          "lotus",
+          "water",
+          "morning"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_monsoon_clouds_fields",
+        "name": "Monsoon Clouds Over Green Paddy",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "path": "generated/nature_mountain_forest_river_backgrounds/bg_monsoon_clouds_fields.png",
+        "tags": [
+          "monsoon",
+          "clouds",
+          "paddy",
+          "rain"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_banyan_clearing",
+        "name": "Ancient Banyan Forest Clearing",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "path": "generated/nature_mountain_forest_river_backgrounds/bg_banyan_clearing.png",
+        "tags": [
+          "banyan",
+          "tree",
+          "forest",
+          "clearing"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_canyon_gorge",
+        "name": "Red Sandstone River Gorge",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "path": "generated/nature_mountain_forest_river_backgrounds/bg_canyon_gorge.png",
+        "tags": [
+          "canyon",
+          "rocks",
+          "river",
+          "dramatic"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_mango_orchard",
+        "name": "Lush Mango Orchard Grove",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "path": "generated/nature_mountain_forest_river_backgrounds/bg_mango_orchard.png",
+        "tags": [
+          "orchard",
+          "trees",
+          "mango",
+          "summer"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_misty_morning_valley",
+        "name": "Misty River Valley Sunrise",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "path": "generated/nature_mountain_forest_river_backgrounds/bg_misty_morning_valley.png",
+        "tags": [
+          "valley",
+          "mist",
+          "sunrise",
+          "river"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_desert_oasis_dunes",
+        "name": "Golden Thar Desert Oasis",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "path": "generated/nature_mountain_forest_river_backgrounds/bg_desert_oasis_dunes.png",
+        "tags": [
+          "desert",
+          "dunes",
+          "oasis",
+          "palms"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      },
+      {
+        "id": "bg_coastal_palm_shore",
+        "name": "Coconut Palm Coastal Cove",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "path": "generated/nature_mountain_forest_river_backgrounds/bg_coastal_palm_shore.png",
+        "tags": [
+          "coast",
+          "beach",
+          "palms",
+          "ocean"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "alpha_pct": 0.0
+      }
+    ],
+    "props_animals": [
+      {
+        "id": "prop_magic_pot",
+        "name": "Carved Peacock Clay Pot",
+        "category": "props_animals",
+        "path": "props/prop_magic_pot.png",
+        "tags": [
+          "pot",
+          "clay",
+          "peacock",
+          "craft"
+        ],
+        "ready": true,
+        "source": "starter_pack",
+        "width": 700,
+        "height": 796,
+        "mode": "RGBA",
+        "alpha_pct": 31.2,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "prop_brass_lantern",
+        "name": "Hanging Brass Oil Lantern",
+        "category": "props_animals",
+        "path": "generated/props_animals/prop_brass_lantern.png",
+        "tags": [
+          "lantern",
+          "light",
+          "brass",
+          "night"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 768,
+        "height": 768,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "prop_bamboo_basket",
+        "name": "Woven Bamboo Harvest Basket",
+        "category": "props_animals",
+        "path": "generated/props_animals/prop_bamboo_basket.png",
+        "tags": [
+          "basket",
+          "bamboo",
+          "market",
+          "farm"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 768,
+        "height": 768,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "prop_wooden_cart",
+        "name": "Wooden Village Handcart",
+        "category": "props_animals",
+        "path": "generated/props_animals/prop_wooden_cart.png",
+        "tags": [
+          "cart",
+          "market",
+          "wood",
+          "wheels"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 768,
+        "height": 768,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "prop_stack_books",
+        "name": "Tied Stack of Story Books",
+        "category": "props_animals",
+        "path": "generated/props_animals/prop_stack_books.png",
+        "tags": [
+          "books",
+          "school",
+          "study",
+          "knowledge"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 768,
+        "height": 768,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "prop_wooden_charpai",
+        "name": "Woven Rope Charpai Cot",
+        "category": "props_animals",
+        "path": "generated/props_animals/prop_wooden_charpai.png",
+        "tags": [
+          "charpai",
+          "cot",
+          "furniture",
+          "house"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 768,
+        "height": 768,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "prop_village_cow",
+        "name": "Gentle Indian Village Cow",
+        "category": "props_animals",
+        "path": "generated/props_animals/prop_village_cow.png",
+        "tags": [
+          "cow",
+          "animal",
+          "village",
+          "farm"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 768,
+        "height": 768,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "prop_indian_peacock",
+        "name": "Vibrant Dancing Peacock",
+        "category": "props_animals",
+        "path": "generated/props_animals/prop_indian_peacock.png",
+        "tags": [
+          "peacock",
+          "bird",
+          "animal",
+          "nature"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 768,
+        "height": 768,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "prop_green_parrot",
+        "name": "Perched Indian Rose-Ringed Parrot",
+        "category": "props_animals",
+        "path": "generated/props_animals/prop_green_parrot.png",
+        "tags": [
+          "parrot",
+          "bird",
+          "animal",
+          "nature"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 768,
+        "height": 768,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "prop_village_dog",
+        "name": "Friendly Village Indie Dog",
+        "category": "props_animals",
+        "path": "generated/props_animals/prop_village_dog.png",
+        "tags": [
+          "dog",
+          "animal",
+          "pet",
+          "village"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 768,
+        "height": 768,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "prop_banyan_tree_cutout",
+        "name": "Layered Banyan Tree Cutout",
+        "category": "props_animals",
+        "path": "generated/props_animals/prop_banyan_tree_cutout.png",
+        "tags": [
+          "tree",
+          "banyan",
+          "nature",
+          "foreground"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 768,
+        "height": 768,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "prop_potter_wheel",
+        "name": "Traditional Stone Potter Wheel",
+        "category": "props_animals",
+        "path": "generated/props_animals/prop_potter_wheel.png",
+        "tags": [
+          "wheel",
+          "potter",
+          "clay",
+          "craft"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 768,
+        "height": 768,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "prop_chai_kettle",
+        "name": "Brass Chai Kettle & Kulhad",
+        "category": "props_animals",
+        "path": "generated/props_animals/prop_chai_kettle.png",
+        "tags": [
+          "tea",
+          "kettle",
+          "kulhad",
+          "shop"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 768,
+        "height": 768,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "prop_brass_trunk",
+        "name": "Decorated Brass Treasure Trunk",
+        "category": "props_animals",
+        "path": "generated/props_animals/prop_brass_trunk.png",
+        "tags": [
+          "trunk",
+          "chest",
+          "haveli",
+          "box"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 768,
+        "height": 768,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "prop_wooden_bench",
+        "name": "Village Panchayat Wooden Bench",
+        "category": "props_animals",
+        "path": "generated/props_animals/prop_wooden_bench.png",
+        "tags": [
+          "bench",
+          "furniture",
+          "school",
+          "park"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 768,
+        "height": 768,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "prop_spinning_charkha",
+        "name": "Wooden Spinning Charkha",
+        "category": "props_animals",
+        "path": "generated/props_animals/prop_spinning_charkha.png",
+        "tags": [
+          "charkha",
+          "craft",
+          "house",
+          "heritage"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 768,
+        "height": 768,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "prop_clay_diya_stand",
+        "name": "Brass Five-Wick Diya Stand",
+        "category": "props_animals",
+        "path": "generated/props_animals/prop_clay_diya_stand.png",
+        "tags": [
+          "diya",
+          "lamp",
+          "festival",
+          "temple"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 768,
+        "height": 768,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      },
+      {
+        "id": "prop_marigold_garland",
+        "name": "Fresh Marigold Flower Garland",
+        "category": "props_animals",
+        "path": "generated/props_animals/prop_marigold_garland.png",
+        "tags": [
+          "flower",
+          "marigold",
+          "festival",
+          "decor"
+        ],
+        "ready": false,
+        "source": "colab_auto_build",
+        "width": 768,
+        "height": 768,
+        "mode": "RGBA",
+        "alpha_pct": 0.0,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        }
+      }
+    ]
+  }
+}

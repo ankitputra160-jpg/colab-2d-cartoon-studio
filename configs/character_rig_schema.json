@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "description": "Cutout Bone-Skeleton 2D Character Rig Schema for articulated limbs & outfit swapping",
+  "rules": {
+    "face_consistency": "Allowed across episodes for channel identity",
+    "outfit_variation": "Mandatory outfit color or torso PNG swap per episode",
+    "animation_principles": [
+      "squash_and_stretch",
+      "anticipation",
+      "slow_in_slow_out_bezier",
+      "follow_through_overlapping_action",
+      "secondary_action_blinking_gestures"
+    ]
+  },
+  "bones": {
+    "hips": {
+      "parent": null,
+      "offset": [
+        0,
+        0
+      ],
+      "rest_angle": 0
+    },
+    "torso": {
+      "parent": "hips",
+      "offset": [
+        0,
+        -90
+      ],
+      "rest_angle": 0
+    },
+    "head": {
+      "parent": "torso",
+      "offset": [
+        0,
+        -110
+      ],
+      "rest_angle": 0
+    },
+    "arm_left": {
+      "parent": "torso",
+      "offset": [
+        -45,
+        -75
+      ],
+      "rest_angle": 10
+    },
+    "arm_right": {
+      "parent": "torso",
+      "offset": [
+        45,
+        -75
+      ],
+      "rest_angle": -10
+    }
+  }
+}

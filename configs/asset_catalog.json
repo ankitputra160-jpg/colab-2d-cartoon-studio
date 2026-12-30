@@ -1,0 +1,2566 @@
+{
+  "schema_version": "2.0",
+  "style_bible": "Hand-painted Indian 2D watercolor storybook animation style, clean ink outlines, warm cinematic lighting, 100% copyright-safe original assets.",
+  "categories": {
+    "male_characters": [
+      {
+        "id": "male_raju_potter",
+        "name": "Raju the Young Potter",
+        "category": "male_characters",
+        "filename": "characters/char_raju_front.png",
+        "tags": [
+          "potter",
+          "young_man",
+          "hero",
+          "kurta",
+          "dhoti"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "young Indian village potter in sky-blue kurta and cream dhoti with warm smile, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": "characters/char_raju_front.png",
+        "base_character_seed": "characters/char_raju_front.png",
+        "outfit_shift": null
+      },
+      {
+        "id": "male_seth_merchant",
+        "name": "Seth Ji the Merchant",
+        "category": "male_characters",
+        "filename": "characters/char_seth_front.png",
+        "tags": [
+          "merchant",
+          "rich",
+          "elder",
+          "turban",
+          "vest"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "plump Indian village merchant in yellow kurta, maroon vest, and white dhoti with neat mustache, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": "characters/char_seth_front.png",
+        "base_character_seed": "characters/char_seth_front.png",
+        "outfit_shift": null
+      },
+      {
+        "id": "male_kisan_farmer",
+        "name": "Hariram the Farmer",
+        "category": "male_characters",
+        "filename": "generated/male_characters/male_kisan_farmer.png",
+        "tags": [
+          "farmer",
+          "villager",
+          "turban",
+          "dhoti",
+          "kind"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "kind Indian farmer wearing saffron pagdi turban, earthy cotton kurta, folded gamcha on shoulder, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_raju_front.png",
+        "outfit_shift": "emerald_village"
+      },
+      {
+        "id": "male_sarpanch_elder",
+        "name": "Sarpanch Bapu",
+        "category": "male_characters",
+        "filename": "generated/male_characters/male_sarpanch_elder.png",
+        "tags": [
+          "elder",
+          "sarpanch",
+          "leader",
+          "wise",
+          "spectacles"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "wise elderly Indian village headman with white beard, round spectacles, cream kurta and olive shawl, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_seth_front.png",
+        "outfit_shift": "saffron_festive"
+      },
+      {
+        "id": "male_master_teacher",
+        "name": "Master Ji School Teacher",
+        "category": "male_characters",
+        "filename": "generated/male_characters/male_master_teacher.png",
+        "tags": [
+          "teacher",
+          "educated",
+          "glasses",
+          "kurta"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "Indian village school teacher with neat hair, glasses, crisp beige kurta and vest holding posture, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_raju_front.png",
+        "outfit_shift": "indigo_night"
+      },
+      {
+        "id": "male_munna_boy",
+        "name": "Munna Village Boy",
+        "category": "male_characters",
+        "filename": "generated/male_characters/male_munna_boy.png",
+        "tags": [
+          "boy",
+          "child",
+          "kid",
+          "playful",
+          "shorts"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "cheerful 9-year-old Indian village boy in striped half-shirt and brown shorts with bright eyes, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_raju_front.png",
+        "outfit_shift": "mustard_warm"
+      },
+      {
+        "id": "male_chotu_chaiwala",
+        "name": "Chotu Tea Seller",
+        "category": "male_characters",
+        "filename": "generated/male_characters/male_chotu_chaiwala.png",
+        "tags": [
+          "tea_seller",
+          "youth",
+          "apron",
+          "vest"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "energetic young Indian tea stall helper in rolled-sleeve shirt, waist apron, friendly grin, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_raju_front.png",
+        "outfit_shift": "crimson_royal"
+      },
+      {
+        "id": "male_badhai_carpenter",
+        "name": "Mohan the Carpenter",
+        "category": "male_characters",
+        "filename": "generated/male_characters/male_badhai_carpenter.png",
+        "tags": [
+          "carpenter",
+          "artisan",
+          "strong",
+          "kurta"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "sturdy Indian village carpenter in ochre rolled-sleeve kurta, tool belt, warm confident smile, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_raju_front.png",
+        "outfit_shift": "mustard_warm"
+      },
+      {
+        "id": "male_vaidya_healer",
+        "name": "Vaidya Dhanvantari",
+        "category": "male_characters",
+        "filename": "generated/male_characters/male_vaidya_healer.png",
+        "tags": [
+          "doctor",
+          "healer",
+          "elder",
+          "wise"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "gentle traditional Indian village healer with silver hair, white angavastram shawl, serene expression, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_seth_front.png",
+        "outfit_shift": "emerald_village"
+      },
+      {
+        "id": "male_dakiya_postman",
+        "name": "Ramu the Postman",
+        "category": "male_characters",
+        "filename": "generated/male_characters/male_dakiya_postman.png",
+        "tags": [
+          "postman",
+          "khaki",
+          "cap",
+          "courier"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "cheerful Indian town postman in neat khaki uniform shirt, trousers, and canvas satchel strap, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_raju_front.png",
+        "outfit_shift": "mustard_warm"
+      },
+      {
+        "id": "male_halwai_sweetmaker",
+        "name": "Gopal the Sweet Maker",
+        "category": "male_characters",
+        "filename": "generated/male_characters/male_halwai_sweetmaker.png",
+        "tags": [
+          "sweetmaker",
+          "shopkeeper",
+          "jolly",
+          "kurta"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "jolly Indian town sweet-shop owner with handlebar mustache, saffron kurta and white apron, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_seth_front.png",
+        "outfit_shift": "saffron_festive"
+      },
+      {
+        "id": "male_gadariya_shepherd",
+        "name": "Bhola the Shepherd",
+        "category": "male_characters",
+        "filename": "generated/male_characters/male_gadariya_shepherd.png",
+        "tags": [
+          "shepherd",
+          "nature",
+          "stick",
+          "dhoti"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "young Indian shepherd boy in simple green kurta, tucked dhoti, and colorful woven shoulder cloth, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_raju_front.png",
+        "outfit_shift": "emerald_village"
+      },
+      {
+        "id": "male_aarav_student",
+        "name": "Aarav Town Student",
+        "category": "male_characters",
+        "filename": "generated/male_characters/male_aarav_student.png",
+        "tags": [
+          "student",
+          "teen",
+          "school",
+          "backpack"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "bright Indian town student in light blue collared shirt, navy pants, neat parting hair, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_raju_front.png",
+        "outfit_shift": "indigo_night"
+      },
+      {
+        "id": "male_lala_grocer",
+        "name": "Lala Dinanath Grocer",
+        "category": "male_characters",
+        "filename": "generated/male_characters/male_lala_grocer.png",
+        "tags": [
+          "grocer",
+          "shopkeeper",
+          "merchant",
+          "glasses"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "middle-aged Indian grocer in crisp white kurta, red Nehru jacket, and brass-rimmed glasses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_seth_front.png",
+        "outfit_shift": "crimson_royal"
+      },
+      {
+        "id": "male_dholak_musician",
+        "name": "Birju Folk Musician",
+        "category": "male_characters",
+        "filename": "generated/male_characters/male_dholak_musician.png",
+        "tags": [
+          "musician",
+          "festive",
+          "artist",
+          "colorful"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "expressive Indian folk artist in vibrant maroon embroidered kurta and yellow turban, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_raju_front.png",
+        "outfit_shift": "crimson_royal"
+      },
+      {
+        "id": "male_pehredar_watchman",
+        "name": "Sheru Village Watchman",
+        "category": "male_characters",
+        "filename": "generated/male_characters/male_pehredar_watchman.png",
+        "tags": [
+          "watchman",
+          "guard",
+          "night",
+          "strong"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "tall reliable Indian village watchman in dark blue tunic, waist belt, and traditional cap, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_raju_front.png",
+        "outfit_shift": "indigo_night"
+      },
+      {
+        "id": "male_darzi_tailor",
+        "name": "Karim Master Tailor",
+        "category": "male_characters",
+        "filename": "generated/male_characters/male_darzi_tailor.png",
+        "tags": [
+          "tailor",
+          "artisan",
+          "measuring_tape",
+          "vest"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "skilled Indian town tailor in teal kurta with measuring tape draped around his neck, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_raju_front.png",
+        "outfit_shift": "emerald_village"
+      },
+      {
+        "id": "male_maharaj_cook",
+        "name": "Maharaj Feast Cook",
+        "category": "male_characters",
+        "filename": "generated/male_characters/male_maharaj_cook.png",
+        "tags": [
+          "cook",
+          "festive",
+          "elder",
+          "cheerful"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "cheerful Indian community feast cook in white kurta, orange dhoti, and forehead tilak, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_seth_front.png",
+        "outfit_shift": "saffron_festive"
+      }
+    ],
+    "female_characters": [
+      {
+        "id": "female_meera_homemaker",
+        "name": "Meera Village Woman",
+        "category": "female_characters",
+        "filename": "characters/char_meera_front.png",
+        "tags": [
+          "woman",
+          "heroine",
+          "saree",
+          "kind"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "graceful young Indian village woman in teal and gold bordered saree with warm smile and braid, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": "characters/char_meera_front.png",
+        "base_character_seed": "characters/char_meera_front.png",
+        "outfit_shift": null
+      },
+      {
+        "id": "female_dadi_amma",
+        "name": "Dadi Amma Grandmother",
+        "category": "female_characters",
+        "filename": "generated/female_characters/female_dadi_amma.png",
+        "tags": [
+          "grandmother",
+          "elder",
+          "wise",
+          "white_saree"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "loving Indian grandmother with silver bun, gentle smile, cream cotton saree with red border, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_meera_front.png",
+        "outfit_shift": "saffron_festive"
+      },
+      {
+        "id": "female_kamla_mother",
+        "name": "Kamla Caring Mother",
+        "category": "female_characters",
+        "filename": "generated/female_characters/female_kamla_mother.png",
+        "tags": [
+          "mother",
+          "homemaker",
+          "saree",
+          "warm"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "caring Indian mother in warm terracotta saree, small bindi, braided hair with flowers, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_meera_front.png",
+        "outfit_shift": "crimson_royal"
+      },
+      {
+        "id": "female_gudiya_girl",
+        "name": "Gudiya Village Girl",
+        "category": "female_characters",
+        "filename": "generated/female_characters/female_gudiya_girl.png",
+        "tags": [
+          "girl",
+          "child",
+          "kid",
+          "lehenga",
+          "playful"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "happy 8-year-old Indian village girl in bright pink and yellow ghagra choli with two pigtails, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_meera_front.png",
+        "outfit_shift": "crimson_royal"
+      },
+      {
+        "id": "female_kavita_teacher",
+        "name": "Kavita Madam Teacher",
+        "category": "female_characters",
+        "filename": "generated/female_characters/female_kavita_teacher.png",
+        "tags": [
+          "teacher",
+          "educated",
+          "glasses",
+          "saree"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "poised Indian school teacher in pastel green cotton saree, round spectacles, warm expression, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_meera_front.png",
+        "outfit_shift": "emerald_village"
+      },
+      {
+        "id": "female_radha_potter",
+        "name": "Radha Artisan Wife",
+        "category": "female_characters",
+        "filename": "generated/female_characters/female_radha_potter.png",
+        "tags": [
+          "artisan",
+          "potter",
+          "saree",
+          "village"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "cheerful Indian artisan woman in mustard yellow saree with indigo border and bangles, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_meera_front.png",
+        "outfit_shift": "mustard_warm"
+      },
+      {
+        "id": "female_laxmi_vendor",
+        "name": "Laxmi Flower Vendor",
+        "category": "female_characters",
+        "filename": "generated/female_characters/female_laxmi_vendor.png",
+        "tags": [
+          "vendor",
+          "market",
+          "saree",
+          "energetic"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "vibrant Indian market flower vendor in magenta saree with jasmine gajra in hair, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_meera_front.png",
+        "outfit_shift": "crimson_royal"
+      },
+      {
+        "id": "female_ananya_student",
+        "name": "Ananya Town Student",
+        "category": "female_characters",
+        "filename": "generated/female_characters/female_ananya_student.png",
+        "tags": [
+          "student",
+          "girl",
+          "salwar",
+          "teen"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "bright Indian teen girl in sky-blue salwar kameez with neat white dupatta and satchel, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_meera_front.png",
+        "outfit_shift": "sky_blue_kurta_v1"
+      },
+      {
+        "id": "female_priya_festive",
+        "name": "Priya Festive Sister",
+        "category": "female_characters",
+        "filename": "generated/female_characters/female_priya_festive.png",
+        "tags": [
+          "festive",
+          "celebration",
+          "lehenga",
+          "young_woman"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "joyful young Indian woman in emerald green and gold festive salwar suit with dupatta, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_meera_front.png",
+        "outfit_shift": "emerald_village"
+      },
+      {
+        "id": "female_savitri_weaver",
+        "name": "Savitri the Weaver",
+        "category": "female_characters",
+        "filename": "generated/female_characters/female_savitri_weaver.png",
+        "tags": [
+          "weaver",
+          "artisan",
+          "craft",
+          "saree"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "focused gentle Indian handloom weaver in indigo handwoven saree with silver jewelry, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_meera_front.png",
+        "outfit_shift": "indigo_night"
+      },
+      {
+        "id": "female_nani_storyteller",
+        "name": "Nani Storyteller",
+        "category": "female_characters",
+        "filename": "generated/female_characters/female_nani_storyteller.png",
+        "tags": [
+          "elder",
+          "grandmother",
+          "storyteller",
+          "kind"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "warm-hearted Indian elder woman in soft lavender cotton saree with wooden beads, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_meera_front.png",
+        "outfit_shift": "indigo_night"
+      },
+      {
+        "id": "female_sunita_nurse",
+        "name": "Sunita Clinic Didi",
+        "category": "female_characters",
+        "filename": "generated/female_characters/female_sunita_nurse.png",
+        "tags": [
+          "nurse",
+          "doctor",
+          "clinic",
+          "salwar"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "kind Indian village health worker in crisp white and teal salwar kameez with stethoscope, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_meera_front.png",
+        "outfit_shift": "sky_blue_kurta_v1"
+      },
+      {
+        "id": "female_gauri_milkmaid",
+        "name": "Gauri Dairy Keeper",
+        "category": "female_characters",
+        "filename": "generated/female_characters/female_gauri_milkmaid.png",
+        "tags": [
+          "dairy",
+          "village",
+          "saree",
+          "cheerful"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "cheerful Indian village woman in rust-orange saree with traditional silver anklets, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_meera_front.png",
+        "outfit_shift": "saffron_festive"
+      },
+      {
+        "id": "female_suman_baker",
+        "name": "Suman Sweet Seller",
+        "category": "female_characters",
+        "filename": "generated/female_characters/female_suman_baker.png",
+        "tags": [
+          "shopkeeper",
+          "sweet",
+          "salwar",
+          "warm"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "friendly Indian town shopkeeper in maroon embroidered kurta and cream palazzo, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_meera_front.png",
+        "outfit_shift": "crimson_royal"
+      },
+      {
+        "id": "female_rekha_artist",
+        "name": "Rekha Rangoli Artist",
+        "category": "female_characters",
+        "filename": "generated/female_characters/female_rekha_artist.png",
+        "tags": [
+          "artist",
+          "creative",
+          "saree",
+          "young_woman"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "creative young Indian woman in coral-orange cotton saree with paint-dusted smiling face, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_meera_front.png",
+        "outfit_shift": "saffron_festive"
+      },
+      {
+        "id": "female_tara_singer",
+        "name": "Tara Folk Singer",
+        "category": "female_characters",
+        "filename": "generated/female_characters/female_tara_singer.png",
+        "tags": [
+          "singer",
+          "musician",
+          "festive",
+          "saree"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "expressive Indian folk singer in royal purple and gold saree with traditional bindi, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_meera_front.png",
+        "outfit_shift": "indigo_night"
+      },
+      {
+        "id": "female_devi_sarpanch",
+        "name": "Sarpanch Devi Leader",
+        "category": "female_characters",
+        "filename": "generated/female_characters/female_devi_sarpanch.png",
+        "tags": [
+          "leader",
+          "panchayat",
+          "confident",
+          "saree"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "dignified Indian woman panchayat leader in crisp off-white and deep green bordered saree, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_meera_front.png",
+        "outfit_shift": "emerald_village"
+      },
+      {
+        "id": "female_chutki_child",
+        "name": "Chutki Little Sister",
+        "category": "female_characters",
+        "filename": "generated/female_characters/female_chutki_child.png",
+        "tags": [
+          "child",
+          "girl",
+          "playful",
+          "frock"
+        ],
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1024,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "adorable 6-year-old Indian girl in cheerful yellow frock with red ribbons, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design",
+        "starter_seed": null,
+        "base_character_seed": "characters/char_meera_front.png",
+        "outfit_shift": "mustard_warm"
+      }
+    ],
+    "motion_poses_atlases": [
+      {
+        "id": "atlas_raju_motion",
+        "name": "Raju Walk Talk & Emotion Atlas",
+        "category": "motion_poses_atlases",
+        "filename": "atlases/atlas_raju_motion.png",
+        "atlas_json": "atlases/atlas_raju_motion.json",
+        "tags": [
+          "male",
+          "raju",
+          "walk",
+          "talk",
+          "idle",
+          "happy",
+          "sad"
+        ],
+        "mode": "RGBA",
+        "width": 1920,
+        "height": 960,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "base_character_seed": "characters/char_raju_front.png",
+        "outfit_shift": "raju_potter_cycle",
+        "poses": [
+          "idle",
+          "blink",
+          "walk_1",
+          "walk_2",
+          "talk_open",
+          "talk_wide",
+          "happy",
+          "sad",
+          "surprised",
+          "sit",
+          "hold_prop"
+        ],
+        "prompt": "2D character animation sprite sheet for Raju Walk Talk & Emotion Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
+      },
+      {
+        "id": "atlas_meera_motion",
+        "name": "Meera Walk Talk & Emotion Atlas",
+        "category": "motion_poses_atlases",
+        "filename": "generated/motion_poses_atlases/atlas_meera_motion.png",
+        "atlas_json": "generated/motion_poses_atlases/atlas_meera_motion.json",
+        "tags": [
+          "female",
+          "meera",
+          "walk",
+          "talk",
+          "idle",
+          "happy",
+          "sad"
+        ],
+        "mode": "RGBA",
+        "width": 1920,
+        "height": 960,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "base_character_seed": "characters/char_meera_front.png",
+        "outfit_shift": "meera_village_cycle",
+        "poses": [
+          "idle",
+          "blink",
+          "walk_1",
+          "walk_2",
+          "talk_open",
+          "talk_wide",
+          "happy",
+          "sad",
+          "surprised",
+          "sit",
+          "hold_prop"
+        ],
+        "prompt": "2D character animation sprite sheet for Meera Walk Talk & Emotion Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
+      },
+      {
+        "id": "atlas_seth_motion",
+        "name": "Seth Ji Walk Talk & Emotion Atlas",
+        "category": "motion_poses_atlases",
+        "filename": "generated/motion_poses_atlases/atlas_seth_motion.png",
+        "atlas_json": "generated/motion_poses_atlases/atlas_seth_motion.json",
+        "tags": [
+          "male",
+          "seth",
+          "walk",
+          "talk",
+          "idle",
+          "surprised"
+        ],
+        "mode": "RGBA",
+        "width": 1920,
+        "height": 960,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "base_character_seed": "characters/char_seth_front.png",
+        "outfit_shift": "seth_merchant_cycle",
+        "poses": [
+          "idle",
+          "blink",
+          "walk_1",
+          "walk_2",
+          "talk_open",
+          "talk_wide",
+          "happy",
+          "sad",
+          "surprised",
+          "sit",
+          "hold_prop"
+        ],
+        "prompt": "2D character animation sprite sheet for Seth Ji Walk Talk & Emotion Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
+      },
+      {
+        "id": "atlas_farmer_walk",
+        "name": "Farmer Walk & Field Pose Atlas",
+        "category": "motion_poses_atlases",
+        "filename": "generated/motion_poses_atlases/atlas_farmer_walk.png",
+        "atlas_json": "generated/motion_poses_atlases/atlas_farmer_walk.json",
+        "tags": [
+          "male",
+          "farmer",
+          "walk",
+          "hold_prop"
+        ],
+        "mode": "RGBA",
+        "width": 1920,
+        "height": 960,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "base_character_seed": "characters/char_raju_front.png",
+        "outfit_shift": "emerald_village",
+        "poses": [
+          "idle",
+          "blink",
+          "walk_1",
+          "walk_2",
+          "talk_open",
+          "talk_wide",
+          "happy",
+          "sad",
+          "surprised",
+          "sit",
+          "hold_prop"
+        ],
+        "prompt": "2D character animation sprite sheet for Farmer Walk & Field Pose Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
+      },
+      {
+        "id": "atlas_elder_talk",
+        "name": "Elder Sarpanch Talk & Gesture Atlas",
+        "category": "motion_poses_atlases",
+        "filename": "generated/motion_poses_atlases/atlas_elder_talk.png",
+        "atlas_json": "generated/motion_poses_atlases/atlas_elder_talk.json",
+        "tags": [
+          "male",
+          "elder",
+          "talk",
+          "idle",
+          "blink"
+        ],
+        "mode": "RGBA",
+        "width": 1920,
+        "height": 960,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "base_character_seed": "characters/char_seth_front.png",
+        "outfit_shift": "saffron_festive",
+        "poses": [
+          "idle",
+          "blink",
+          "walk_1",
+          "walk_2",
+          "talk_open",
+          "talk_wide",
+          "happy",
+          "sad",
+          "surprised",
+          "sit",
+          "hold_prop"
+        ],
+        "prompt": "2D character animation sprite sheet for Elder Sarpanch Talk & Gesture Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
+      },
+      {
+        "id": "atlas_boy_run_jump",
+        "name": "Village Boy Happy Jump & Walk Atlas",
+        "category": "motion_poses_atlases",
+        "filename": "generated/motion_poses_atlases/atlas_boy_run_jump.png",
+        "atlas_json": "generated/motion_poses_atlases/atlas_boy_run_jump.json",
+        "tags": [
+          "male",
+          "boy",
+          "happy",
+          "walk",
+          "surprised"
+        ],
+        "mode": "RGBA",
+        "width": 1920,
+        "height": 960,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "base_character_seed": "characters/char_raju_front.png",
+        "outfit_shift": "mustard_warm",
+        "poses": [
+          "idle",
+          "blink",
+          "walk_1",
+          "walk_2",
+          "talk_open",
+          "talk_wide",
+          "happy",
+          "sad",
+          "surprised",
+          "sit",
+          "hold_prop"
+        ],
+        "prompt": "2D character animation sprite sheet for Village Boy Happy Jump & Walk Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
+      },
+      {
+        "id": "atlas_girl_dance_talk",
+        "name": "Village Girl Talk & Cheer Atlas",
+        "category": "motion_poses_atlases",
+        "filename": "generated/motion_poses_atlases/atlas_girl_dance_talk.png",
+        "atlas_json": "generated/motion_poses_atlases/atlas_girl_dance_talk.json",
+        "tags": [
+          "female",
+          "girl",
+          "happy",
+          "talk",
+          "idle"
+        ],
+        "mode": "RGBA",
+        "width": 1920,
+        "height": 960,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "base_character_seed": "characters/char_meera_front.png",
+        "outfit_shift": "crimson_royal",
+        "poses": [
+          "idle",
+          "blink",
+          "walk_1",
+          "walk_2",
+          "talk_open",
+          "talk_wide",
+          "happy",
+          "sad",
+          "surprised",
+          "sit",
+          "hold_prop"
+        ],
+        "prompt": "2D character animation sprite sheet for Village Girl Talk & Cheer Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
+      },
+      {
+        "id": "atlas_grandma_sit_talk",
+        "name": "Grandmother Sit & Storyteller Atlas",
+        "category": "motion_poses_atlases",
+        "filename": "generated/motion_poses_atlases/atlas_grandma_sit_talk.png",
+        "atlas_json": "generated/motion_poses_atlases/atlas_grandma_sit_talk.json",
+        "tags": [
+          "female",
+          "elder",
+          "sit",
+          "talk",
+          "blink"
+        ],
+        "mode": "RGBA",
+        "width": 1920,
+        "height": 960,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "base_character_seed": "characters/char_meera_front.png",
+        "outfit_shift": "indigo_night",
+        "poses": [
+          "idle",
+          "blink",
+          "walk_1",
+          "walk_2",
+          "talk_open",
+          "talk_wide",
+          "happy",
+          "sad",
+          "surprised",
+          "sit",
+          "hold_prop"
+        ],
+        "prompt": "2D character animation sprite sheet for Grandmother Sit & Storyteller Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
+      },
+      {
+        "id": "atlas_teacher_point",
+        "name": "Teacher Pointing & Lip-Sync Atlas",
+        "category": "motion_poses_atlases",
+        "filename": "generated/motion_poses_atlases/atlas_teacher_point.png",
+        "atlas_json": "generated/motion_poses_atlases/atlas_teacher_point.json",
+        "tags": [
+          "male",
+          "teacher",
+          "talk",
+          "hold_prop",
+          "idle"
+        ],
+        "mode": "RGBA",
+        "width": 1920,
+        "height": 960,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "base_character_seed": "characters/char_raju_front.png",
+        "outfit_shift": "indigo_night",
+        "poses": [
+          "idle",
+          "blink",
+          "walk_1",
+          "walk_2",
+          "talk_open",
+          "talk_wide",
+          "happy",
+          "sad",
+          "surprised",
+          "sit",
+          "hold_prop"
+        ],
+        "prompt": "2D character animation sprite sheet for Teacher Pointing & Lip-Sync Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
+      },
+      {
+        "id": "atlas_mother_care",
+        "name": "Mother Holding Prop & Smile Atlas",
+        "category": "motion_poses_atlases",
+        "filename": "generated/motion_poses_atlases/atlas_mother_care.png",
+        "atlas_json": "generated/motion_poses_atlases/atlas_mother_care.json",
+        "tags": [
+          "female",
+          "mother",
+          "hold_prop",
+          "happy",
+          "talk"
+        ],
+        "mode": "RGBA",
+        "width": 1920,
+        "height": 960,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "base_character_seed": "characters/char_meera_front.png",
+        "outfit_shift": "saffron_festive",
+        "poses": [
+          "idle",
+          "blink",
+          "walk_1",
+          "walk_2",
+          "talk_open",
+          "talk_wide",
+          "happy",
+          "sad",
+          "surprised",
+          "sit",
+          "hold_prop"
+        ],
+        "prompt": "2D character animation sprite sheet for Mother Holding Prop & Smile Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
+      },
+      {
+        "id": "atlas_merchant_shock",
+        "name": "Merchant Surprised & Sad Atlas",
+        "category": "motion_poses_atlases",
+        "filename": "generated/motion_poses_atlases/atlas_merchant_shock.png",
+        "atlas_json": "generated/motion_poses_atlases/atlas_merchant_shock.json",
+        "tags": [
+          "male",
+          "merchant",
+          "surprised",
+          "sad",
+          "talk"
+        ],
+        "mode": "RGBA",
+        "width": 1920,
+        "height": 960,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "base_character_seed": "characters/char_seth_front.png",
+        "outfit_shift": "crimson_royal",
+        "poses": [
+          "idle",
+          "blink",
+          "walk_1",
+          "walk_2",
+          "talk_open",
+          "talk_wide",
+          "happy",
+          "sad",
+          "surprised",
+          "sit",
+          "hold_prop"
+        ],
+        "prompt": "2D character animation sprite sheet for Merchant Surprised & Sad Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
+      },
+      {
+        "id": "atlas_artisan_work",
+        "name": "Artisan Working & Sitting Atlas",
+        "category": "motion_poses_atlases",
+        "filename": "generated/motion_poses_atlases/atlas_artisan_work.png",
+        "atlas_json": "generated/motion_poses_atlases/atlas_artisan_work.json",
+        "tags": [
+          "male",
+          "artisan",
+          "sit",
+          "hold_prop",
+          "happy"
+        ],
+        "mode": "RGBA",
+        "width": 1920,
+        "height": 960,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "base_character_seed": "characters/char_raju_front.png",
+        "outfit_shift": "mustard_warm",
+        "poses": [
+          "idle",
+          "blink",
+          "walk_1",
+          "walk_2",
+          "talk_open",
+          "talk_wide",
+          "happy",
+          "sad",
+          "surprised",
+          "sit",
+          "hold_prop"
+        ],
+        "prompt": "2D character animation sprite sheet for Artisan Working & Sitting Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
+      },
+      {
+        "id": "atlas_vendor_call",
+        "name": "Market Vendor Calling Out Atlas",
+        "category": "motion_poses_atlases",
+        "filename": "generated/motion_poses_atlases/atlas_vendor_call.png",
+        "atlas_json": "generated/motion_poses_atlases/atlas_vendor_call.json",
+        "tags": [
+          "female",
+          "vendor",
+          "talk",
+          "happy",
+          "walk"
+        ],
+        "mode": "RGBA",
+        "width": 1920,
+        "height": 960,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "base_character_seed": "characters/char_meera_front.png",
+        "outfit_shift": "mustard_warm",
+        "poses": [
+          "idle",
+          "blink",
+          "walk_1",
+          "walk_2",
+          "talk_open",
+          "talk_wide",
+          "happy",
+          "sad",
+          "surprised",
+          "sit",
+          "hold_prop"
+        ],
+        "prompt": "2D character animation sprite sheet for Market Vendor Calling Out Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
+      },
+      {
+        "id": "atlas_student_walk",
+        "name": "Student Walking With Satchel Atlas",
+        "category": "motion_poses_atlases",
+        "filename": "generated/motion_poses_atlases/atlas_student_walk.png",
+        "atlas_json": "generated/motion_poses_atlases/atlas_student_walk.json",
+        "tags": [
+          "male",
+          "student",
+          "walk",
+          "idle",
+          "happy"
+        ],
+        "mode": "RGBA",
+        "width": 1920,
+        "height": 960,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "base_character_seed": "characters/char_raju_front.png",
+        "outfit_shift": "sky_blue_kurta_v1",
+        "poses": [
+          "idle",
+          "blink",
+          "walk_1",
+          "walk_2",
+          "talk_open",
+          "talk_wide",
+          "happy",
+          "sad",
+          "surprised",
+          "sit",
+          "hold_prop"
+        ],
+        "prompt": "2D character animation sprite sheet for Student Walking With Satchel Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
+      },
+      {
+        "id": "atlas_leader_speech",
+        "name": "Panchayat Leader Speech Visemes Atlas",
+        "category": "motion_poses_atlases",
+        "filename": "generated/motion_poses_atlases/atlas_leader_speech.png",
+        "atlas_json": "generated/motion_poses_atlases/atlas_leader_speech.json",
+        "tags": [
+          "female",
+          "leader",
+          "talk",
+          "idle",
+          "blink"
+        ],
+        "mode": "RGBA",
+        "width": 1920,
+        "height": 960,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "base_character_seed": "characters/char_meera_front.png",
+        "outfit_shift": "emerald_village",
+        "poses": [
+          "idle",
+          "blink",
+          "walk_1",
+          "walk_2",
+          "talk_open",
+          "talk_wide",
+          "happy",
+          "sad",
+          "surprised",
+          "sit",
+          "hold_prop"
+        ],
+        "prompt": "2D character animation sprite sheet for Panchayat Leader Speech Visemes Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
+      },
+      {
+        "id": "atlas_watchman_patrol",
+        "name": "Night Watchman Patrol Walk Atlas",
+        "category": "motion_poses_atlases",
+        "filename": "generated/motion_poses_atlases/atlas_watchman_patrol.png",
+        "atlas_json": "generated/motion_poses_atlases/atlas_watchman_patrol.json",
+        "tags": [
+          "male",
+          "watchman",
+          "walk",
+          "hold_prop",
+          "surprised"
+        ],
+        "mode": "RGBA",
+        "width": 1920,
+        "height": 960,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "base_character_seed": "characters/char_seth_front.png",
+        "outfit_shift": "indigo_night",
+        "poses": [
+          "idle",
+          "blink",
+          "walk_1",
+          "walk_2",
+          "talk_open",
+          "talk_wide",
+          "happy",
+          "sad",
+          "surprised",
+          "sit",
+          "hold_prop"
+        ],
+        "prompt": "2D character animation sprite sheet for Night Watchman Patrol Walk Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
+      },
+      {
+        "id": "atlas_musician_celebrate",
+        "name": "Folk Musician Festive Rhythm Atlas",
+        "category": "motion_poses_atlases",
+        "filename": "generated/motion_poses_atlases/atlas_musician_celebrate.png",
+        "atlas_json": "generated/motion_poses_atlases/atlas_musician_celebrate.json",
+        "tags": [
+          "male",
+          "musician",
+          "happy",
+          "talk",
+          "hold_prop"
+        ],
+        "mode": "RGBA",
+        "width": 1920,
+        "height": 960,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "base_character_seed": "characters/char_raju_front.png",
+        "outfit_shift": "crimson_royal",
+        "poses": [
+          "idle",
+          "blink",
+          "walk_1",
+          "walk_2",
+          "talk_open",
+          "talk_wide",
+          "happy",
+          "sad",
+          "surprised",
+          "sit",
+          "hold_prop"
+        ],
+        "prompt": "2D character animation sprite sheet for Folk Musician Festive Rhythm Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
+      },
+      {
+        "id": "atlas_child_curious",
+        "name": "Curious Child Surprised & Blink Atlas",
+        "category": "motion_poses_atlases",
+        "filename": "generated/motion_poses_atlases/atlas_child_curious.png",
+        "atlas_json": "generated/motion_poses_atlases/atlas_child_curious.json",
+        "tags": [
+          "female",
+          "child",
+          "surprised",
+          "idle",
+          "blink"
+        ],
+        "mode": "RGBA",
+        "width": 1920,
+        "height": 960,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "base_character_seed": "characters/char_meera_front.png",
+        "outfit_shift": "sky_blue_kurta_v1",
+        "poses": [
+          "idle",
+          "blink",
+          "walk_1",
+          "walk_2",
+          "talk_open",
+          "talk_wide",
+          "happy",
+          "sad",
+          "surprised",
+          "sit",
+          "hold_prop"
+        ],
+        "prompt": "2D character animation sprite sheet for Curious Child Surprised & Blink Atlas, idle walk talk happy sad surprised poses, hand-painted 2D Indian storybook cartoon illustration, clean ink outlines, warm watercolor shading, full body standing front-facing pose, centered, isolated on pure solid white background, no shadow on floor, expressive friendly face, copyright-safe original character design"
+      }
+    ],
+    "village_house_town_backgrounds": [
+      {
+        "id": "bg_village_morning",
+        "name": "Chandanpur Village Morning Lane",
+        "category": "village_house_town_backgrounds",
+        "filename": "backgrounds/bg_village_morning.png",
+        "tags": [
+          "village",
+          "morning",
+          "lane",
+          "houses"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "sunny Indian village cobblestone lane with mud-plaster tiled roof cottages and neem tree, hand-painted 2D Indian storybook watercolor background illustration, warm golden lighting, clean architectural lines, 16:9 widescreen composition, strictly empty scene with ZERO people, zero characters, zero text",
+        "starter_seed": "backgrounds/bg_village_morning.png",
+        "palette_theme": "warm_morning"
+      },
+      {
+        "id": "bg_cozy_house_interior",
+        "name": "Cozy Village House Interior",
+        "category": "village_house_town_backgrounds",
+        "filename": "backgrounds/bg_cozy_house_interior.png",
+        "tags": [
+          "house",
+          "interior",
+          "room",
+          "warm"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "warm rustic Indian village home interior with wooden pillars, clay shelves, woven mat and window sunlight, hand-painted 2D Indian storybook watercolor background illustration, warm golden lighting, clean architectural lines, 16:9 widescreen composition, strictly empty scene with ZERO people, zero characters, zero text",
+        "starter_seed": "backgrounds/bg_cozy_house_interior.png",
+        "palette_theme": "warm_interior"
+      },
+      {
+        "id": "bg_village_market",
+        "name": "Bustling Empty Village Market",
+        "category": "village_house_town_backgrounds",
+        "filename": "backgrounds/bg_village_market.png",
+        "tags": [
+          "market",
+          "stalls",
+          "town",
+          "bazaar"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "empty Indian village market square with colorful cloth awnings, wooden stalls, and baskets of spices, hand-painted 2D Indian storybook watercolor background illustration, warm golden lighting, clean architectural lines, 16:9 widescreen composition, strictly empty scene with ZERO people, zero characters, zero text",
+        "starter_seed": "backgrounds/bg_village_market.png",
+        "palette_theme": "sunny_market"
+      },
+      {
+        "id": "bg_evening_panchayat",
+        "name": "Evening Banyan Panchayat Courtyard",
+        "category": "village_house_town_backgrounds",
+        "filename": "backgrounds/bg_evening_panchayat.png",
+        "tags": [
+          "panchayat",
+          "evening",
+          "banyan",
+          "courtyard"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "empty Indian village evening panchayat stone platform beneath a grand banyan tree with warm lantern glow, hand-painted 2D Indian storybook watercolor background illustration, warm golden lighting, clean architectural lines, 16:9 widescreen composition, strictly empty scene with ZERO people, zero characters, zero text",
+        "starter_seed": "backgrounds/bg_evening_panchayat.png",
+        "palette_theme": "golden_evening"
+      },
+      {
+        "id": "bg_rustic_kitchen",
+        "name": "Traditional Clay Chulha Kitchen",
+        "category": "village_house_town_backgrounds",
+        "filename": "generated/village_house_town_backgrounds/bg_rustic_kitchen.png",
+        "tags": [
+          "kitchen",
+          "house",
+          "interior",
+          "pots"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "empty traditional Indian village kitchen with clay chulha stove, copper vessels, spice jars and warm hearth, hand-painted 2D Indian storybook watercolor background illustration, warm golden lighting, clean architectural lines, 16:9 widescreen composition, strictly empty scene with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "warm_interior"
+      },
+      {
+        "id": "bg_house_courtyard",
+        "name": "Village Home Aangan Courtyard",
+        "category": "village_house_town_backgrounds",
+        "filename": "generated/village_house_town_backgrounds/bg_house_courtyard.png",
+        "tags": [
+          "courtyard",
+          "house",
+          "tulsi",
+          "morning"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "empty sun-dappled Indian house courtyard with tulsi planter, charpai cot, veranda pillars and painted walls, hand-painted 2D Indian storybook watercolor background illustration, warm golden lighting, clean architectural lines, 16:9 widescreen composition, strictly empty scene with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "warm_morning"
+      },
+      {
+        "id": "bg_village_schoolroom",
+        "name": "Open-Air Village Schoolroom",
+        "category": "village_house_town_backgrounds",
+        "filename": "generated/village_house_town_backgrounds/bg_village_schoolroom.png",
+        "tags": [
+          "school",
+          "classroom",
+          "chalkboard",
+          "learning"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "empty rural Indian schoolroom with wooden benches, slate blackboard, alphabet chart and sunlit windows, hand-painted 2D Indian storybook watercolor background illustration, warm golden lighting, clean architectural lines, 16:9 widescreen composition, strictly empty scene with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "sunny_market"
+      },
+      {
+        "id": "bg_temple_courtyard",
+        "name": "Stone Temple Courtyard Dawn",
+        "category": "village_house_town_backgrounds",
+        "filename": "generated/village_house_town_backgrounds/bg_temple_courtyard.png",
+        "tags": [
+          "temple",
+          "courtyard",
+          "bells",
+          "peaceful"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "empty serene Indian stone temple courtyard with carved pillars, brass bells and marigold garlands at dawn, hand-painted 2D Indian storybook watercolor background illustration, warm golden lighting, clean architectural lines, 16:9 widescreen composition, strictly empty scene with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "golden_evening"
+      },
+      {
+        "id": "bg_potter_workshop",
+        "name": "Potter Clay Wheel Courtyard",
+        "category": "village_house_town_backgrounds",
+        "filename": "generated/village_house_town_backgrounds/bg_potter_workshop.png",
+        "tags": [
+          "potter",
+          "workshop",
+          "clay",
+          "shed"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "empty Indian potter outdoor workshop under bamboo thatch roof with spinning wheel and drying clay pots, hand-painted 2D Indian storybook watercolor background illustration, warm golden lighting, clean architectural lines, 16:9 widescreen composition, strictly empty scene with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "warm_morning"
+      },
+      {
+        "id": "bg_haveli_hall",
+        "name": "Seth Ji Grand Haveli Hall",
+        "category": "village_house_town_backgrounds",
+        "filename": "generated/village_house_town_backgrounds/bg_haveli_hall.png",
+        "tags": [
+          "haveli",
+          "rich",
+          "interior",
+          "arch"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "empty wealthy Indian merchant haveli hall with carved sandstone arches, bolster cushions and brass chandelier, hand-painted 2D Indian storybook watercolor background illustration, warm golden lighting, clean architectural lines, 16:9 widescreen composition, strictly empty scene with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "warm_interior"
+      },
+      {
+        "id": "bg_town_bus_stop",
+        "name": "Small Town Bus & Tea Stand",
+        "category": "village_house_town_backgrounds",
+        "filename": "generated/village_house_town_backgrounds/bg_town_bus_stop.png",
+        "tags": [
+          "town",
+          "road",
+          "tea_stall",
+          "day"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "empty nostalgic Indian small-town roadside bus stop beside a wooden tea stall and banyan shade, hand-painted 2D Indian storybook watercolor background illustration, warm golden lighting, clean architectural lines, 16:9 widescreen composition, strictly empty scene with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "sunny_market"
+      },
+      {
+        "id": "bg_night_lantern_street",
+        "name": "Moonlit Lantern Village Street",
+        "category": "village_house_town_backgrounds",
+        "filename": "generated/village_house_town_backgrounds/bg_night_lantern_street.png",
+        "tags": [
+          "night",
+          "street",
+          "lanterns",
+          "moonlight"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "empty quiet Indian village street at night lit by warm oil wall-lanterns under a deep starry indigo sky, hand-painted 2D Indian storybook watercolor background illustration, warm golden lighting, clean architectural lines, 16:9 widescreen composition, strictly empty scene with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "moonlit_night"
+      },
+      {
+        "id": "bg_sweet_shop_front",
+        "name": "Halwai Sweet Shop Exterior",
+        "category": "village_house_town_backgrounds",
+        "filename": "generated/village_house_town_backgrounds/bg_sweet_shop_front.png",
+        "tags": [
+          "shop",
+          "sweet",
+          "town",
+          "festive"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "empty charming Indian town sweet-shop facade with marigold toran, copper trays, and wooden counter, hand-painted 2D Indian storybook watercolor background illustration, warm golden lighting, clean architectural lines, 16:9 widescreen composition, strictly empty scene with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "golden_evening"
+      },
+      {
+        "id": "bg_study_library",
+        "name": "Scholar Wooden Study Room",
+        "category": "village_house_town_backgrounds",
+        "filename": "generated/village_house_town_backgrounds/bg_study_library.png",
+        "tags": [
+          "study",
+          "books",
+          "interior",
+          "lamp"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "empty quiet Indian scholar room with wooden bookshelves, brass study lamp, writing desk and arched window, hand-painted 2D Indian storybook watercolor background illustration, warm golden lighting, clean architectural lines, 16:9 widescreen composition, strictly empty scene with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "warm_interior"
+      },
+      {
+        "id": "bg_diwali_street",
+        "name": "Festive Diya Lit Village Lane",
+        "category": "village_house_town_backgrounds",
+        "filename": "generated/village_house_town_backgrounds/bg_diwali_street.png",
+        "tags": [
+          "festival",
+          "diwali",
+          "night",
+          "lights"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "empty Indian village lane decorated with glowing clay diyas, rangoli patterns, and marigold strings at dusk, hand-painted 2D Indian storybook watercolor background illustration, warm golden lighting, clean architectural lines, 16:9 widescreen composition, strictly empty scene with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "festive_dusk"
+      },
+      {
+        "id": "bg_village_clinic",
+        "name": "Clean Rural Health Clinic",
+        "category": "village_house_town_backgrounds",
+        "filename": "generated/village_house_town_backgrounds/bg_village_clinic.png",
+        "tags": [
+          "clinic",
+          "doctor",
+          "interior",
+          "day"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "empty neat Indian village clinic room with wooden cabinet, glass medicine jars, examination bench and bright window, hand-painted 2D Indian storybook watercolor background illustration, warm golden lighting, clean architectural lines, 16:9 widescreen composition, strictly empty scene with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "warm_morning"
+      },
+      {
+        "id": "bg_tailor_veranda",
+        "name": "Master Tailor Veranda Shop",
+        "category": "village_house_town_backgrounds",
+        "filename": "generated/village_house_town_backgrounds/bg_tailor_veranda.png",
+        "tags": [
+          "tailor",
+          "shop",
+          "town",
+          "colorful"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "empty small Indian town tailor shop veranda with vintage sewing table, colorful fabric rolls and wooden hangers, hand-painted 2D Indian storybook watercolor background illustration, warm golden lighting, clean architectural lines, 16:9 widescreen composition, strictly empty scene with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "sunny_market"
+      },
+      {
+        "id": "bg_rooftop_dusk",
+        "name": "Terrace Rooftop at Sunset",
+        "category": "village_house_town_backgrounds",
+        "filename": "generated/village_house_town_backgrounds/bg_rooftop_dusk.png",
+        "tags": [
+          "rooftop",
+          "terrace",
+          "sunset",
+          "house"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "empty flat terracotta Indian house rooftop at sunset overlooking distant village roofs and swaying palms, hand-painted 2D Indian storybook watercolor background illustration, warm golden lighting, clean architectural lines, 16:9 widescreen composition, strictly empty scene with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "golden_evening"
+      }
+    ],
+    "nature_mountain_forest_river_backgrounds": [
+      {
+        "id": "bg_himalayan_peaks",
+        "name": "Snowy Himalayan Mountain Peaks",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "filename": "generated/nature_mountain_forest_river_backgrounds/bg_himalayan_peaks.png",
+        "tags": [
+          "mountain",
+          "snow",
+          "himalaya",
+          "dawn"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "majestic snow-capped Himalayan mountain peaks rising above green pine ridges in crisp morning light, hand-painted 2D Indian storybook watercolor nature background, layered parallax depth, rich foliage and sky, 16:9 widescreen composition, strictly empty landscape with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "mountain_dawn"
+      },
+      {
+        "id": "bg_misty_green_hills",
+        "name": "Misty Monsoon Green Hills",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "filename": "generated/nature_mountain_forest_river_backgrounds/bg_misty_green_hills.png",
+        "tags": [
+          "hills",
+          "mist",
+          "monsoon",
+          "valley"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "rolling lush green Indian hills wrapped in soft morning mist with distant tiered slopes, hand-painted 2D Indian storybook watercolor nature background, layered parallax depth, rich foliage and sky, 16:9 widescreen composition, strictly empty landscape with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "misty_green"
+      },
+      {
+        "id": "bg_pine_forest_path",
+        "name": "Sunlit Pine & Deodar Forest",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "filename": "generated/nature_mountain_forest_river_backgrounds/bg_pine_forest_path.png",
+        "tags": [
+          "forest",
+          "pine",
+          "trees",
+          "trail"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "quiet sunbeam-filled deodar pine forest path with mossy boulders and fern undergrowth, hand-painted 2D Indian storybook watercolor nature background, layered parallax depth, rich foliage and sky, 16:9 widescreen composition, strictly empty landscape with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "forest_sunbeam"
+      },
+      {
+        "id": "bg_winding_river_bank",
+        "name": "Winding Village River Bank",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "filename": "generated/nature_mountain_forest_river_backgrounds/bg_winding_river_bank.png",
+        "tags": [
+          "river",
+          "water",
+          "pebbles",
+          "trees"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "calm winding river curving past smooth pebbles, lush grass banks and overhanging mango trees, hand-painted 2D Indian storybook watercolor nature background, layered parallax depth, rich foliage and sky, 16:9 widescreen composition, strictly empty landscape with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "river_day"
+      },
+      {
+        "id": "bg_cascading_waterfall",
+        "name": "Jungle Rock Waterfall Pool",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "filename": "generated/nature_mountain_forest_river_backgrounds/bg_cascading_waterfall.png",
+        "tags": [
+          "waterfall",
+          "forest",
+          "rocks",
+          "pool"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "sparkling crystal waterfall cascading down mossy cliff rocks into a serene turquoise forest pool, hand-painted 2D Indian storybook watercolor nature background, layered parallax depth, rich foliage and sky, 16:9 widescreen composition, strictly empty landscape with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "forest_sunbeam"
+      },
+      {
+        "id": "bg_golden_mustard_farm",
+        "name": "Golden Mustard & Wheat Fields",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "filename": "generated/nature_mountain_forest_river_backgrounds/bg_golden_mustard_farm.png",
+        "tags": [
+          "farm",
+          "fields",
+          "mustard",
+          "harvest"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "expansive golden yellow mustard and wheat fields stretching toward distant village trees under bright sky, hand-painted 2D Indian storybook watercolor nature background, layered parallax depth, rich foliage and sky, 16:9 widescreen composition, strictly empty landscape with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "golden_harvest"
+      },
+      {
+        "id": "bg_sunrise_meadow",
+        "name": "Dewy Sunrise Wildflower Meadow",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "filename": "generated/nature_mountain_forest_river_backgrounds/bg_sunrise_meadow.png",
+        "tags": [
+          "sunrise",
+          "meadow",
+          "morning",
+          "flowers"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "peaceful green meadow dotted with wildflowers glowing under warm pastel orange sunrise clouds, hand-painted 2D Indian storybook watercolor nature background, layered parallax depth, rich foliage and sky, 16:9 widescreen composition, strictly empty landscape with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "sunrise_pastel"
+      },
+      {
+        "id": "bg_sunset_lakeside",
+        "name": "Calm Sunset Temple Lake",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "filename": "generated/nature_mountain_forest_river_backgrounds/bg_sunset_lakeside.png",
+        "tags": [
+          "sunset",
+          "lake",
+          "reflection",
+          "evening"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "still mirrored village lake reflecting fiery orange and violet sunset skies with distant reeds, hand-painted 2D Indian storybook watercolor nature background, layered parallax depth, rich foliage and sky, 16:9 widescreen composition, strictly empty landscape with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "sunset_glow"
+      },
+      {
+        "id": "bg_starry_night_valley",
+        "name": "Starry Moonlight Mountain Valley",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "filename": "generated/nature_mountain_forest_river_backgrounds/bg_starry_night_valley.png",
+        "tags": [
+          "night",
+          "stars",
+          "valley",
+          "moon"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "serene mountain valley at night illuminated by silver full moon and clear Milky Way stars, hand-painted 2D Indian storybook watercolor nature background, layered parallax depth, rich foliage and sky, 16:9 widescreen composition, strictly empty landscape with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "starry_night"
+      },
+      {
+        "id": "bg_bamboo_grove",
+        "name": "Emerald Bamboo Grove Trail",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "filename": "generated/nature_mountain_forest_river_backgrounds/bg_bamboo_grove.png",
+        "tags": [
+          "bamboo",
+          "forest",
+          "green",
+          "peaceful"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "tall swaying emerald bamboo forest with dappled sunlight filtering onto a narrow earthen trail, hand-painted 2D Indian storybook watercolor nature background, layered parallax depth, rich foliage and sky, 16:9 widescreen composition, strictly empty landscape with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "misty_green"
+      },
+      {
+        "id": "bg_lotus_pond",
+        "name": "Blooming Pink Lotus Pond",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "filename": "generated/nature_mountain_forest_river_backgrounds/bg_lotus_pond.png",
+        "tags": [
+          "pond",
+          "lotus",
+          "water",
+          "morning"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "tranquil village pond filled with blooming pink lotuses, broad lily pads and morning mist, hand-painted 2D Indian storybook watercolor nature background, layered parallax depth, rich foliage and sky, 16:9 widescreen composition, strictly empty landscape with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "sunrise_pastel"
+      },
+      {
+        "id": "bg_monsoon_clouds_fields",
+        "name": "Monsoon Clouds Over Green Paddy",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "filename": "generated/nature_mountain_forest_river_backgrounds/bg_monsoon_clouds_fields.png",
+        "tags": [
+          "monsoon",
+          "clouds",
+          "paddy",
+          "rain"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "dramatic deep blue-grey monsoon clouds drifting over vibrant emerald green rice paddies, hand-painted 2D Indian storybook watercolor nature background, layered parallax depth, rich foliage and sky, 16:9 widescreen composition, strictly empty landscape with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "monsoon_slate"
+      },
+      {
+        "id": "bg_banyan_clearing",
+        "name": "Ancient Banyan Forest Clearing",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "filename": "generated/nature_mountain_forest_river_backgrounds/bg_banyan_clearing.png",
+        "tags": [
+          "banyan",
+          "tree",
+          "forest",
+          "clearing"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "sun-dappled forest clearing anchored by an ancient banyan tree with hanging aerial roots, hand-painted 2D Indian storybook watercolor nature background, layered parallax depth, rich foliage and sky, 16:9 widescreen composition, strictly empty landscape with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "forest_sunbeam"
+      },
+      {
+        "id": "bg_canyon_gorge",
+        "name": "Red Sandstone River Gorge",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "filename": "generated/nature_mountain_forest_river_backgrounds/bg_canyon_gorge.png",
+        "tags": [
+          "canyon",
+          "rocks",
+          "river",
+          "dramatic"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "warm red sandstone gorge framing a calm blue-green river below clear afternoon sky, hand-painted 2D Indian storybook watercolor nature background, layered parallax depth, rich foliage and sky, 16:9 widescreen composition, strictly empty landscape with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "golden_harvest"
+      },
+      {
+        "id": "bg_mango_orchard",
+        "name": "Lush Mango Orchard Grove",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "filename": "generated/nature_mountain_forest_river_backgrounds/bg_mango_orchard.png",
+        "tags": [
+          "orchard",
+          "trees",
+          "mango",
+          "summer"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "shady sunlit Indian mango orchard with ripe golden fruits hanging among dense green leaves, hand-painted 2D Indian storybook watercolor nature background, layered parallax depth, rich foliage and sky, 16:9 widescreen composition, strictly empty landscape with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "river_day"
+      },
+      {
+        "id": "bg_misty_morning_valley",
+        "name": "Misty River Valley Sunrise",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "filename": "generated/nature_mountain_forest_river_backgrounds/bg_misty_morning_valley.png",
+        "tags": [
+          "valley",
+          "mist",
+          "sunrise",
+          "river"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "layered mountain valley veiled in golden morning fog with a faint ribbon of silver river below, hand-painted 2D Indian storybook watercolor nature background, layered parallax depth, rich foliage and sky, 16:9 widescreen composition, strictly empty landscape with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "sunrise_pastel"
+      },
+      {
+        "id": "bg_desert_oasis_dunes",
+        "name": "Golden Thar Desert Oasis",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "filename": "generated/nature_mountain_forest_river_backgrounds/bg_desert_oasis_dunes.png",
+        "tags": [
+          "desert",
+          "dunes",
+          "oasis",
+          "palms"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "rolling golden sand dunes around a quiet desert oasis with date palms under warm amber sky, hand-painted 2D Indian storybook watercolor nature background, layered parallax depth, rich foliage and sky, 16:9 widescreen composition, strictly empty landscape with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "sunset_glow"
+      },
+      {
+        "id": "bg_coastal_palm_shore",
+        "name": "Coconut Palm Coastal Cove",
+        "category": "nature_mountain_forest_river_backgrounds",
+        "filename": "generated/nature_mountain_forest_river_backgrounds/bg_coastal_palm_shore.png",
+        "tags": [
+          "coast",
+          "beach",
+          "palms",
+          "ocean"
+        ],
+        "mode": "RGB",
+        "width": 1920,
+        "height": 1080,
+        "prompt": "gentle turquoise sea cove bordered by swaying coconut palms and clean sandy shore at dusk, hand-painted 2D Indian storybook watercolor nature background, layered parallax depth, rich foliage and sky, 16:9 widescreen composition, strictly empty landscape with ZERO people, zero characters, zero text",
+        "starter_seed": null,
+        "palette_theme": "sunset_glow"
+      }
+    ],
+    "props_animals": [
+      {
+        "id": "prop_magic_pot",
+        "name": "Carved Peacock Clay Pot",
+        "category": "props_animals",
+        "filename": "props/prop_magic_pot.png",
+        "tags": [
+          "pot",
+          "clay",
+          "peacock",
+          "craft"
+        ],
+        "mode": "RGBA",
+        "width": 768,
+        "height": 768,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "hand-painted terracotta clay pot with intricate peacock relief carving, hand-painted 2D Indian storybook cartoon prop illustration, clean ink outlines, warm watercolor shading, centered object isolated on pure solid white background, no cast shadow, zero text",
+        "starter_seed": "props/prop_magic_pot.png",
+        "shape_kind": "pot"
+      },
+      {
+        "id": "prop_brass_lantern",
+        "name": "Hanging Brass Oil Lantern",
+        "category": "props_animals",
+        "filename": "generated/props_animals/prop_brass_lantern.png",
+        "tags": [
+          "lantern",
+          "light",
+          "brass",
+          "night"
+        ],
+        "mode": "RGBA",
+        "width": 768,
+        "height": 768,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "vintage Indian brass oil lantern glowing softly with warm flame, hand-painted 2D Indian storybook cartoon prop illustration, clean ink outlines, warm watercolor shading, centered object isolated on pure solid white background, no cast shadow, zero text",
+        "starter_seed": null,
+        "shape_kind": "lantern"
+      },
+      {
+        "id": "prop_bamboo_basket",
+        "name": "Woven Bamboo Harvest Basket",
+        "category": "props_animals",
+        "filename": "generated/props_animals/prop_bamboo_basket.png",
+        "tags": [
+          "basket",
+          "bamboo",
+          "market",
+          "farm"
+        ],
+        "mode": "RGBA",
+        "width": 768,
+        "height": 768,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "round hand-woven golden bamboo basket filled with fresh village produce, hand-painted 2D Indian storybook cartoon prop illustration, clean ink outlines, warm watercolor shading, centered object isolated on pure solid white background, no cast shadow, zero text",
+        "starter_seed": null,
+        "shape_kind": "basket"
+      },
+      {
+        "id": "prop_wooden_cart",
+        "name": "Wooden Village Handcart",
+        "category": "props_animals",
+        "filename": "generated/props_animals/prop_wooden_cart.png",
+        "tags": [
+          "cart",
+          "market",
+          "wood",
+          "wheels"
+        ],
+        "mode": "RGBA",
+        "width": 768,
+        "height": 768,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "rustic wooden two-wheeled village vendor handcart with iron-rimmed wheels, hand-painted 2D Indian storybook cartoon prop illustration, clean ink outlines, warm watercolor shading, centered object isolated on pure solid white background, no cast shadow, zero text",
+        "starter_seed": null,
+        "shape_kind": "cart"
+      },
+      {
+        "id": "prop_stack_books",
+        "name": "Tied Stack of Story Books",
+        "category": "props_animals",
+        "filename": "generated/props_animals/prop_stack_books.png",
+        "tags": [
+          "books",
+          "school",
+          "study",
+          "knowledge"
+        ],
+        "mode": "RGBA",
+        "width": 768,
+        "height": 768,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "colorful neat stack of bound storybooks tied with cotton twine, hand-painted 2D Indian storybook cartoon prop illustration, clean ink outlines, warm watercolor shading, centered object isolated on pure solid white background, no cast shadow, zero text",
+        "starter_seed": null,
+        "shape_kind": "books"
+      },
+      {
+        "id": "prop_wooden_charpai",
+        "name": "Woven Rope Charpai Cot",
+        "category": "props_animals",
+        "filename": "generated/props_animals/prop_wooden_charpai.png",
+        "tags": [
+          "charpai",
+          "cot",
+          "furniture",
+          "house"
+        ],
+        "mode": "RGBA",
+        "width": 768,
+        "height": 768,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "traditional Indian wooden charpai cot with woven jute rope pattern, hand-painted 2D Indian storybook cartoon prop illustration, clean ink outlines, warm watercolor shading, centered object isolated on pure solid white background, no cast shadow, zero text",
+        "starter_seed": null,
+        "shape_kind": "charpai"
+      },
+      {
+        "id": "prop_village_cow",
+        "name": "Gentle Indian Village Cow",
+        "category": "props_animals",
+        "filename": "generated/props_animals/prop_village_cow.png",
+        "tags": [
+          "cow",
+          "animal",
+          "village",
+          "farm"
+        ],
+        "mode": "RGBA",
+        "width": 768,
+        "height": 768,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "friendly white Indian village cow with curved horns and red neck bell, hand-painted 2D Indian storybook cartoon prop illustration, clean ink outlines, warm watercolor shading, centered object isolated on pure solid white background, no cast shadow, zero text",
+        "starter_seed": null,
+        "shape_kind": "cow"
+      },
+      {
+        "id": "prop_indian_peacock",
+        "name": "Vibrant Dancing Peacock",
+        "category": "props_animals",
+        "filename": "generated/props_animals/prop_indian_peacock.png",
+        "tags": [
+          "peacock",
+          "bird",
+          "animal",
+          "nature"
+        ],
+        "mode": "RGBA",
+        "width": 768,
+        "height": 768,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "graceful Indian blue peacock with iridescent green and gold tail feathers, hand-painted 2D Indian storybook cartoon prop illustration, clean ink outlines, warm watercolor shading, centered object isolated on pure solid white background, no cast shadow, zero text",
+        "starter_seed": null,
+        "shape_kind": "peacock"
+      },
+      {
+        "id": "prop_green_parrot",
+        "name": "Perched Indian Rose-Ringed Parrot",
+        "category": "props_animals",
+        "filename": "generated/props_animals/prop_green_parrot.png",
+        "tags": [
+          "parrot",
+          "bird",
+          "animal",
+          "nature"
+        ],
+        "mode": "RGBA",
+        "width": 768,
+        "height": 768,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "cute bright green Indian parrot perched on a small mango twig, hand-painted 2D Indian storybook cartoon prop illustration, clean ink outlines, warm watercolor shading, centered object isolated on pure solid white background, no cast shadow, zero text",
+        "starter_seed": null,
+        "shape_kind": "parrot"
+      },
+      {
+        "id": "prop_village_dog",
+        "name": "Friendly Village Indie Dog",
+        "category": "props_animals",
+        "filename": "generated/props_animals/prop_village_dog.png",
+        "tags": [
+          "dog",
+          "animal",
+          "pet",
+          "village"
+        ],
+        "mode": "RGBA",
+        "width": 768,
+        "height": 768,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "cheerful light-brown Indian pariah dog sitting alert with wagging tail, hand-painted 2D Indian storybook cartoon prop illustration, clean ink outlines, warm watercolor shading, centered object isolated on pure solid white background, no cast shadow, zero text",
+        "starter_seed": null,
+        "shape_kind": "dog"
+      },
+      {
+        "id": "prop_banyan_tree_cutout",
+        "name": "Layered Banyan Tree Cutout",
+        "category": "props_animals",
+        "filename": "generated/props_animals/prop_banyan_tree_cutout.png",
+        "tags": [
+          "tree",
+          "banyan",
+          "nature",
+          "foreground"
+        ],
+        "mode": "RGBA",
+        "width": 768,
+        "height": 768,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "lush Indian banyan tree cutout with wide trunk and aerial roots for parallax foreground, hand-painted 2D Indian storybook cartoon prop illustration, clean ink outlines, warm watercolor shading, centered object isolated on pure solid white background, no cast shadow, zero text",
+        "starter_seed": null,
+        "shape_kind": "tree"
+      },
+      {
+        "id": "prop_potter_wheel",
+        "name": "Traditional Stone Potter Wheel",
+        "category": "props_animals",
+        "filename": "generated/props_animals/prop_potter_wheel.png",
+        "tags": [
+          "wheel",
+          "potter",
+          "clay",
+          "craft"
+        ],
+        "mode": "RGBA",
+        "width": 768,
+        "height": 768,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "traditional heavy stone potter chak wheel with wet clay mound in center, hand-painted 2D Indian storybook cartoon prop illustration, clean ink outlines, warm watercolor shading, centered object isolated on pure solid white background, no cast shadow, zero text",
+        "starter_seed": null,
+        "shape_kind": "wheel"
+      },
+      {
+        "id": "prop_chai_kettle",
+        "name": "Brass Chai Kettle & Kulhad",
+        "category": "props_animals",
+        "filename": "generated/props_animals/prop_chai_kettle.png",
+        "tags": [
+          "tea",
+          "kettle",
+          "kulhad",
+          "shop"
+        ],
+        "mode": "RGBA",
+        "width": 768,
+        "height": 768,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "steaming aluminum/brass roadside chai kettle beside two terracotta kulhad cups, hand-painted 2D Indian storybook cartoon prop illustration, clean ink outlines, warm watercolor shading, centered object isolated on pure solid white background, no cast shadow, zero text",
+        "starter_seed": null,
+        "shape_kind": "kettle"
+      },
+      {
+        "id": "prop_brass_trunk",
+        "name": "Decorated Brass Treasure Trunk",
+        "category": "props_animals",
+        "filename": "generated/props_animals/prop_brass_trunk.png",
+        "tags": [
+          "trunk",
+          "chest",
+          "haveli",
+          "box"
+        ],
+        "mode": "RGBA",
+        "width": 768,
+        "height": 768,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "ornate wooden and brass-studded Indian storage trunk with latch, hand-painted 2D Indian storybook cartoon prop illustration, clean ink outlines, warm watercolor shading, centered object isolated on pure solid white background, no cast shadow, zero text",
+        "starter_seed": null,
+        "shape_kind": "trunk"
+      },
+      {
+        "id": "prop_wooden_bench",
+        "name": "Village Panchayat Wooden Bench",
+        "category": "props_animals",
+        "filename": "generated/props_animals/prop_wooden_bench.png",
+        "tags": [
+          "bench",
+          "furniture",
+          "school",
+          "park"
+        ],
+        "mode": "RGBA",
+        "width": 768,
+        "height": 768,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "simple weathered teak wooden bench for school or village square, hand-painted 2D Indian storybook cartoon prop illustration, clean ink outlines, warm watercolor shading, centered object isolated on pure solid white background, no cast shadow, zero text",
+        "starter_seed": null,
+        "shape_kind": "bench"
+      },
+      {
+        "id": "prop_spinning_charkha",
+        "name": "Wooden Spinning Charkha",
+        "category": "props_animals",
+        "filename": "generated/props_animals/prop_spinning_charkha.png",
+        "tags": [
+          "charkha",
+          "craft",
+          "house",
+          "heritage"
+        ],
+        "mode": "RGBA",
+        "width": 768,
+        "height": 768,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "classic wooden spinning charkha wheel with cotton spindle, hand-painted 2D Indian storybook cartoon prop illustration, clean ink outlines, warm watercolor shading, centered object isolated on pure solid white background, no cast shadow, zero text",
+        "starter_seed": null,
+        "shape_kind": "charkha"
+      },
+      {
+        "id": "prop_clay_diya_stand",
+        "name": "Brass Five-Wick Diya Stand",
+        "category": "props_animals",
+        "filename": "generated/props_animals/prop_clay_diya_stand.png",
+        "tags": [
+          "diya",
+          "lamp",
+          "festival",
+          "temple"
+        ],
+        "mode": "RGBA",
+        "width": 768,
+        "height": 768,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "traditional Indian brass samai oil lamp stand with five glowing wicks, hand-painted 2D Indian storybook cartoon prop illustration, clean ink outlines, warm watercolor shading, centered object isolated on pure solid white background, no cast shadow, zero text",
+        "starter_seed": null,
+        "shape_kind": "diya"
+      },
+      {
+        "id": "prop_marigold_garland",
+        "name": "Fresh Marigold Flower Garland",
+        "category": "props_animals",
+        "filename": "generated/props_animals/prop_marigold_garland.png",
+        "tags": [
+          "flower",
+          "marigold",
+          "festival",
+          "decor"
+        ],
+        "mode": "RGBA",
+        "width": 768,
+        "height": 768,
+        "pivot": {
+          "x": 0.5,
+          "y": 1.0
+        },
+        "prompt": "bright orange and yellow marigold flower garland hanging cleanly for festive scenes, hand-painted 2D Indian storybook cartoon prop illustration, clean ink outlines, warm watercolor shading, centered object isolated on pure solid white background, no cast shadow, zero text",
+        "starter_seed": null,
+        "shape_kind": "garland"
+      }
+    ]
+  }
+}
