@@ -129,21 +129,93 @@ def render_scrolling_parallax_layer(
 
 
 def apply_vanish_fx(im: Image.Image, t_sec: float, vanish_cfg: Optional[Dict[str, Any]]) -> Tuple[Optional[Image.Image], float]:
-    """Optional 0.4s motion-blur + fade-out vanish effect; returns (processed_img_or_None, opacity)."""
+    """Smooth 0.8s alpha fade-out + soft upward mist dissolve; returns (processed_img_or_None, opacity)."""
     if not vanish_cfg:
         return im, 1.0
     v_start = float(vanish_cfg.get("start_sec", 0.0))
-    v_dur = max(0.05, float(vanish_cfg.get("duration_sec", 0.4)))
+    v_dur = max(0.05, float(vanish_cfg.get("duration_sec", 0.8)))
     if t_sec < v_start:
         return im, 1.0
     prog = (t_sec - v_start) / v_dur
     if prog >= 1.0:
         return None, 0.0
-    opacity = max(0.0, 1.0 - ease_in_out_cubic(prog))
-    blurred = apply_horizontal_motion_blur(im, radius=int(3 + 10 * prog))
-    arr = np.array(blurred, dtype=np.float32)
+    eased = ease_in_out_cubic(prog)
+    opacity = max(0.0, 1.0 - eased)
+    mist = im.filter(ImageFilter.GaussianBlur(radius=max(0.5, 14.0 * eased)))
+    arr = np.array(mist, dtype=np.float32)
+    arr[..., :3] = np.clip(arr[..., :3] * (1.0 - 0.35 * eased) + 215.0 * (0.35 * eased), 0.0, 255.0)
     arr[..., 3] *= opacity
-    return Image.fromarray(arr.astype(np.uint8), mode="RGBA"), opacity
+    dissolved = Image.fromarray(arr.astype(np.uint8), mode="RGBA")
+    rise_px = int(round(im.height * 0.08 * eased))
+    if rise_px > 0:
+        shifted = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        shifted.alpha_composite(dissolved.crop((0, rise_px, im.width, im.height)), dest=(0, 0))
+        dissolved = shifted
+    return dissolved, opacity
+
+
+def load_scene_scale_rules(rules_path: Optional[Union[str, Path]] = None) -> Dict[str, Any]:
+    """Load character-to-background scale and ground-plane rules from configs/scene_scale_rules.json."""
+    cand = Path(rules_path) if rules_path else (Path(__file__).resolve().parent.parent / "configs" / "scene_scale_rules.json")
+    if cand.exists():
+        return json.loads(cand.read_text(encoding="utf-8"))
+    return {
+        "min_actor_separation_x": 0.18,
+        "rules": {
+            "wide_outdoor": {"scale_min": 0.38, "scale_max": 0.45, "default_scale": 0.42, "ground_y_min": 0.85, "ground_y_max": 0.90, "default_y": 0.88},
+            "medium_closeup": {"scale_min": 0.58, "scale_max": 0.68, "default_scale": 0.62, "ground_y_min": 0.88, "ground_y_max": 0.94, "default_y": 0.90},
+            "train_interior_seated": {"scale_min": 0.42, "scale_max": 0.48, "default_scale": 0.45, "ground_y_min": 0.84, "ground_y_max": 0.92, "default_y": 0.88},
+        },
+    }
+
+
+def classify_scene_scale_rule(scene_cfg: Dict[str, Any]) -> str:
+    """Determine scale rule profile from scene shot_type, background, or seated actors."""
+    explicit = str(scene_cfg.get("scale_profile", "")).strip()
+    if explicit:
+        return explicit
+    bg = str(scene_cfg.get("background", "")).lower()
+    mood = str(scene_cfg.get("mood", "")).lower()
+    has_seated = any(a.get("sitting", False) for a in scene_cfg.get("actors", []))
+    if has_seated or "train" in bg or "train" in mood:
+        return "train_interior_seated"
+    return "wide_outdoor"
+
+
+def enforce_actor_separation(actors: List[Dict[str, Any]], min_sep: float = 0.18) -> None:
+    """Enforce horizontal spacing >= min_sep between actors in a scene to prevent overlap."""
+    if len(actors) < 2:
+        return
+    ordered = sorted(actors, key=lambda a: float(a.get("x", 0.5)))
+    for i in range(1, len(ordered)):
+        prev_x = float(ordered[i - 1].get("x", 0.5))
+        cur_x = float(ordered[i].get("x", 0.5))
+        if cur_x - prev_x < min_sep:
+            ordered[i]["x"] = min(0.92, round(prev_x + min_sep, 4))
+
+
+def apply_scene_scale_rules(scene_cfg: Dict[str, Any], rules_cfg: Dict[str, Any]) -> None:
+    """Clamp actor scale & y ground-plane to scene_scale_rules and enforce horizontal separation."""
+    if scene_cfg.get("enforce_scale_rules", True) is False:
+        return
+    prof_name = classify_scene_scale_rule(scene_cfg)
+    rule = rules_cfg.get("rules", {}).get(prof_name)
+    if not rule:
+        return
+    s_min, s_max = float(rule["scale_min"]), float(rule["scale_max"])
+    y_min, y_max = float(rule["ground_y_min"]), float(rule["ground_y_max"])
+    for act in scene_cfg.get("actors", []):
+        if act.get("scale") is None:
+            act["scale"] = float(rule["default_scale"])
+        else:
+            act["scale"] = max(s_min, min(s_max, float(act["scale"])))
+        if act.get("y") is None:
+            act["y"] = float(rule["default_y"])
+        else:
+            act["y"] = max(y_min, min(y_max, float(act["y"])))
+    if prof_name == "train_interior_seated" and not scene_cfg.get("seat_mask_overlay") and rule.get("seat_mask"):
+        scene_cfg["seat_mask_overlay"] = rule["seat_mask"]
+    enforce_actor_separation(scene_cfg.get("actors", []), float(rules_cfg.get("min_actor_separation_x", 0.18)))
 
 
 def crop_zoom_pan_stage(
@@ -441,6 +513,7 @@ def _render_scene_frame(
     visemes: Dict[str, Any],
     caption_font: Optional[ImageFont.FreeTypeFont],
     sprite_strips: Optional[Dict[str, SpriteSheetAnimator]] = None,
+    seat_masks_cache: Optional[Dict[str, Image.Image]] = None,
 ) -> Image.Image:
     sid = scene_cfg["id"]
     s_prog = (t_sec - s_start) / max(0.01, (s_end - s_start))
@@ -584,6 +657,9 @@ def _render_scene_frame(
             pivot=pivot,
         )
 
+    if seat_masks_cache and sid in seat_masks_cache:
+        stage.alpha_composite(seat_masks_cache[sid], dest=(0, 0))
+
     for prop in scene_cfg.get("props", []):
         p_img = props_cache[prop["image"]]
         p_img, opacity = apply_vanish_fx(p_img, t_sec, prop.get("vanish"))
@@ -710,9 +786,12 @@ def render_video(
     stage_w, stage_h = (1920, 1080) if is_shorts else (W, H)
     bgs = {s["id"]: _resolve_background(s, lib, asset_root, stage_w, stage_h) for s in cfg["scenes"]}
 
+    scale_rules = load_scene_scale_rules()
     parallax_cache: Dict[str, List[Tuple[Image.Image, float, float]]] = {}
     overlays_cache: Dict[str, Image.Image] = {}
+    seat_masks_cache: Dict[str, Image.Image] = {}
     for s in cfg["scenes"]:
+        apply_scene_scale_rules(s, scale_rules)
         sid = s["id"]
         layers = []
         for pl in s.get("parallax_layers", []):
@@ -737,6 +816,10 @@ def render_video(
             ov_p = resolve_asset_file(s["foreground_overlay"], asset_root=asset_root)
             if ov_p.exists():
                 overlays_cache[sid] = Image.open(ov_p).convert("RGBA").resize((stage_w, stage_h), Image.Resampling.BILINEAR)
+        if s.get("seat_mask_overlay"):
+            sm_p = resolve_asset_file(s["seat_mask_overlay"], asset_root=asset_root)
+            if sm_p.exists():
+                seat_masks_cache[sid] = Image.open(sm_p).convert("RGBA").resize((stage_w, stage_h), Image.Resampling.BILINEAR)
 
     # Preload characters & sprite atlases + episode outfit palette swap
     episode_palette = cfg.get("anti_reused_content", {}).get("outfit_palette_shift")
@@ -768,7 +851,7 @@ def render_video(
                 continue
             # Auto-resolve from master assets_manifest.json if legacy rig was replaced
             try:
-                resolved = resolve_asset(c.get("role", cid), "", "characters", asset_root=asset_root)
+                resolved = resolve_asset(c.get("role", cid), "", "characters", asset_root=asset_root, style_group=c.get("style_group", cfg.get("style_group")))
                 if resolved:
                     rp = resolve_asset_file(resolved["path"], asset_root=asset_root)
                     if rp.exists():
@@ -846,9 +929,10 @@ def render_video(
     try:
         for f_idx in range(total_frames):
             t_sec = f_idx / FPS
-            sp_idx = len(scene_spans) - 1
+            sp_idx = 0
             for idx, sp in enumerate(scene_spans):
-                if sp[1] <= t_sec <= sp[2] + 0.05:
+                next_start = scene_spans[idx + 1][1] if idx + 1 < len(scene_spans) else float("inf")
+                if sp[1] <= t_sec < next_start:
                     sp_idx = idx
                     break
 
@@ -858,6 +942,7 @@ def render_video(
                 bgs, parallax_cache, overlays_cache, chars, atlases, rigs, pose_crop_cache, props_cache,
                 rms, rms_p90, visemes, caption_font,
                 sprite_strips=sprite_strips,
+                seat_masks_cache=seat_masks_cache,
             )
 
             dt_in = t_sec - s_start
@@ -868,6 +953,7 @@ def render_video(
                     bgs, parallax_cache, overlays_cache, chars, atlases, rigs, pose_crop_cache, props_cache,
                     rms, rms_p90, visemes, caption_font,
                     sprite_strips=sprite_strips,
+                    seat_masks_cache=seat_masks_cache,
                 )
                 blend_alpha = ease_in_out_cubic(dt_in / CROSS_DISSOLVE_SEC)
                 curr_frame = Image.blend(prev_frame, curr_frame, blend_alpha)

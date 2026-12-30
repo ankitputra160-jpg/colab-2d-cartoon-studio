@@ -351,7 +351,7 @@ def build_cartoon_story_config(
     try:
         mood = "horror night" if any(k in clean_input.lower() for k in ("ghost", "horror", "bhoot", "chudail", "भूत", "चुड़ैल", "डरावनी")) else "indian village"
         for cid, role in (("raju", "hero man"), ("meera", "heroine woman saree"), ("seth", "elder tantrik" if "horror" in mood else "elder merchant")):
-            res = resolve_asset(role, mood, "characters", asset_root=root)
+            res = resolve_asset(role, mood, "characters", asset_root=root, style_group="indian_2d_saral")
             if res:
                 rp = resolve_asset_file(res["path"], asset_root=root)
                 if rp.exists():

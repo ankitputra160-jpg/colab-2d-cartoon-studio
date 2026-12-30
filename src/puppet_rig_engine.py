@@ -32,77 +32,79 @@ MOUTH_VISEMES = ("A", "B", "C", "D", "E", "F", "X")
 
 ANIMATION_PRESETS: Dict[str, Dict[str, Any]] = {
     "idle_breathe": {
-        "cycle_sec": 2.4,
+        "cycle_sec": 2.6,
         "curve": [0.42, 0.0, 0.58, 1.0],
         "keyframes": [
-            {"t": 0.0, "torso": 0.0, "head": -1.5, "ua_L": 10.0, "fa_L": -10.0, "ua_R": -10.0, "fa_R": 10.0, "leg_L": 1.0, "leg_R": -1.0, "bob": 0.0, "hand_L": "open", "hand_R": "open"},
-            {"t": 0.5, "torso": 1.0, "head": 1.5, "ua_L": 14.0, "fa_L": -14.0, "ua_R": -14.0, "fa_R": 14.0, "leg_L": 1.0, "leg_R": -1.0, "bob": -3.0, "hand_L": "open", "hand_R": "open"},
-            {"t": 1.0, "torso": 0.0, "head": -1.5, "ua_L": 10.0, "fa_L": -10.0, "ua_R": -10.0, "fa_R": 10.0, "leg_L": 1.0, "leg_R": -1.0, "bob": 0.0, "hand_L": "open", "hand_R": "open"},
+            {"t": 0.0, "torso": 0.0, "head": -1.2, "ua_L": -4.0, "fa_L": -10.0, "ua_R": 4.0, "fa_R": 10.0, "hand_rot_L": -3.0, "hand_rot_R": 3.0, "leg_L": 1.0, "leg_R": -1.0, "bob": 0.0, "hand_L": "open", "hand_R": "open"},
+            {"t": 0.5, "torso": 0.8, "head": 1.2, "ua_L": -2.0, "fa_L": -14.0, "ua_R": 6.0, "fa_R": 14.0, "hand_rot_L": 2.0, "hand_rot_R": -2.0, "leg_L": 1.0, "leg_R": -1.0, "bob": -2.5, "hand_L": "open", "hand_R": "open"},
+            {"t": 1.0, "torso": 0.0, "head": -1.2, "ua_L": -4.0, "fa_L": -10.0, "ua_R": 4.0, "fa_R": 10.0, "hand_rot_L": -3.0, "hand_rot_R": 3.0, "leg_L": 1.0, "leg_R": -1.0, "bob": 0.0, "hand_L": "open", "hand_R": "open"},
         ],
     },
     "walk_cycle": {
         "cycle_sec": 0.85,
         "curve": [0.35, 0.0, 0.65, 1.0],
         "keyframes": [
-            {"t": 0.0, "torso": 4.0, "head": -2.0, "ua_L": 24.0, "fa_L": -16.0, "ua_R": -22.0, "fa_R": -18.0, "leg_L": -22.0, "leg_R": 20.0, "bob": 0.0, "hand_L": "open", "hand_R": "open"},
-            {"t": 0.25, "torso": 5.5, "head": 1.0, "ua_L": 4.0, "fa_L": -14.0, "ua_R": -4.0, "fa_R": -14.0, "leg_L": 0.0, "leg_R": -4.0, "bob": -10.0, "hand_L": "open", "hand_R": "open"},
-            {"t": 0.5, "torso": 4.0, "head": -2.0, "ua_L": -22.0, "fa_L": -18.0, "ua_R": 24.0, "fa_R": -16.0, "leg_L": 20.0, "leg_R": -22.0, "bob": 0.0, "hand_L": "open", "hand_R": "open"},
-            {"t": 0.75, "torso": 5.5, "head": 1.0, "ua_L": -4.0, "fa_L": -14.0, "ua_R": 4.0, "fa_R": -14.0, "leg_L": -4.0, "leg_R": 0.0, "bob": -10.0, "hand_L": "open", "hand_R": "open"},
-            {"t": 1.0, "torso": 4.0, "head": -2.0, "ua_L": 24.0, "fa_L": -16.0, "ua_R": -22.0, "fa_R": -18.0, "leg_L": -22.0, "leg_R": 20.0, "bob": 0.0, "hand_L": "open", "hand_R": "open"},
+            {"t": 0.0, "torso": 3.5, "head": -1.8, "ua_L": 16.0, "fa_L": -22.0, "ua_R": -12.0, "fa_R": 24.0, "hand_rot_L": -4.0, "hand_rot_R": 4.0, "leg_L": -20.0, "leg_R": 18.0, "bob": 0.0, "hand_L": "open", "hand_R": "open"},
+            {"t": 0.25, "torso": 4.5, "head": 1.0, "ua_L": 4.0, "fa_L": -18.0, "ua_R": -4.0, "fa_R": 18.0, "hand_rot_L": 0.0, "hand_rot_R": 0.0, "leg_L": 0.0, "leg_R": -4.0, "bob": -8.0, "hand_L": "open", "hand_R": "open"},
+            {"t": 0.5, "torso": 3.5, "head": -1.8, "ua_L": -12.0, "fa_L": -24.0, "ua_R": 16.0, "fa_R": 22.0, "hand_rot_L": 4.0, "hand_rot_R": -4.0, "leg_L": 18.0, "leg_R": -20.0, "bob": 0.0, "hand_L": "open", "hand_R": "open"},
+            {"t": 0.75, "torso": 4.5, "head": 1.0, "ua_L": -4.0, "fa_L": -18.0, "ua_R": 4.0, "fa_R": 18.0, "hand_rot_L": 0.0, "hand_rot_R": 0.0, "leg_L": -4.0, "leg_R": 0.0, "bob": -8.0, "hand_L": "open", "hand_R": "open"},
+            {"t": 1.0, "torso": 3.5, "head": -1.8, "ua_L": 16.0, "fa_L": -22.0, "ua_R": -12.0, "fa_R": 24.0, "hand_rot_L": -4.0, "hand_rot_R": 4.0, "leg_L": -20.0, "leg_R": 18.0, "bob": 0.0, "hand_L": "open", "hand_R": "open"},
         ],
     },
     "sit_idle": {
         "cycle_sec": 2.8,
         "curve": [0.42, 0.0, 0.58, 1.0],
         "keyframes": [
-            {"t": 0.0, "torso": -2.0, "head": 2.0, "ua_L": 16.0, "fa_L": -42.0, "ua_R": -16.0, "fa_R": 42.0, "leg_L": -58.0, "leg_R": -54.0, "bob": 36.0, "hand_L": "open", "hand_R": "open"},
-            {"t": 0.5, "torso": -1.0, "head": -1.5, "ua_L": 20.0, "fa_L": -48.0, "ua_R": -20.0, "fa_R": 48.0, "leg_L": -58.0, "leg_R": -54.0, "bob": 33.0, "hand_L": "open", "hand_R": "open"},
-            {"t": 1.0, "torso": -2.0, "head": 2.0, "ua_L": 16.0, "fa_L": -42.0, "ua_R": -16.0, "fa_R": 42.0, "leg_L": -58.0, "leg_R": -54.0, "bob": 36.0, "hand_L": "open", "hand_R": "open"},
+            {"t": 0.0, "torso": -1.5, "head": 1.5, "ua_L": -6.0, "fa_L": -38.0, "ua_R": 8.0, "fa_R": 42.0, "hand_rot_L": -5.0, "hand_rot_R": 6.0, "leg_L": -56.0, "leg_R": -52.0, "bob": 34.0, "hand_L": "open", "hand_R": "open"},
+            {"t": 0.5, "torso": -0.8, "head": -1.5, "ua_L": -4.0, "fa_L": -44.0, "ua_R": 12.0, "fa_R": 52.0, "hand_rot_L": -2.0, "hand_rot_R": 9.0, "leg_L": -56.0, "leg_R": -52.0, "bob": 31.0, "hand_L": "open", "hand_R": "talk"},
+            {"t": 1.0, "torso": -1.5, "head": 1.5, "ua_L": -6.0, "fa_L": -38.0, "ua_R": 8.0, "fa_R": 42.0, "hand_rot_L": -5.0, "hand_rot_R": 6.0, "leg_L": -56.0, "leg_R": -52.0, "bob": 34.0, "hand_L": "open", "hand_R": "open"},
         ],
     },
     "talk_one_hand": {
-        "cycle_sec": 1.1,
-        "curve": [0.25, 0.1, 0.25, 1.0],
+        "cycle_sec": 1.35,
+        "curve": [0.42, 0.0, 0.58, 1.0],
         "keyframes": [
-            {"t": 0.0, "torso": 2.0, "head": -4.0, "ua_L": 12.0, "fa_L": -14.0, "ua_R": -28.0, "fa_R": -52.0, "leg_L": 1.5, "leg_R": -1.5, "bob": 0.0, "hand_L": "open", "hand_R": "talk"},
-            {"t": 0.45, "torso": 3.5, "head": 5.0, "ua_L": 14.0, "fa_L": -18.0, "ua_R": -48.0, "fa_R": -28.0, "leg_L": 1.5, "leg_R": -1.5, "bob": -4.0, "hand_L": "open", "hand_R": "talk"},
-            {"t": 1.0, "torso": 2.0, "head": -4.0, "ua_L": 12.0, "fa_L": -14.0, "ua_R": -28.0, "fa_R": -52.0, "leg_L": 1.5, "leg_R": -1.5, "bob": 0.0, "hand_L": "open", "hand_R": "talk"},
+            {"t": 0.0, "torso": 1.5, "head": -3.0, "ua_L": -5.0, "fa_L": -12.0, "ua_R": 6.0, "fa_R": 28.0, "hand_rot_L": -2.0, "hand_rot_R": 4.0, "leg_L": 1.0, "leg_R": -1.0, "bob": 0.0, "hand_L": "open", "hand_R": "talk"},
+            {"t": 0.45, "torso": 2.8, "head": 3.5, "ua_L": -3.0, "fa_L": -15.0, "ua_R": 16.0, "fa_R": 62.0, "hand_rot_L": 0.0, "hand_rot_R": 9.0, "leg_L": 1.0, "leg_R": -1.0, "bob": -3.0, "hand_L": "open", "hand_R": "talk"},
+            {"t": 0.78, "torso": 2.0, "head": -1.5, "ua_L": -4.0, "fa_L": -13.0, "ua_R": 10.0, "fa_R": 42.0, "hand_rot_L": -2.0, "hand_rot_R": -5.0, "leg_L": 1.0, "leg_R": -1.0, "bob": -1.5, "hand_L": "open", "hand_R": "open"},
+            {"t": 1.0, "torso": 1.5, "head": -3.0, "ua_L": -5.0, "fa_L": -12.0, "ua_R": 6.0, "fa_R": 28.0, "hand_rot_L": -2.0, "hand_rot_R": 4.0, "leg_L": 1.0, "leg_R": -1.0, "bob": 0.0, "hand_L": "open", "hand_R": "talk"},
         ],
     },
     "talk_both_hands": {
-        "cycle_sec": 0.95,
-        "curve": [0.25, 0.1, 0.25, 1.0],
+        "cycle_sec": 1.45,
+        "curve": [0.42, 0.0, 0.58, 1.0],
         "keyframes": [
-            {"t": 0.0, "torso": 2.5, "head": -5.0, "ua_L": 32.0, "fa_L": 48.0, "ua_R": -32.0, "fa_R": -48.0, "leg_L": 2.0, "leg_R": -2.0, "bob": -2.0, "hand_L": "talk", "hand_R": "talk"},
-            {"t": 0.5, "torso": -1.5, "head": 5.5, "ua_L": 52.0, "fa_L": 28.0, "ua_R": -52.0, "fa_R": -28.0, "leg_L": 2.0, "leg_R": -2.0, "bob": -6.0, "hand_L": "open", "hand_R": "talk"},
-            {"t": 1.0, "torso": 2.5, "head": -5.0, "ua_L": 32.0, "fa_L": 48.0, "ua_R": -32.0, "fa_R": -48.0, "leg_L": 2.0, "leg_R": -2.0, "bob": -2.0, "hand_L": "talk", "hand_R": "talk"},
+            {"t": 0.0, "torso": 1.5, "head": -3.5, "ua_L": -8.0, "fa_L": -26.0, "ua_R": 12.0, "fa_R": 54.0, "hand_rot_L": -4.0, "hand_rot_R": 8.0, "leg_L": 1.5, "leg_R": -1.5, "bob": -1.5, "hand_L": "open", "hand_R": "talk"},
+            {"t": 0.35, "torso": 2.5, "head": 2.5, "ua_L": -14.0, "fa_L": -56.0, "ua_R": 6.0, "fa_R": 32.0, "hand_rot_L": -8.0, "hand_rot_R": 3.0, "leg_L": 1.5, "leg_R": -1.5, "bob": -4.0, "hand_L": "talk", "hand_R": "open"},
+            {"t": 0.70, "torso": -1.0, "head": 4.0, "ua_L": -10.0, "fa_L": -42.0, "ua_R": 18.0, "fa_R": 66.0, "hand_rot_L": -5.0, "hand_rot_R": 10.0, "leg_L": 1.5, "leg_R": -1.5, "bob": -3.0, "hand_L": "talk", "hand_R": "talk"},
+            {"t": 1.0, "torso": 1.5, "head": -3.5, "ua_L": -8.0, "fa_L": -26.0, "ua_R": 12.0, "fa_R": 54.0, "hand_rot_L": -4.0, "hand_rot_R": 8.0, "leg_L": 1.5, "leg_R": -1.5, "bob": -1.5, "hand_L": "open", "hand_R": "talk"},
         ],
     },
     "point": {
         "cycle_sec": 1.6,
-        "curve": [0.2, 0.0, 0.2, 1.0],
+        "curve": [0.42, 0.0, 0.58, 1.0],
         "keyframes": [
-            {"t": 0.0, "torso": 4.0, "head": -3.0, "ua_L": 14.0, "fa_L": -15.0, "ua_R": -72.0, "fa_R": -6.0, "leg_L": 3.0, "leg_R": -3.0, "bob": -2.0, "hand_L": "fist", "hand_R": "point"},
-            {"t": 0.5, "torso": 5.5, "head": -5.0, "ua_L": 16.0, "fa_L": -18.0, "ua_R": -80.0, "fa_R": 0.0, "leg_L": 3.0, "leg_R": -3.0, "bob": -4.0, "hand_L": "fist", "hand_R": "point"},
-            {"t": 1.0, "torso": 4.0, "head": -3.0, "ua_L": 14.0, "fa_L": -15.0, "ua_R": -72.0, "fa_R": -6.0, "leg_L": 3.0, "leg_R": -3.0, "bob": -2.0, "hand_L": "fist", "hand_R": "point"},
+            {"t": 0.0, "torso": 3.0, "head": -2.5, "ua_L": -6.0, "fa_L": -14.0, "ua_R": 18.0, "fa_R": 58.0, "hand_rot_L": 0.0, "hand_rot_R": 6.0, "leg_L": 2.5, "leg_R": -2.5, "bob": -2.0, "hand_L": "open", "hand_R": "point"},
+            {"t": 0.5, "torso": 4.0, "head": -4.0, "ua_L": -4.0, "fa_L": -18.0, "ua_R": 21.0, "fa_R": 66.0, "hand_rot_L": 0.0, "hand_rot_R": 9.0, "leg_L": 2.5, "leg_R": -2.5, "bob": -3.5, "hand_L": "open", "hand_R": "point"},
+            {"t": 1.0, "torso": 3.0, "head": -2.5, "ua_L": -6.0, "fa_L": -14.0, "ua_R": 18.0, "fa_R": 58.0, "hand_rot_L": 0.0, "hand_rot_R": 6.0, "leg_L": 2.5, "leg_R": -2.5, "bob": -2.0, "hand_L": "open", "hand_R": "point"},
         ],
     },
     "shock": {
         "cycle_sec": 1.2,
-        "curve": [0.15, 0.85, 0.35, 1.0],
+        "curve": [0.25, 0.85, 0.45, 1.0],
         "keyframes": [
-            {"t": 0.0, "torso": -6.0, "head": -8.0, "ua_L": 56.0, "fa_L": 50.0, "ua_R": -56.0, "fa_R": -50.0, "leg_L": 5.0, "leg_R": -5.0, "bob": -6.0, "hand_L": "open", "hand_R": "open"},
-            {"t": 0.5, "torso": -8.0, "head": -10.0, "ua_L": 62.0, "fa_L": 56.0, "ua_R": -62.0, "fa_R": -56.0, "leg_L": 5.0, "leg_R": -5.0, "bob": -10.0, "hand_L": "fist", "hand_R": "fist"},
-            {"t": 1.0, "torso": -6.0, "head": -8.0, "ua_L": 56.0, "fa_L": 50.0, "ua_R": -56.0, "fa_R": -50.0, "leg_L": 5.0, "leg_R": -5.0, "bob": -6.0, "hand_L": "open", "hand_R": "open"},
+            {"t": 0.0, "torso": -4.0, "head": -6.0, "ua_L": -12.0, "fa_L": -58.0, "ua_R": 14.0, "fa_R": 62.0, "hand_rot_L": -8.0, "hand_rot_R": 8.0, "leg_L": 4.0, "leg_R": -4.0, "bob": -4.0, "hand_L": "open", "hand_R": "open"},
+            {"t": 0.5, "torso": -6.0, "head": -8.0, "ua_L": -14.0, "fa_L": -66.0, "ua_R": 18.0, "fa_R": 68.0, "hand_rot_L": -10.0, "hand_rot_R": 10.0, "leg_L": 4.0, "leg_R": -4.0, "bob": -7.0, "hand_L": "open", "hand_R": "open"},
+            {"t": 1.0, "torso": -4.0, "head": -6.0, "ua_L": -12.0, "fa_L": -58.0, "ua_R": 14.0, "fa_R": 62.0, "hand_rot_L": -8.0, "hand_rot_R": 8.0, "leg_L": 4.0, "leg_R": -4.0, "bob": -4.0, "hand_L": "open", "hand_R": "open"},
         ],
     },
     "sad": {
         "cycle_sec": 2.6,
         "curve": [0.42, 0.0, 0.58, 1.0],
         "keyframes": [
-            {"t": 0.0, "torso": 6.0, "head": 12.0, "ua_L": 6.0, "fa_L": -6.0, "ua_R": -6.0, "fa_R": 6.0, "leg_L": 0.0, "leg_R": 0.0, "bob": 4.0, "hand_L": "open", "hand_R": "open"},
-            {"t": 0.5, "torso": 8.0, "head": 15.0, "ua_L": 4.0, "fa_L": -4.0, "ua_R": -4.0, "fa_R": 4.0, "leg_L": 0.0, "leg_R": 0.0, "bob": 6.0, "hand_L": "open", "hand_R": "open"},
-            {"t": 1.0, "torso": 6.0, "head": 12.0, "ua_L": 6.0, "fa_L": -6.0, "ua_R": -6.0, "fa_R": 6.0, "leg_L": 0.0, "leg_R": 0.0, "bob": 4.0, "hand_L": "open", "hand_R": "open"},
+            {"t": 0.0, "torso": 5.0, "head": 10.0, "ua_L": -4.0, "fa_L": -12.0, "ua_R": 4.0, "fa_R": 12.0, "hand_rot_L": 0.0, "hand_rot_R": 0.0, "leg_L": 0.0, "leg_R": 0.0, "bob": 3.0, "hand_L": "open", "hand_R": "open"},
+            {"t": 0.5, "torso": 7.0, "head": 13.0, "ua_L": -2.0, "fa_L": -16.0, "ua_R": 2.0, "fa_R": 16.0, "hand_rot_L": 0.0, "hand_rot_R": 0.0, "leg_L": 0.0, "leg_R": 0.0, "bob": 5.0, "hand_L": "open", "hand_R": "open"},
+            {"t": 1.0, "torso": 5.0, "head": 10.0, "ua_L": -4.0, "fa_L": -12.0, "ua_R": 4.0, "fa_R": 12.0, "hand_rot_L": 0.0, "hand_rot_R": 0.0, "leg_L": 0.0, "leg_R": 0.0, "bob": 3.0, "hand_L": "open", "hand_R": "open"},
         ],
     },
 }
@@ -129,6 +131,17 @@ def cubic_bezier_eval(p1x: float, p1y: float, p2x: float, p2y: float, t: float) 
     return float(3.0 * m * m * u * p1y + 3.0 * m * u * u * p2y + u * u * u)
 
 
+def clamp_human_arm_pose(pose_vals: Dict[str, Any]) -> Dict[str, Any]:
+    """Enforce anatomical shoulder (-15..+22 deg) and elbow-first forearm limits (zero T-pose/backward bend)."""
+    pose_vals["ua_L"] = max(-15.0, min(22.0, float(pose_vals.get("ua_L", -4.0))))
+    pose_vals["ua_R"] = max(-15.0, min(22.0, float(pose_vals.get("ua_R", 4.0))))
+    pose_vals["fa_L"] = max(-70.0, min(-6.0, float(pose_vals.get("fa_L", -12.0))))
+    pose_vals["fa_R"] = max(6.0, min(70.0, float(pose_vals.get("fa_R", 12.0))))
+    pose_vals["hand_rot_L"] = max(-10.0, min(10.0, float(pose_vals.get("hand_rot_L", 0.0))))
+    pose_vals["hand_rot_R"] = max(-10.0, min(10.0, float(pose_vals.get("hand_rot_R", 0.0))))
+    return pose_vals
+
+
 def sample_preset_pose(preset_name: str, t_sec: float, talk_energy: float = 0.0) -> Dict[str, Any]:
     """Interpolate hierarchical bone angles & hand poses from ANIMATION_PRESETS."""
     preset = ANIMATION_PRESETS.get(preset_name, ANIMATION_PRESETS["idle_breathe"])
@@ -148,18 +161,17 @@ def sample_preset_pose(preset_name: str, t_sec: float, talk_energy: float = 0.0)
     f = cubic_bezier_eval(c[0], c[1], c[2], c[3], local_t)
 
     out: Dict[str, Any] = {}
-    for key in ("torso", "head", "ua_L", "fa_L", "ua_R", "fa_R", "leg_L", "leg_R", "bob"):
-        v0, v1 = float(k0[key]), float(k1[key])
+    for key in ("torso", "head", "ua_L", "fa_L", "ua_R", "fa_R", "hand_rot_L", "hand_rot_R", "leg_L", "leg_R", "bob"):
+        v0, v1 = float(k0.get(key, 0.0)), float(k1.get(key, 0.0))
         out[key] = v0 + (v1 - v0) * f
     out["hand_L"] = k0.get("hand_L", "open")
     out["hand_R"] = k0.get("hand_R", "open")
 
-    if talk_energy > 0.05 and preset_name in ("talk_one_hand", "talk_both_hands"):
-        amp = 0.65 + 0.50 * min(1.0, talk_energy)
-        out["ua_R"] *= amp
+    if talk_energy > 0.05 and preset_name in ("talk_one_hand", "talk_both_hands", "sit_idle"):
+        amp = 0.72 + 0.35 * min(1.0, talk_energy)
         out["fa_R"] *= amp
-        out["head"] += math.sin(t_sec * 7.5) * 3.0 * talk_energy
-    return out
+        out["head"] += math.sin(t_sec * 6.8) * 2.5 * talk_energy
+    return clamp_human_arm_pose(out)
 
 
 def mat2d(x: float, y: float, rot_deg: float, sx: float = 1.0, sy: float = 1.0) -> Tuple[float, float, float, float, float, float]:
@@ -222,13 +234,14 @@ def solve_fk_skeleton(
     wrist_L_vec = skel.get("wrist_L_vec", [0.0, skel["forearm_len"]])
     wrist_R_vec = skel.get("wrist_R_vec", [0.0, skel["forearm_len"]])
 
-    ua_L = mat_mul(torso, mat2d(skel["shoulder_L"][0], skel["shoulder_L"][1], pose_vals.get("ua_L", 12.0)))
-    fa_L = mat_mul(ua_L, mat2d(float(elbow_L_vec[0]), float(elbow_L_vec[1]), pose_vals.get("fa_L", -10.0)))
-    hand_L = mat_mul(fa_L, mat2d(float(wrist_L_vec[0]), float(wrist_L_vec[1]), 0.0))
+    pose_c = clamp_human_arm_pose(dict(pose_vals))
+    ua_L = mat_mul(torso, mat2d(skel["shoulder_L"][0], skel["shoulder_L"][1], pose_c["ua_L"]))
+    fa_L = mat_mul(ua_L, mat2d(float(elbow_L_vec[0]), float(elbow_L_vec[1]), pose_c["fa_L"]))
+    hand_L = mat_mul(fa_L, mat2d(float(wrist_L_vec[0]), float(wrist_L_vec[1]), pose_c["hand_rot_L"]))
 
-    ua_R = mat_mul(torso, mat2d(skel["shoulder_R"][0], skel["shoulder_R"][1], pose_vals.get("ua_R", -12.0)))
-    fa_R = mat_mul(ua_R, mat2d(float(elbow_R_vec[0]), float(elbow_R_vec[1]), pose_vals.get("fa_R", 10.0)))
-    hand_R = mat_mul(fa_R, mat2d(float(wrist_R_vec[0]), float(wrist_R_vec[1]), 0.0))
+    ua_R = mat_mul(torso, mat2d(skel["shoulder_R"][0], skel["shoulder_R"][1], pose_c["ua_R"]))
+    fa_R = mat_mul(ua_R, mat2d(float(elbow_R_vec[0]), float(elbow_R_vec[1]), pose_c["fa_R"]))
+    hand_R = mat_mul(fa_R, mat2d(float(wrist_R_vec[0]), float(wrist_R_vec[1]), pose_c["hand_rot_R"]))
 
     return {
         "hips": hips,
@@ -616,7 +629,7 @@ class PuppetRigRenderer:
         for k in ("upper_arm_L", "upper_arm_R", "forearm_L", "forearm_R"):
             im = raw_crops.get(k) or raw_crops.get(k.replace("_R", "_L")) or raw_crops.get(k.replace("_L", "_R"))
             if im is not None:
-                top_p, dist_v = _limb_anchors(im, inset_px=6.0)
+                top_p, dist_v = _limb_anchors(im, inset_px=10.0)
                 self._register_part(k, im, top_p)
                 limb_vecs[k] = dist_v
 
@@ -640,9 +653,17 @@ class PuppetRigRenderer:
         ua_len = limb_vecs.get("upper_arm_L", (0.0, bh * 0.30))[1]
         fa_len = limb_vecs.get("forearm_L", (0.0, bh * 0.28))[1]
 
-        # Shoulders tucked slightly inward inside torso shoulder cuffs so zero shoulder gap occurs
-        sh_y = -bh * (0.74 if self.mode == "saral" else 0.78)
-        sh_x = bw * (0.28 if not is_robe_rig else 0.22)
+        # Compute shoulder anchors from actual upper-torso opaque pixels so flared sarees never cause shoulder gaps
+        body_arr_a = np.array(body_im)[..., 3] > 60
+        top_band = body_arr_a[int(bh * 0.08):max(1, int(bh * 0.26)), :]
+        _ty, _tx = np.where(top_band)
+        if len(_tx) > 12:
+            sh_x_l = float(np.percentile(_tx, 14)) - bw * bp[0]
+            sh_x_r = float(np.percentile(_tx, 86)) - bw * bp[0]
+            sh_x = max(bw * 0.14, min(bw * 0.30, 0.5 * (abs(sh_x_l) + abs(sh_x_r)) * 0.88))
+        else:
+            sh_x = bw * (0.26 if not is_robe_rig else 0.20)
+        sh_y = -bh * (0.76 if self.mode == "saral" else 0.78)
         neck_y = -bh * (0.85 if self.mode == "saral" else 0.90)
         hip_dx = bw * (0.18 if not is_robe_rig else 0.15)
         ref_h = abs(hips_y) + bh * 0.88 + hh * 0.90
@@ -889,9 +910,9 @@ def apply_ambient_lighting(rgba_im: Image.Image, scene_mood: str = "") -> Image.
     """Apply subtle ambient color-temperature tint so characters blend naturally into scene lighting."""
     mood = (scene_mood or "").lower()
     if any(k in mood for k in ("night", "horror", "moon", "train", "dark", "ghost", "spooky")):
-        tint = np.array([0.82, 0.90, 1.08], dtype=np.float32)
+        tint = np.array([0.82, 0.90, 1.15], dtype=np.float32)
     elif any(k in mood for k in ("sunset", "evening", "dusk", "panchayat", "golden")):
-        tint = np.array([1.06, 0.97, 0.84], dtype=np.float32)
+        tint = np.array([1.14, 1.00, 0.82], dtype=np.float32)
     elif any(k in mood for k in ("forest", "jungle", "nature")):
         tint = np.array([0.93, 1.02, 0.94], dtype=np.float32)
     elif any(k in mood for k in ("house", "indoor", "cozy", "kitchen")):

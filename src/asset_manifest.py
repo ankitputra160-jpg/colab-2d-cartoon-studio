@@ -246,6 +246,24 @@ _MOOD_KEYWORDS = {
 }
 
 
+def get_style_group(item: Dict[str, Any]) -> str:
+    """Classify asset into strict art-style group (indian_2d_saral vs cc0_game_toon) to prevent style clash."""
+    sg = str(item.get("style_group", "")).strip()
+    if sg:
+        return sg
+    blob = " ".join([
+        str(item.get("id", "")),
+        str(item.get("layout", "")),
+        str(item.get("source", "")),
+        str(item.get("path", "")),
+    ]).lower()
+    if "saral" in blob or "indian" in blob:
+        return "indian_2d_saral"
+    if any(k in blob for k in ("kenney", "rgs", "spriteai")):
+        return "cc0_game_toon"
+    return "painted_2d"
+
+
 def resolve_asset(
     role: str,
     scene_mood: str = "",
@@ -253,6 +271,7 @@ def resolve_asset(
     manifest_path: Optional[Union[str, Path]] = None,
     asset_root: Optional[Union[str, Path]] = None,
     index: int = 0,
+    style_group: Optional[str] = None,
 ) -> Optional[Dict[str, Any]]:
     """Smart resolver over assets_manifest.json matching role, tags, gender/age, and scene mood.
 
@@ -269,6 +288,10 @@ def resolve_asset(
     else:
         items = manifest.get(cat_key, [])
 
+    if style_group and cat_key in ("character", "characters", "characters_modular", "male_characters", "female_characters", "animation", "animations", "animations_walk_run", "walk", "run"):
+        filtered = [it for it in items if get_style_group(it) == style_group]
+        if filtered:
+            items = filtered
     if not items:
         return None
 

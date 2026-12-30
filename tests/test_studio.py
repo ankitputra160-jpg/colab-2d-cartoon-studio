@@ -393,5 +393,38 @@ class TestStudioPipeline(unittest.TestCase):
         self.assertEqual(int(narr[32, 32, 3]), 255)
 
 
+
+    def test_v13_scale_rules_arm_clamps_and_style_isolation(self):
+        from animate_2d_studio import apply_scene_scale_rules, load_scene_scale_rules
+        from asset_manifest import get_style_group, resolve_asset
+        from puppet_rig_engine import ANIMATION_PRESETS, sample_preset_pose
+
+        rules = load_scene_scale_rules()
+        sc = {
+            "id": "sc_test",
+            "background": "backgrounds_2d/bg_village_morning.png",
+            "actors": [
+                {"id": "raju", "x": 0.40, "y": 0.99, "scale": 0.85},
+                {"id": "meera", "x": 0.45, "y": 0.99, "scale": 0.85},
+            ],
+        }
+        apply_scene_scale_rules(sc, rules)
+        self.assertLessEqual(sc["actors"][0]["scale"], 0.45)
+        self.assertGreaterEqual(sc["actors"][0]["scale"], 0.38)
+        self.assertLessEqual(sc["actors"][0]["y"], 0.90)
+        self.assertGreaterEqual(round(abs(sc["actors"][1]["x"] - sc["actors"][0]["x"]), 4), 0.18)
+
+        for pname in ANIMATION_PRESETS:
+            for t in (0.0, 0.25, 0.5, 0.75):
+                pose = sample_preset_pose(pname, t, talk_energy=1.0)
+                self.assertGreaterEqual(pose["ua_L"], -15.0)
+                self.assertLessEqual(pose["ua_L"], 22.0)
+                self.assertGreaterEqual(pose["ua_R"], -15.0)
+                self.assertLessEqual(pose["ua_R"], 22.0)
+
+        res = resolve_asset("farmer", "village", "characters", style_group="indian_2d_saral")
+        self.assertIsNotNone(res)
+        self.assertEqual(get_style_group(res), "indian_2d_saral")
+
 if __name__ == "__main__":
     unittest.main()

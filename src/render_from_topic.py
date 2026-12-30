@@ -49,7 +49,7 @@ def build_topic_story_config(
         cfg["fps"] = 24
         try:
             for cname, role in (("raju", "hero man"), ("meera", "heroine woman saree")):
-                res = resolve_asset(role, clean_topic_mood := ("horror night" if "ghost" in topic.lower() or "chudail" in topic.lower() or "भूत" in topic else "village"), "characters", asset_root=root)
+                res = resolve_asset(role, clean_topic_mood := ("horror night" if "ghost" in topic.lower() or "chudail" in topic.lower() or "भूत" in topic else "village"), "characters", asset_root=root, style_group="indian_2d_saral")
                 if res and cname in cfg.get("characters", {}):
                     sp = resolve_asset_file(res["path"], asset_root=root)
                     if sp.exists():
@@ -90,7 +90,7 @@ def build_topic_story_config(
     try:
         ep_mood = "horror night" if any(k in clean.lower() for k in ("ghost", "chudail", "horror", "भूत", "चुड़ैल")) else "indian village"
         for cname, role in (("raju", "hero man"), ("meera", "heroine woman saree"), ("seth", "elder merchant")):
-            res = resolve_asset(role, ep_mood, "characters", asset_root=root)
+            res = resolve_asset(role, ep_mood, "characters", asset_root=root, style_group="indian_2d_saral")
             if res:
                 sp = resolve_asset_file(res["path"], asset_root=root)
                 if sp.exists():

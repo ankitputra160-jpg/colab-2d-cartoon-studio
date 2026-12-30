@@ -72,24 +72,43 @@ def _load_chatterbox(device: str = "cuda"):
 
 
 def _edge_tts_synth(text: str, speaker: str, out_wav: Path, sr: int = 24000) -> np.ndarray:
-    """Clean fallback using Microsoft Edge Hindi neural voices if Chatterbox weights fail to load."""
+    """Resilient fallback using Microsoft Edge Hindi neural voices with retries & size verification."""
+    import time
     import edge_tts
-    female_hint = any(k in speaker.lower() for k in ("meera", "dadi", "kamla", "gudiya", "kavita", "radha", "laxmi", "priya", "female", "nani"))
+    spk_l = speaker.lower()
+    female_hint = any(k in spk_l for k in ("meera", "dadi", "kamla", "gudiya", "kavita", "radha", "laxmi", "priya", "female", "nani", "chudail", "witch", "rani", "queen", "maa"))
     voice = "hi-IN-SwaraNeural" if female_hint else "hi-IN-MadhurNeural"
+    pitch = "-10Hz" if any(k in spk_l for k in ("chudail", "witch")) else "+0Hz"
+    rate = "-6%" if any(k in spk_l for k in ("chudail", "witch")) else "+0%"
     tmp_mp3 = out_wav.with_suffix(".edge.mp3")
 
     async def _run():
-        comm = edge_tts.Communicate(text, voice=voice)
+        comm = edge_tts.Communicate(text, voice=voice, pitch=pitch, rate=rate)
         await comm.save(str(tmp_mp3))
 
-    asyncio.run(_run())
-    subprocess.run(
-        ["ffmpeg", "-y", "-i", str(tmp_mp3), "-ar", str(sr), "-ac", "1", str(out_wav)],
-        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-    )
-    tmp_mp3.unlink(missing_ok=True)
-    wav, _ = sf.read(str(out_wav), dtype="float32")
-    return wav
+    last_exc = None
+    try:
+        for attempt in range(3):
+            try:
+                tmp_mp3.unlink(missing_ok=True)
+                asyncio.run(_run())
+                if tmp_mp3.exists() and tmp_mp3.stat().st_size > 512:
+                    break
+                raise RuntimeError("edge_tts returned empty mp3")
+            except Exception as exc:
+                last_exc = exc
+                time.sleep(0.8 * (attempt + 1))
+        else:
+            raise RuntimeError(f"edge_tts failed after 3 attempts for {speaker}: {last_exc}")
+
+        subprocess.run(
+            ["ffmpeg", "-y", "-i", str(tmp_mp3), "-ar", str(sr), "-ac", "1", str(out_wav)],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        wav, _ = sf.read(str(out_wav), dtype="float32")
+        return wav
+    finally:
+        tmp_mp3.unlink(missing_ok=True)
 
 
 def _offline_synth_fallback(text: str, sr: int = 24000) -> np.ndarray:
