@@ -1,0 +1,106 @@
+name: 🎬 24x7 Cloud 2D Cartoon Renderer
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: 'Hindi/English Cartoon Topic or Short Script'
+        required: true
+        default: 'राजू कुम्हार और सुनहरी लालटेन'
+      language:
+        description: 'Voice Language (hi or en)'
+        required: false
+        default: 'hi'
+        type: choice
+        options:
+          - hi
+          - en
+      ratio:
+        description: 'Aspect Ratio (16:9 YouTube or 9:16 Shorts)'
+        required: false
+        default: '16:9'
+        type: choice
+        options:
+          - 16:9
+          - 9:16
+      duration_mode:
+        description: 'short (~45-70s) or episode (~2-3m)'
+        required: false
+        default: 'short'
+        type: choice
+        options:
+          - short
+          - episode
+      chat_id:
+        description: 'Optional Telegram Chat ID override'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  render-cartoon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: 📥 Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: 🐍 Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 📦 Install FFmpeg & Noto Devanagari Fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core
+
+      - name: 📚 Install Python Runtime Dependencies
+        run: |
+          pip install -q pillow numpy soundfile edge-tts scipy
+
+      - name: 💾 Cache Procedural 108-Asset Library
+        uses: actions/cache@v4
+        with:
+          path: assets/generated
+          key: cartoon-assets-${{ hashFiles('configs/asset_catalog.json', 'src/generate_asset_library.py') }}
+
+      - name: 🎨 Render 2D Cartoon Video
+        run: |
+          python3 src/render_from_topic.py \
+            --topic "${{ github.event.inputs.topic }}" \
+            --ratio "${{ github.event.inputs.ratio }}" \
+            --duration-mode "${{ github.event.inputs.duration_mode }}" \
+            --language "${{ github.event.inputs.language }}" \
+            --output-dir "output/cloud_run"
+
+      - name: 🚀 Publish GitHub Release Download Link
+        id: release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          MP4_FILE=$(ls output/cloud_run/cartoon_*.mp4 | head -n 1)
+          TAG="cloud-${{ github.run_id }}"
+          gh release create "$TAG" "$MP4_FILE" output/cloud_run/youtube_metadata.json \
+            --repo "${{ github.repository }}" \
+            --title "2D Cartoon (${{ github.event.inputs.ratio }}) - Run #${{ github.run_number }}" \
+            --notes "Topic: ${{ github.event.inputs.topic }}"
+          BASENAME=$(basename "$MP4_FILE")
+          URL="https://github.com/${{ github.repository }}/releases/download/${TAG}/${BASENAME}"
+          echo "mp4_file=$MP4_FILE" >> "$GITHUB_OUTPUT"
+          echo "release_url=$URL" >> "$GITHUB_OUTPUT"
+
+      - name: 📲 Send Video & YouTube Metadata to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 src/render_from_topic.py \
+            --topic "${{ github.event.inputs.topic }}" \
+            --notify-only-mp4 "${{ steps.release.outputs.mp4_file }}" \
+            --notify-only-meta "output/cloud_run/youtube_metadata.json" \
+            --release-url "${{ steps.release.outputs.release_url }}" \
+            --chat-id "${{ github.event.inputs.chat_id }}"

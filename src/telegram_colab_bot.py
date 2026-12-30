@@ -453,8 +453,13 @@ def handle_message(
             "• /status — GPU, VRAM, Drive asset count (out of 108) & state\n"
             "• /assets — Generate/resume 108-asset library on Colab GPU\n"
             "• /cartoon <topic or Hindi script> — Render 16:9 cartoon (add '9:16' or 'shorts' for Shorts)\n"
+            "• /id — Show your Telegram Chat ID\n"
             "• /stop — Stop bot & unassign Colab GPU runtime",
         )
+        return True
+
+    if cmd == "/id":
+        send_telegram_text(bot_token, chat_id, f"🪪 Your Telegram Chat ID: {chat_id}")
         return True
 
     if cmd == "/status":
@@ -583,12 +588,85 @@ def run_polling_bot(
             pass
 
 
+def run_colab_bridge(port: int = 8787) -> None:
+    """Expose local HTTP bridge (/health, /assets, /render) for Cloudflare Worker tunnel with zero Telegram 409 conflict."""
+    import threading
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+
+    token, allowed_ids = load_telegram_credentials()
+    asset_root = resolve_asset_root()
+    drive_out = Path("/content/drive/MyDrive/Colab_2D_Cartoon_Studio/outputs")
+    if not drive_out.parent.exists():
+        drive_out = REPO_ROOT / "output"
+    bridge_secret = os.environ.get("WEBHOOK_SECRET") or os.environ.get("COLAB_BRIDGE_SECRET") or ""
+    state: Dict[str, Any] = {"status": "idle", "job": "", "episode_num": 1}
+
+    class BridgeHandler(BaseHTTPRequestHandler):
+        def _json(self, code: int, obj: Dict[str, Any]):
+            raw = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+            self.send_response(code)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def do_GET(self):
+            if self.path.startswith("/health"):
+                gpu = get_gpu_status()
+                assets = get_asset_library_status(asset_root=asset_root)
+                self._json(200, {
+                    "ok": True,
+                    "state": state["status"],
+                    "gpu": f"{gpu['name']} ({gpu['vram_gb']} GB)" if gpu["available"] else "CPU",
+                    "assets_ready": assets["ready"],
+                })
+                return
+            self._json(404, {"ok": False})
+
+        def do_POST(self):
+            if bridge_secret and self.headers.get("X-Bridge-Secret", "") != bridge_secret:
+                self._json(403, {"ok": False, "error": "Forbidden"})
+                return
+            length = int(self.headers.get("Content-Length", "0"))
+            body = json.loads(self.rfile.read(length).decode("utf-8") or "{}") if length else {}
+            cid = str(body.get("chat_id") or (sorted(allowed_ids)[0] if allowed_ids else ""))
+
+            if self.path.startswith("/assets"):
+                def _job_assets():
+                    handle_message("/assets", cid, token, asset_root, drive_out, state)
+                threading.Thread(target=_job_assets, daemon=True).start()
+                self._json(200, {"ok": True, "queued": "assets"})
+                return
+
+            if self.path.startswith("/render"):
+                topic = str(body.get("topic") or "राजू कुम्हार और सुनहरी लालटेन")
+                ratio = "9:16" if body.get("ratio") == "9:16" else "16:9"
+                def _job_render():
+                    cmd = f"/cartoon {topic}" + (" 9:16" if ratio == "9:16" else "")
+                    handle_message(cmd, cid, token, asset_root, drive_out, state)
+                threading.Thread(target=_job_render, daemon=True).start()
+                self._json(200, {"ok": True, "queued": "render"})
+                return
+
+            self._json(404, {"ok": False})
+
+        def log_message(self, *args):
+            pass
+
+    print(f"[TG-BRIDGE] Listening on http://127.0.0.1:{port} (ready for Cloudflare Tunnel)")
+    HTTPServer(("127.0.0.1", port), BridgeHandler).serve_forever()
+
+
 def main():
     parser = argparse.ArgumentParser(description="Telegram Remote Control Bot for Colab 2D Cartoon Studio")
     parser.add_argument("--no-unassign", action="store_true", help="Do not call google.colab.runtime.unassign() on /stop")
     parser.add_argument("--max-polls", type=int, default=None, help="Optional max poll iterations (for testing)")
+    parser.add_argument("--bridge-port", type=int, default=None, help="Run HTTP bridge for Cloudflare Worker instead of Telegram polling")
     args = parser.parse_args()
-    run_polling_bot(unassign_on_stop=not args.no_unassign, max_polls=args.max_polls)
+    if args.bridge_port:
+        run_colab_bridge(port=args.bridge_port)
+    else:
+        run_polling_bot(unassign_on_stop=not args.no_unassign, max_polls=args.max_polls)
 
 
 if __name__ == "__main__":

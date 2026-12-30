@@ -269,5 +269,23 @@ class TestStudioPipeline(unittest.TestCase):
             self.assertGreaterEqual(len(out_wav), len(wav))
             self.assertGreater(float(np.abs(out_wav[:len(wav)] - wav).mean()), 0.005)
 
+
+    def test_cloud_worker_workflow_and_topic_config(self):
+        import render_from_topic as rft
+        worker_js = (REPO_ROOT / "scripts/cloudflare_worker.js").read_text(encoding="utf-8")
+        self.assertIn("render_cartoon.yml", worker_js)
+        self.assertIn("TELEGRAM_BOT_TOKEN", worker_js)
+        self.assertIn("/cartoon", worker_js)
+        self.assertNotIn("9016476931", worker_js)
+
+        wf_yml = (REPO_ROOT / ".github/workflows/render_cartoon.yml").read_text(encoding="utf-8")
+        self.assertIn("workflow_dispatch:", wf_yml)
+        self.assertIn("src/render_from_topic.py", wf_yml)
+
+        cfg = rft.build_topic_story_config("जादुई लालटेन", ratio="9:16", duration_mode="episode")
+        self.assertEqual((cfg["width"], cfg["height"]), (1080, 1920))
+        self.assertEqual(len(cfg["scenes"]), 4)
+        self.assertTrue(any(s.get("parallax_layers") for s in cfg["scenes"]))
+
 if __name__ == "__main__":
     unittest.main()
