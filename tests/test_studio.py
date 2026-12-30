@@ -18,6 +18,7 @@ import asset_manifest as am
 import generate_asset_library as gal
 import outfit_swap as oswap
 import tts_chatterbox_hindi as tts
+import telegram_colab_bot as tgbot
 import youtube_metadata as ytmeta
 
 
@@ -143,6 +144,64 @@ class TestStudioPipeline(unittest.TestCase):
                     self.assertTrue(entry["ready"], f"{entry['id']} failed validation")
                     self.assertTrue((out_dir / entry["path"]).exists())
 
+
+    def test_telegram_command_parsing(self):
+        self.assertEqual(tgbot.parse_telegram_command("/status@mybot"), {"command": "/status", "arg": "", "ratio": "16:9"})
+        self.assertEqual(tgbot.parse_telegram_command("/assets"), {"command": "/assets", "arg": "", "ratio": "16:9"})
+        self.assertEqual(tgbot.parse_telegram_command("/stop"), {"command": "/stop", "arg": "", "ratio": "16:9"})
+        c1 = tgbot.parse_telegram_command("/cartoon राजू और जादुई लालटेन")
+        self.assertEqual(c1, {"command": "/cartoon", "arg": "राजू और जादुई लालटेन", "ratio": "16:9"})
+        c2 = tgbot.parse_telegram_command("/cartoon राजू और जादुई लालटेन shorts")
+        self.assertEqual(c2, {"command": "/cartoon", "arg": "राजू और जादुई लालटेन", "ratio": "9:16"})
+        c3 = tgbot.parse_telegram_command("/cartoon 9:16 चंदनपुर की कहानी")
+        self.assertEqual(c3, {"command": "/cartoon", "arg": "चंदनपुर की कहानी", "ratio": "9:16"})
+
+    def test_telegram_story_config_generation_and_status(self):
+        cfg_16 = tgbot.build_cartoon_story_config("जादुई लालटेन की कहानी", ratio="16:9", episode_num=2)
+        self.assertEqual((cfg_16["width"], cfg_16["height"]), (1920, 1080))
+        self.assertEqual(len(cfg_16["scenes"]), 4)
+        for s in cfg_16["scenes"]:
+            self.assertTrue(Path(s["background"]).exists())
+
+        script = "एक दिन राजू ने नदी किनारे एक चमकता पत्थर देखा। मीरा ने कहा इसे गाँव के मंदिर में रख दो। सेठ जी को लालच आया पर सच जीत गया।"
+        cfg_9 = tgbot.build_cartoon_story_config(script, ratio="9:16", episode_num=3)
+        self.assertEqual((cfg_9["width"], cfg_9["height"]), (1080, 1920))
+        self.assertIn("राजू ने नदी किनारे", cfg_9["scenes"][0]["lines"][0]["text"])
+
+        status_msg = tgbot.format_status_message(state="idle")
+        self.assertIn("State: IDLE", status_msg)
+        self.assertIn("Assets Ready:", status_msg)
+
+    def test_telegram_handle_message_and_credentials_env(self):
+        sent = []
+        orig_send = tgbot.send_telegram_text
+        try:
+            tgbot.send_telegram_text = lambda tok, cid, msg: sent.append((cid, msg)) or True
+            st = {"status": "idle", "job": "", "episode_num": 1}
+            self.assertTrue(tgbot.handle_message("/status", "12345", "tok", am.LOCAL_ASSET_ROOT, REPO_ROOT / "output", st))
+            self.assertIn("Colab 2D Cartoon Studio", sent[-1][1])
+            self.assertFalse(tgbot.handle_message("/stop", "12345", "tok", am.LOCAL_ASSET_ROOT, REPO_ROOT / "output", st))
+            self.assertIn("Stopping", sent[-1][1])
+        finally:
+            tgbot.send_telegram_text = orig_send
+
+        old_tok = os.environ.get("CARTOON_TELEGRAM_BOT_TOKEN")
+        old_cid = os.environ.get("TELEGRAM_CHAT_ID")
+        try:
+            os.environ["CARTOON_TELEGRAM_BOT_TOKEN"] = "123:test_token_only"
+            os.environ["TELEGRAM_CHAT_ID"] = "111222, 333444"
+            tok, cids = tgbot.load_telegram_credentials()
+            self.assertEqual(tok, "123:test_token_only")
+            self.assertEqual(cids, {"111222", "333444"})
+        finally:
+            if old_tok is None:
+                os.environ.pop("CARTOON_TELEGRAM_BOT_TOKEN", None)
+            else:
+                os.environ["CARTOON_TELEGRAM_BOT_TOKEN"] = old_tok
+            if old_cid is None:
+                os.environ.pop("TELEGRAM_CHAT_ID", None)
+            else:
+                os.environ["TELEGRAM_CHAT_ID"] = old_cid
 
 if __name__ == "__main__":
     unittest.main()
