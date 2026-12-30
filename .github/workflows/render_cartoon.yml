@@ -60,7 +60,8 @@ jobs:
 
       - name: 📚 Install Python Runtime Dependencies
         run: |
-          pip install -q pillow numpy soundfile edge-tts scipy
+          pip install -q pillow numpy soundfile edge-tts scipy opencv-python-headless
+          python3 -c "from src.lipsync_rhubarb import ensure_rhubarb_binary; print('Rhubarb:', ensure_rhubarb_binary(allow_download=True))"
 
       - name: 💾 Cache Procedural 108-Asset Library
         uses: actions/cache@v4

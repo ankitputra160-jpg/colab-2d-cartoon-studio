@@ -32,7 +32,7 @@ def main():
         "notebooks/Colab_2D_Cartoon_Studio.ipynb",
         "src/tts_chatterbox_hindi.py", "src/audio_master.py", "src/animate_2d_studio.py",
         "src/generate_asset_library.py", "src/asset_manifest.py", "src/outfit_swap.py",
-        "src/youtube_metadata.py", "src/telegram_colab_bot.py", "src/render_from_topic.py", ".github/workflows/render_cartoon.yml", "scripts/cloudflare_worker.js", "tests/test_studio.py",
+        "src/youtube_metadata.py", "src/telegram_colab_bot.py", "src/render_from_topic.py", "src/lipsync_rhubarb.py", "src/puppet_rig_engine.py", "assets/rigs/raju_rig.png", "assets/rigs/raju_rig.json", "assets/rigs/meera_rig.png", "assets/rigs/meera_rig.json", ".github/workflows/render_cartoon.yml", "scripts/cloudflare_worker.js", "tests/test_studio.py",
     ]
     missing = [f for f in req_files if not (ROOT / f).exists()]
     check(1, "Repository file structure complete", len(missing) == 0, f"missing={missing}")

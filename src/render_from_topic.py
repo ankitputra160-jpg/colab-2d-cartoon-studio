@@ -47,9 +47,10 @@ def build_topic_story_config(
         cfg = build_cartoon_story_config(topic, ratio=ratio, asset_root=root, episode_num=episode_num)
         cfg["language"] = language
         cfg["fps"] = 24
-        atlas_raju = REPO_ROOT / "assets/atlases/atlas_raju_motion.json"
-        if atlas_raju.exists():
-            cfg["characters"]["raju"]["atlas_json"] = str(atlas_raju.resolve())
+        for cname, rfile in (("raju", "raju_rig.json"), ("meera", "meera_rig.json")):
+            rp = REPO_ROOT / "assets/rigs" / rfile
+            if rp.exists() and cname in cfg.get("characters", {}):
+                cfg["characters"][cname]["rig_json"] = str(rp.resolve())
         for sc in cfg.get("scenes", []):
             for ln in sc.get("lines", []):
                 if sc["id"] == "scene_03":
@@ -80,8 +81,10 @@ def build_topic_story_config(
         "meera": {"image": meera_img, "voice_ref": str((REPO_ROOT / "assets/voices/meera_ref.wav").resolve()), "cfg_weight": 0.35, "exaggeration": 0.64},
         "seth": {"image": seth_img, "voice_ref": str((REPO_ROOT / "assets/voices/seth_ref.wav").resolve()), "cfg_weight": 0.30, "exaggeration": 0.72},
     }
-    if Path(atlas_raju).exists():
-        chars["raju"]["atlas_json"] = atlas_raju
+    for cname, rfile in (("raju", "raju_rig.json"), ("meera", "meera_rig.json")):
+        rp = REPO_ROOT / "assets/rigs" / rfile
+        if rp.exists():
+            chars[cname]["rig_json"] = str(rp.resolve())
 
     return {
         "project_name": slug,

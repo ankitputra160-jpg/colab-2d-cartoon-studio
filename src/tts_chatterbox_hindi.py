@@ -223,6 +223,12 @@ def generate_story_audio(config_path: str, out_dir: str, device: str = "cuda"):
     }
     (out / "timeline.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     (out / "rms_30fps.json").write_text(json.dumps(rms_vals), encoding="utf-8")
+    try:
+        from lipsync_rhubarb import build_viseme_timeline
+        v_meta = build_viseme_timeline(meta, out_json=out / "visemes_fps.json", allow_download=False)
+        meta["visemes_backend"] = v_meta.get("backend", "rms_fallback")
+    except Exception as exc:
+        print(f"[TTS] Viseme generation skipped ({exc})")
     print(f"[TTS] Done ({backend})! Duration={meta['duration_sec']}s @ {fps}fps -> {raw_wav}")
     return meta
 

@@ -1,0 +1,596 @@
+{
+  "schema_version": "2.0",
+  "rig_id": "raju_rig",
+  "sheet": "raju_rig.png",
+  "sheet_size": [
+    2048,
+    2048
+  ],
+  "reference_height_px": 780,
+  "face_box": {
+    "eye_center_norm": [
+      0.5,
+      0.48
+    ],
+    "mouth_center_norm": [
+      0.5,
+      0.63
+    ],
+    "eye_width_norm": 0.44,
+    "mouth_width_norm": 0.24
+  },
+  "skeleton": {
+    "hips_y": -258.0,
+    "neck": [
+      0.0,
+      -214.0
+    ],
+    "shoulder_L": [
+      -82.0,
+      -198.0
+    ],
+    "shoulder_R": [
+      82.0,
+      -198.0
+    ],
+    "upper_arm_len": 136.0,
+    "forearm_len": 126.0,
+    "hip_L": [
+      -42.0,
+      -10.0
+    ],
+    "hip_R": [
+      42.0,
+      -10.0
+    ]
+  },
+  "parts": {
+    "head": {
+      "x": 64,
+      "y": 64,
+      "w": 480,
+      "h": 480,
+      "pivot": [
+        0.5,
+        0.88
+      ]
+    },
+    "torso": {
+      "x": 600,
+      "y": 64,
+      "w": 480,
+      "h": 480,
+      "pivot": [
+        0.5,
+        0.9
+      ]
+    },
+    "upper_arm_L": {
+      "x": 1140,
+      "y": 64,
+      "w": 140,
+      "h": 310,
+      "pivot": [
+        0.5,
+        0.18
+      ]
+    },
+    "upper_arm_R": {
+      "x": 1300,
+      "y": 64,
+      "w": 140,
+      "h": 310,
+      "pivot": [
+        0.5,
+        0.18
+      ]
+    },
+    "forearm_L": {
+      "x": 1460,
+      "y": 64,
+      "w": 140,
+      "h": 310,
+      "pivot": [
+        0.5,
+        0.18
+      ]
+    },
+    "forearm_R": {
+      "x": 1620,
+      "y": 64,
+      "w": 140,
+      "h": 310,
+      "pivot": [
+        0.5,
+        0.18
+      ]
+    },
+    "leg_L": {
+      "x": 1130,
+      "y": 410,
+      "w": 180,
+      "h": 350,
+      "pivot": [
+        0.5,
+        0.17
+      ]
+    },
+    "leg_R": {
+      "x": 1330,
+      "y": 410,
+      "w": 180,
+      "h": 350,
+      "pivot": [
+        0.5,
+        0.17
+      ]
+    },
+    "hand_poses": {
+      "open": {
+        "x": 80,
+        "y": 780,
+        "w": 140,
+        "h": 140,
+        "pivot": [
+          0.5,
+          0.25
+        ]
+      },
+      "fist": {
+        "x": 280,
+        "y": 780,
+        "w": 140,
+        "h": 140,
+        "pivot": [
+          0.5,
+          0.25
+        ]
+      },
+      "point": {
+        "x": 480,
+        "y": 780,
+        "w": 140,
+        "h": 140,
+        "pivot": [
+          0.5,
+          0.25
+        ]
+      },
+      "talk": {
+        "x": 680,
+        "y": 780,
+        "w": 140,
+        "h": 140,
+        "pivot": [
+          0.5,
+          0.25
+        ]
+      }
+    },
+    "eye_states": {
+      "open": {
+        "x": 64,
+        "y": 1020,
+        "w": 240,
+        "h": 120,
+        "pivot": [
+          0.5,
+          0.5
+        ]
+      },
+      "blink": {
+        "x": 334,
+        "y": 1020,
+        "w": 240,
+        "h": 120,
+        "pivot": [
+          0.5,
+          0.5
+        ]
+      },
+      "closed": {
+        "x": 604,
+        "y": 1020,
+        "w": 240,
+        "h": 120,
+        "pivot": [
+          0.5,
+          0.5
+        ]
+      },
+      "happy": {
+        "x": 874,
+        "y": 1020,
+        "w": 240,
+        "h": 120,
+        "pivot": [
+          0.5,
+          0.5
+        ]
+      },
+      "sad": {
+        "x": 1144,
+        "y": 1020,
+        "w": 240,
+        "h": 120,
+        "pivot": [
+          0.5,
+          0.5
+        ]
+      },
+      "shocked": {
+        "x": 1414,
+        "y": 1020,
+        "w": 240,
+        "h": 120,
+        "pivot": [
+          0.5,
+          0.5
+        ]
+      },
+      "angry": {
+        "x": 1684,
+        "y": 1020,
+        "w": 240,
+        "h": 120,
+        "pivot": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    "mouth_visemes": {
+      "A": {
+        "x": 64,
+        "y": 1240,
+        "w": 220,
+        "h": 140,
+        "pivot": [
+          0.5,
+          0.5
+        ]
+      },
+      "B": {
+        "x": 334,
+        "y": 1240,
+        "w": 220,
+        "h": 140,
+        "pivot": [
+          0.5,
+          0.5
+        ]
+      },
+      "C": {
+        "x": 604,
+        "y": 1240,
+        "w": 220,
+        "h": 140,
+        "pivot": [
+          0.5,
+          0.5
+        ]
+      },
+      "D": {
+        "x": 874,
+        "y": 1240,
+        "w": 220,
+        "h": 140,
+        "pivot": [
+          0.5,
+          0.5
+        ]
+      },
+      "E": {
+        "x": 1144,
+        "y": 1240,
+        "w": 220,
+        "h": 140,
+        "pivot": [
+          0.5,
+          0.5
+        ]
+      },
+      "F": {
+        "x": 1414,
+        "y": 1240,
+        "w": 220,
+        "h": 140,
+        "pivot": [
+          0.5,
+          0.5
+        ]
+      },
+      "X": {
+        "x": 1684,
+        "y": 1240,
+        "w": 220,
+        "h": 140,
+        "pivot": [
+          0.5,
+          0.5
+        ]
+      }
+    }
+  },
+  "rigby2d_export": {
+    "format": "rigby-snapshot/1",
+    "name": "raju_rig",
+    "settings": {
+      "fps": 24,
+      "width": 1920,
+      "height": 1080,
+      "background": null,
+      "frame": null
+    },
+    "bones": [
+      {
+        "name": "root",
+        "parent": -1,
+        "length": 0,
+        "setup": {
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "inherit": "normal"
+      },
+      {
+        "name": "hips",
+        "parent": 0,
+        "length": 0,
+        "setup": {
+          "x": 0,
+          "y": -258.0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "inherit": "normal"
+      },
+      {
+        "name": "torso",
+        "parent": 1,
+        "length": 214.0,
+        "setup": {
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "inherit": "normal"
+      },
+      {
+        "name": "head",
+        "parent": 2,
+        "length": 140,
+        "setup": {
+          "x": 0.0,
+          "y": -214.0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "inherit": "normal"
+      },
+      {
+        "name": "upper_arm_L",
+        "parent": 2,
+        "length": 136.0,
+        "setup": {
+          "x": -82.0,
+          "y": -198.0,
+          "rotation": 12,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "inherit": "normal"
+      },
+      {
+        "name": "forearm_L",
+        "parent": 4,
+        "length": 126.0,
+        "setup": {
+          "x": 0,
+          "y": 136.0,
+          "rotation": -10,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "inherit": "normal"
+      },
+      {
+        "name": "hand_L",
+        "parent": 5,
+        "length": 44,
+        "setup": {
+          "x": 0,
+          "y": 126.0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "inherit": "normal"
+      },
+      {
+        "name": "upper_arm_R",
+        "parent": 2,
+        "length": 136.0,
+        "setup": {
+          "x": 82.0,
+          "y": -198.0,
+          "rotation": -12,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "inherit": "normal"
+      },
+      {
+        "name": "forearm_R",
+        "parent": 7,
+        "length": 126.0,
+        "setup": {
+          "x": 0,
+          "y": 136.0,
+          "rotation": 10,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "inherit": "normal"
+      },
+      {
+        "name": "hand_R",
+        "parent": 8,
+        "length": 44,
+        "setup": {
+          "x": 0,
+          "y": 126.0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "inherit": "normal"
+      },
+      {
+        "name": "leg_L",
+        "parent": 1,
+        "length": 258.0,
+        "setup": {
+          "x": -42.0,
+          "y": -10.0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "inherit": "normal"
+      },
+      {
+        "name": "leg_R",
+        "parent": 1,
+        "length": 258.0,
+        "setup": {
+          "x": 42.0,
+          "y": -10.0,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "inherit": "normal"
+      }
+    ],
+    "slots": [
+      {
+        "name": "torso",
+        "bone": 2,
+        "attachments": [
+          {
+            "name": "torso",
+            "type": "region"
+          }
+        ]
+      },
+      {
+        "name": "head",
+        "bone": 3,
+        "attachments": [
+          {
+            "name": "head",
+            "type": "region"
+          }
+        ]
+      },
+      {
+        "name": "upper_arm_L",
+        "bone": 4,
+        "attachments": [
+          {
+            "name": "upper_arm_L",
+            "type": "region"
+          }
+        ]
+      },
+      {
+        "name": "forearm_L",
+        "bone": 5,
+        "attachments": [
+          {
+            "name": "forearm_L",
+            "type": "region"
+          }
+        ]
+      },
+      {
+        "name": "hand_L",
+        "bone": 6,
+        "attachments": [
+          {
+            "name": "hand_L",
+            "type": "region"
+          }
+        ]
+      },
+      {
+        "name": "upper_arm_R",
+        "bone": 7,
+        "attachments": [
+          {
+            "name": "upper_arm_R",
+            "type": "region"
+          }
+        ]
+      },
+      {
+        "name": "forearm_R",
+        "bone": 8,
+        "attachments": [
+          {
+            "name": "forearm_R",
+            "type": "region"
+          }
+        ]
+      },
+      {
+        "name": "hand_R",
+        "bone": 9,
+        "attachments": [
+          {
+            "name": "hand_R",
+            "type": "region"
+          }
+        ]
+      },
+      {
+        "name": "leg_L",
+        "bone": 10,
+        "attachments": [
+          {
+            "name": "leg_L",
+            "type": "region"
+          }
+        ]
+      },
+      {
+        "name": "leg_R",
+        "bone": 11,
+        "attachments": [
+          {
+            "name": "leg_R",
+            "type": "region"
+          }
+        ]
+      }
+    ],
+    "animations": [
+      "idle_breathe",
+      "walk_cycle",
+      "sit_idle",
+      "talk_one_hand",
+      "talk_both_hands",
+      "point",
+      "shock",
+      "sad"
+    ]
+  }
+}

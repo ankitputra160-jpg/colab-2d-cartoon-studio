@@ -287,5 +287,66 @@ class TestStudioPipeline(unittest.TestCase):
         self.assertEqual(len(cfg["scenes"]), 4)
         self.assertTrue(any(s.get("parallax_layers") for s in cfg["scenes"]))
 
+
+    def test_rhubarb_lipsync_extraction_and_visemes(self):
+        import lipsync_rhubarb as lr
+        import soundfile as sf
+        from unittest.mock import patch, MagicMock
+        with tempfile.TemporaryDirectory() as td:
+            wav_p = Path(td) / "line.wav"
+            sr = 24000
+            t = np.arange(sr, dtype=np.float32) / sr
+            sig = np.where((t > 0.15) & (t < 0.80), 0.25 * np.sin(2 * np.pi * 240 * t), 0.0).astype(np.float32)
+            sf.write(str(wav_p), sig, sr)
+
+            cues, backend = lr.extract_viseme_cues(str(wav_p), rhubarb_bin=None, offset_sec=1.0)
+            self.assertEqual(backend, "rms_fallback")
+            self.assertTrue(len(cues) >= 3)
+            self.assertEqual(lr.viseme_at(cues, 1.02), "X")
+            self.assertIn(lr.viseme_at(cues, 1.45), lr.CANONICAL_VISEMES)
+
+            fake_json = json.dumps({
+                "mouthCues": [
+                    {"start": 0.0, "end": 0.1, "value": "X"},
+                    {"start": 0.1, "end": 0.3, "value": "D"},
+                    {"start": 0.3, "end": 0.5, "value": "G"},
+                ]
+            })
+            fake_bin = Path(td) / "rhubarb"
+            fake_bin.write_text("stub", encoding="utf-8")
+            with patch("lipsync_rhubarb.subprocess.run", return_value=MagicMock(stdout=fake_json)):
+                rcues, rback = lr.extract_viseme_cues(str(wav_p), rhubarb_bin=fake_bin, offset_sec=2.0)
+            self.assertEqual(rback, "rhubarb")
+            self.assertEqual(lr.viseme_at(rcues, 2.2), "D")
+            self.assertEqual(lr.viseme_at(rcues, 2.4), "B")
+
+    def test_modular_puppet_rig_parts_kinematics_and_face_lock(self):
+        import puppet_rig_engine as pre
+        for rid in ("raju_rig", "meera_rig"):
+            png_p = REPO_ROOT / f"assets/rigs/{rid}.png"
+            json_p = REPO_ROOT / f"assets/rigs/{rid}.json"
+            self.assertTrue(png_p.exists() and json_p.exists())
+            with Image.open(png_p) as sheet:
+                self.assertEqual((sheet.size, sheet.mode), ((2048, 2048), "RGBA"))
+            meta = json.loads(json_p.read_text(encoding="utf-8"))
+            self.assertIn("rigby2d_export", meta)
+            self.assertEqual(meta["rigby2d_export"]["format"], "rigby-snapshot/1")
+
+            ren = pre.PuppetRigRenderer(png_p, meta)
+            for k in ("head", "torso", "upper_arm_L", "forearm_R", "leg_L", "hand_talk", "eye_shocked", "mouth_D"):
+                self.assertIn(k, ren.parts)
+
+            # FK hierarchy check: torso rotation moves child head world position
+            m_rest = pre.solve_fk_skeleton(meta, pre.sample_preset_pose("idle_breathe", 0.0))
+            m_lean = pre.solve_fk_skeleton(meta, {"torso": 25.0, "head": 0.0, "ua_L": 10.0, "fa_L": 0.0, "ua_R": -10.0, "fa_R": 0.0, "leg_L": 0.0, "leg_R": 0.0, "bob": 0.0})
+            self.assertNotAlmostEqual(m_rest["head"][2], m_lean["head"][2], places=1)
+
+            # Face lock check: changing mouth viseme X -> D only alters upper face mouth zone, not torso/legs
+            im_x, _ = ren.render_character(520, "talk_one_hand", 0.3, viseme="X", eye_state="open")
+            im_d, _ = ren.render_character(520, "talk_one_hand", 0.3, viseme="D", eye_state="open")
+            diff = np.abs(np.array(im_x, dtype=int) - np.array(im_d, dtype=int))
+            self.assertGreater(diff[:int(im_x.height * 0.48), :, :].max(), 40)
+            self.assertEqual(int(diff[int(im_x.height * 0.50):, :, :].max()), 0)
+
 if __name__ == "__main__":
     unittest.main()

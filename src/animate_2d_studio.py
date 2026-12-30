@@ -20,6 +20,8 @@ from asset_manifest import (
     resolve_asset_root,
 )
 from outfit_swap import swap_outfit_palette
+from lipsync_rhubarb import viseme_at
+from puppet_rig_engine import PuppetRigRenderer, select_puppet_preset
 
 CROSS_DISSOLVE_SEC = 0.35
 
@@ -353,11 +355,11 @@ def _resolve_background(scene: Dict[str, Any], lib: Optional[AssetLibrary], asse
         if item:
             p = lib.resolve_path(item)
             if p.exists():
-                return Image.open(p).convert("RGB").resize((W, H), Image.Resampling.BILINEAR)
+                return Image.open(p).convert("RGBA").resize((W, H), Image.Resampling.BILINEAR)
     if "background" in scene and scene["background"]:
         p = resolve_asset_file(scene["background"], asset_root=asset_root)
         if p.exists():
-            return Image.open(p).convert("RGB").resize((W, H), Image.Resampling.BILINEAR)
+            return Image.open(p).convert("RGBA").resize((W, H), Image.Resampling.BILINEAR)
     if lib is not None:
         auto = scene.get("auto_pick_background")
         if auto:
@@ -365,7 +367,7 @@ def _resolve_background(scene: Dict[str, Any], lib: Optional[AssetLibrary], asse
             if item:
                 p = lib.resolve_path(item)
                 if p.exists():
-                    return Image.open(p).convert("RGB").resize((W, H), Image.Resampling.BILINEAR)
+                    return Image.open(p).convert("RGBA").resize((W, H), Image.Resampling.BILINEAR)
     raise FileNotFoundError(f"Could not resolve background for scene {scene.get('id')}")
 
 
@@ -424,17 +426,19 @@ def _render_scene_frame(
     overlays_cache: Dict[str, Image.Image],
     chars: Dict[str, Image.Image],
     atlases: Dict[str, Tuple[Image.Image, Dict[str, Any]]],
+    rigs: Dict[str, PuppetRigRenderer],
     pose_crop_cache: Dict[Tuple[str, str], Tuple[Image.Image, Tuple[float, float]]],
     props_cache: Dict[str, Image.Image],
     rms: List[float],
     rms_p90: float,
+    visemes: Dict[str, Any],
     caption_font: Optional[ImageFont.FreeTypeFont],
 ) -> Image.Image:
     sid = scene_cfg["id"]
     s_prog = (t_sec - s_start) / max(0.01, (s_end - s_start))
 
     # Build base stage at world resolution (bg + scrolling parallax + window/coach overlay)
-    stage = bgs[sid].convert("RGBA")
+    stage = bgs[sid].copy()
     for layer_img, speed_x, y_frac in parallax_cache.get(sid, []):
         render_scrolling_parallax_layer(stage, layer_img, t_sec, scroll_speed_x=speed_x, y_frac=y_frac)
     if sid in overlays_cache:
@@ -471,6 +475,39 @@ def _render_scene_frame(
         stretch_y = 1.0 + 0.020 * talk_energy * abs(math.sin(t_sec * 12.0))
         squash_x = 1.0 / math.sqrt(stretch_y)
         tilt = math.sin(t_sec * 4.5 + a_idx) * (2.2 * talk_energy + 0.35)
+
+        if aid in rigs:
+            preset, eye_state = select_puppet_preset(is_talking, norm_amp, t_sec, s_prog, actor, shot=active_shot)
+            spk_key = speaking_id if speaking_id == aid else aid
+            cues_by_spk = visemes.get("cues_by_speaker", {}) if visemes else {}
+            frames_by_spk = visemes.get("frames_by_speaker", {}) if visemes else {}
+            if is_talking and spk_key in frames_by_spk and f_idx < len(frames_by_spk[spk_key]):
+                mv = frames_by_spk[spk_key][f_idx]
+            elif is_talking and spk_key in cues_by_spk:
+                mv = viseme_at(cues_by_spk[spk_key], t_sec)
+            elif is_talking:
+                mv = "X" if norm_amp < 0.12 else ("B" if norm_amp < 0.32 else ("C" if norm_amp < 0.62 else ("E" if int(t_sec * 8) % 2 else "D")))
+            elif active_shot.get("type") == "listener_reaction" and active_shot.get("target_actor") == aid:
+                mv = "E" if active_shot.get("reaction_emotion") in ("shock", "shocked") else "X"
+            else:
+                mv = "X"
+            target_px_h = max(60, int(H * actor["scale"] * scale_mul))
+            actor_im, pivot = rigs[aid].render_character(
+                target_px_h,
+                preset,
+                t_sec,
+                viseme=mv,
+                eye_state=eye_state,
+                facing=actor.get("facing", "right"),
+                talk_energy=talk_energy,
+            )
+            actor_im, opacity = apply_vanish_fx(actor_im, t_sec, actor.get("vanish"))
+            if actor_im is None or opacity <= 0.01:
+                continue
+            px = int(W * actor["x"] - actor_im.width * pivot[0])
+            py = int(H * (actor["y"] + y_shift) - actor_im.height * pivot[1])
+            stage.alpha_composite(actor_im, dest=(px, py))
+            continue
 
         if aid in atlases:
             pose_name = select_lip_sync_pose(is_talking, norm_amp, t_sec, s_prog, actor, shot=active_shot)
@@ -537,6 +574,26 @@ def _render_scene_frame(
     return frame
 
 
+def detect_video_encoder() -> List[str]:
+    """Use h264_nvenc on verified CUDA GPU runtimes, else fast libx264 -preset veryfast."""
+    try:
+        import torch  # type: ignore
+        has_cuda = bool(torch.cuda.is_available())
+    except Exception:
+        has_cuda = False
+    if has_cuda:
+        try:
+            probe = subprocess.run(
+                ["ffmpeg", "-y", "-f", "lavfi", "-i", "color=c=black:s=64x64:d=0.05", "-c:v", "h264_nvenc", "-f", "null", "-"],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=8,
+            )
+            if probe.returncode == 0:
+                return ["-c:v", "h264_nvenc", "-preset", "p4", "-cq", "21", "-pix_fmt", "yuv420p"]
+        except Exception:
+            pass
+    return ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast", "-crf", "21"]
+
+
 def render_video(
     config_path: str,
     audio_path: str,
@@ -546,6 +603,7 @@ def render_video(
     max_seconds: Optional[float] = None,
     ratio: Optional[str] = None,
     manifest_path: Optional[str] = None,
+    visemes_path: Optional[str] = None,
 ):
     cfg = json.loads(Path(config_path).read_text(encoding="utf-8"))
     target_ratio = ratio or cfg.get("aspect_ratio", "16:9")
@@ -565,6 +623,8 @@ def render_video(
     rms = json.loads(Path(rms_path).read_text()) if (rms_path and Path(rms_path).exists()) else []
     rms_nonzero = [v for v in rms if v > 0.002]
     rms_p90 = float(np.percentile(rms_nonzero, 90)) if rms_nonzero else 0.08
+    v_file = Path(visemes_path) if visemes_path else (Path(timeline_path).with_name("visemes_fps.json") if timeline_path else None)
+    visemes = json.loads(v_file.read_text(encoding="utf-8")) if (v_file and v_file.exists()) else {}
 
     timeline = (
         json.loads(Path(timeline_path).read_text(encoding="utf-8"))
@@ -636,10 +696,19 @@ def render_video(
     episode_palette = cfg.get("anti_reused_content", {}).get("outfit_palette_shift")
     chars: Dict[str, Image.Image] = {}
     atlases: Dict[str, Tuple[Image.Image, Dict[str, Any]]] = {}
+    rigs: Dict[str, PuppetRigRenderer] = {}
     pose_crop_cache: Dict[Tuple[str, str], Tuple[Image.Image, Tuple[float, float]]] = {}
 
     for cid, c in cfg.get("characters", {}).items():
         palette = c.get("outfit_shift", episode_palette)
+        rig_ref = c.get("rig_json") or (f"assets/rigs/{c['rig_id']}.json" if c.get("rig_id") else None)
+        if rig_ref:
+            rig_p = resolve_asset_file(rig_ref, asset_root=asset_root)
+            if rig_p.exists():
+                r_meta = json.loads(rig_p.read_text(encoding="utf-8"))
+                sheet_p = rig_p.parent / r_meta["sheet"]
+                rigs[cid] = PuppetRigRenderer(sheet_p, r_meta, palette_shift=palette)
+                continue
         atlas_ref = c.get("atlas_json") or c.get("atlas")
         if not atlas_ref and c.get("atlas_id") and lib is not None:
             aitem = lib.get(c["atlas_id"])
@@ -692,8 +761,7 @@ def render_video(
     ]
     if audio_path and Path(audio_path).exists():
         cmd += ["-i", str(audio_path), "-shortest"]
-    cmd += [
-        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "medium", "-crf", "21",
+    cmd += detect_video_encoder() + [
         "-c:a", "aac", "-b:a", "192k", "-ar", "44100",
         "-movflags", "+faststart",
         str(out_mp4),
@@ -712,8 +780,8 @@ def render_video(
             sid, s_start, s_end, lines = scene_spans[sp_idx]
             curr_frame = _render_scene_frame(
                 scene_map[sid], lines, scene_shots[sid], t_sec, s_start, s_end, f_idx, W, H, is_shorts,
-                bgs, parallax_cache, overlays_cache, chars, atlases, pose_crop_cache, props_cache,
-                rms, rms_p90, caption_font,
+                bgs, parallax_cache, overlays_cache, chars, atlases, rigs, pose_crop_cache, props_cache,
+                rms, rms_p90, visemes, caption_font,
             )
 
             dt_in = t_sec - s_start
@@ -721,8 +789,8 @@ def render_video(
                 prev_sid, p_start, p_end, p_lines = scene_spans[sp_idx - 1]
                 prev_frame = _render_scene_frame(
                     scene_map[prev_sid], p_lines, scene_shots[prev_sid], t_sec, p_start, p_end, f_idx, W, H, is_shorts,
-                    bgs, parallax_cache, overlays_cache, chars, atlases, pose_crop_cache, props_cache,
-                    rms, rms_p90, caption_font,
+                    bgs, parallax_cache, overlays_cache, chars, atlases, rigs, pose_crop_cache, props_cache,
+                    rms, rms_p90, visemes, caption_font,
                 )
                 blend_alpha = ease_in_out_cubic(dt_in / CROSS_DISSOLVE_SEC)
                 curr_frame = Image.blend(prev_frame, curr_frame, blend_alpha)
@@ -747,6 +815,7 @@ def main():
     parser.add_argument("--ratio", choices=["16:9", "9:16"], default=None, help="Output aspect ratio (default: 16:9)")
     parser.add_argument("--manifest", default=None, help="Optional asset_manifest.json path")
     parser.add_argument("--max-seconds", type=float, default=None, help="Optional cap on render duration")
+    parser.add_argument("--visemes", default=None, help="Optional visemes_fps.json from Rhubarb Lip Sync")
     args = parser.parse_args()
 
     render_video(
@@ -758,6 +827,7 @@ def main():
         max_seconds=args.max_seconds,
         ratio=args.ratio,
         manifest_path=args.manifest,
+        visemes_path=args.visemes,
     )
 
 
