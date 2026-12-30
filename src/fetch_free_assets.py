@@ -607,7 +607,7 @@ def fetch_and_build_all(
         eye_list = _ls("PNG/Face/Eyes/")
         brow_list = _ls("PNG/Face/Eyebrows/black") + _ls("PNG/Face/Eyebrows/brown")
 
-        kenney_target = 30 if len(saral_sheets) >= 5 else 72
+        kenney_target = 30 if len(saral_sheets) >= 5 else 96
         for kidx in range(kenney_target):
             cid = f"kenney_mod_{kidx + 1:02d}"
             out_png = chars_dir / f"{cid}.png"
@@ -671,95 +671,101 @@ def fetch_and_build_all(
                 "sort_order": 300 + kidx,
             })
 
-    # 4. RGS_DEV CC0 ANIMATED MODULAR CHARACTERS -> 16 Modular + 4 Strips
-    print("[4/6] Assembling 16 RGS_Dev CC0 Modular Characters & 4 Walk/Run Strips...")
-    rgs_zip_p = _download_rgs_zip(cache_dir)
-    credits_lines.extend([
-        "",
-        "## 3. RGS_Dev Modular Animated Vector Characters (100% CC0 Public Domain)",
-        "- Pack: https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d",
-    ])
-    with zipfile.ZipFile(rgs_zip_p) as zrgs:
-        base_prefix = "Free 2D Animated Vector Game Character Sprites/"
-        skin_pal = [(214, 154, 107), (200, 138, 90), (183, 119, 73), (226, 170, 124)]
-        outfit_pal = [(220, 90, 45), (42, 130, 195), (56, 158, 92), (180, 52, 85), (218, 165, 38), (92, 72, 178), (36, 150, 145), (125, 62, 52)]
-        hair_pal = [(35, 28, 25), (65, 42, 28), (110, 110, 115), (25, 25, 35)]
+    # 4. RGS_DEV CC0 ANIMATED MODULAR CHARACTERS -> 16 Modular + Strips (graceful skip if datacenter IP blocked)
+    print("[4/6] Assembling RGS_Dev CC0 Modular Characters & Walk Strips...")
+    rgs_zip_p = None
+    try:
+        rgs_zip_p = _download_rgs_zip(cache_dir)
+    except Exception as exc:
+        print(f"  [WARN] RGS_Dev skipped ({exc}); Kenney + SpriteAI cover 106+ CC0 characters & strips")
+    if rgs_zip_p is not None:
+        credits_lines.extend([
+            "",
+            "## 3. RGS_Dev Modular Animated Vector Characters (100% CC0 Public Domain)",
+            "- Pack: https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d",
+        ])
+    if rgs_zip_p is not None:
+      with zipfile.ZipFile(rgs_zip_p) as zrgs:
+          base_prefix = "Free 2D Animated Vector Game Character Sprites/"
+          skin_pal = [(214, 154, 107), (200, 138, 90), (183, 119, 73), (226, 170, 124)]
+          outfit_pal = [(220, 90, 45), (42, 130, 195), (56, 158, 92), (180, 52, 85), (218, 165, 38), (92, 72, 178), (36, 150, 145), (125, 62, 52)]
+          hair_pal = [(35, 28, 25), (65, 42, 28), (110, 110, 115), (25, 25, 35)]
 
-        rgs_target = 16 if len(saral_sheets) >= 5 else 24
-        for ridx in range(rgs_target):
-            cid = f"rgs_mod_{ridx + 1:02d}"
-            out_png = chars_dir / f"{cid}.png"
-            if not out_png.exists():
-                hid = f"head{(ridx % 3) + 1}"
-                hrid = f"hair{(ridx % 3) + 1}"
-                eyid = f"eyes{(ridx % 7) + 1}"
-                parts = {
-                    "head": Image.open(io.BytesIO(zrgs.read(f"{base_prefix}Animated body parts/Heads/{hid}/idle_0.png"))).convert("RGBA"),
-                    "body": Image.open(io.BytesIO(zrgs.read(f"{base_prefix}Animated body parts/Bodies/body1/idle_0.png"))).convert("RGBA"),
-                    "hair": Image.open(io.BytesIO(zrgs.read(f"{base_prefix}Animated body parts/Hairs/{hrid}/idle_0.png"))).convert("RGBA"),
-                    "eyes": Image.open(io.BytesIO(zrgs.read(f"{base_prefix}Animated body parts/Eyes/{eyid}/idle_0.png"))).convert("RGBA"),
-                    "hand_L": Image.open(io.BytesIO(zrgs.read(f"{base_prefix}Animated body parts/Left hands/handL1/idle_0.png"))).convert("RGBA"),
-                    "hand_R": Image.open(io.BytesIO(zrgs.read(f"{base_prefix}Animated body parts/Right hands/handR1/idle_0.png"))).convert("RGBA"),
-                    "foot_L": Image.open(io.BytesIO(zrgs.read(f"{base_prefix}Animated body parts/Left feet/footL1/idle_0.png"))).convert("RGBA"),
-                    "foot_R": Image.open(io.BytesIO(zrgs.read(f"{base_prefix}Animated body parts/Right feet/footR1/idle_0.png"))).convert("RGBA"),
-                    "mouth_idle": Image.open(io.BytesIO(zrgs.read(f"{base_prefix}Animated body parts/Mouths/mouth1/idle_0.png"))).convert("RGBA"),
-                    "mouth_happy": Image.open(io.BytesIO(zrgs.read(f"{base_prefix}Animated body parts/Mouths/mouth2/idle_0.png"))).convert("RGBA"),
-                    "mouth_scared": Image.open(io.BytesIO(zrgs.read(f"{base_prefix}Animated body parts/Mouths/mouth5/idle_0.png"))).convert("RGBA"),
-                    "mouth_angry": Image.open(io.BytesIO(zrgs.read(f"{base_prefix}Animated body parts/Mouths/mouth6/idle_0.png"))).convert("RGBA"),
-                    "mouth_shocked": Image.open(io.BytesIO(zrgs.read(f"{base_prefix}Animated body parts/Mouths/mouth4/idle_0.png"))).convert("RGBA"),
-                }
-                sheet = oswap.assemble_rgs_character_sheet(
-                    parts,
-                    rgs_regions,
-                    outfit_rgb=outfit_pal[ridx % len(outfit_pal)],
-                    hair_rgb=hair_pal[ridx % len(hair_pal)],
-                    skin_rgb=skin_pal[ridx % len(skin_pal)],
-                )
-                if clean_alpha_pass:
-                    sheet = calpha.clean_rgba_alpha(sheet)
-                sheet.save(out_png, format="PNG")
-            gender = "female" if ridx % 2 == 1 else "male"
-            characters_meta.append({
-                "id": cid,
-                "name": f"Stylized Character {ridx + 1:02d}",
-                "gender": gender,
-                "age": "young_adult",
-                "genre": "stylized_cartoon",
-                "role_tags": [gender, "cartoon", "hero" if ridx < 4 else "villager"],
-                "layout": "rgs_modular_v1",
-                "path": f"characters_modular/{cid}.png",
-                "source": "RGS_Dev CC0 Vector Pack",
-                "source_url": "https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d",
-                "license": "CC0 1.0 Public Domain",
-                "is_remix": True,
-                "sort_order": 400 + ridx,
-            })
+          rgs_target = 16 if len(saral_sheets) >= 5 else 24
+          for ridx in range(rgs_target):
+              cid = f"rgs_mod_{ridx + 1:02d}"
+              out_png = chars_dir / f"{cid}.png"
+              if not out_png.exists():
+                  hid = f"head{(ridx % 3) + 1}"
+                  hrid = f"hair{(ridx % 3) + 1}"
+                  eyid = f"eyes{(ridx % 7) + 1}"
+                  parts = {
+                      "head": Image.open(io.BytesIO(zrgs.read(f"{base_prefix}Animated body parts/Heads/{hid}/idle_0.png"))).convert("RGBA"),
+                      "body": Image.open(io.BytesIO(zrgs.read(f"{base_prefix}Animated body parts/Bodies/body1/idle_0.png"))).convert("RGBA"),
+                      "hair": Image.open(io.BytesIO(zrgs.read(f"{base_prefix}Animated body parts/Hairs/{hrid}/idle_0.png"))).convert("RGBA"),
+                      "eyes": Image.open(io.BytesIO(zrgs.read(f"{base_prefix}Animated body parts/Eyes/{eyid}/idle_0.png"))).convert("RGBA"),
+                      "hand_L": Image.open(io.BytesIO(zrgs.read(f"{base_prefix}Animated body parts/Left hands/handL1/idle_0.png"))).convert("RGBA"),
+                      "hand_R": Image.open(io.BytesIO(zrgs.read(f"{base_prefix}Animated body parts/Right hands/handR1/idle_0.png"))).convert("RGBA"),
+                      "foot_L": Image.open(io.BytesIO(zrgs.read(f"{base_prefix}Animated body parts/Left feet/footL1/idle_0.png"))).convert("RGBA"),
+                      "foot_R": Image.open(io.BytesIO(zrgs.read(f"{base_prefix}Animated body parts/Right feet/footR1/idle_0.png"))).convert("RGBA"),
+                      "mouth_idle": Image.open(io.BytesIO(zrgs.read(f"{base_prefix}Animated body parts/Mouths/mouth1/idle_0.png"))).convert("RGBA"),
+                      "mouth_happy": Image.open(io.BytesIO(zrgs.read(f"{base_prefix}Animated body parts/Mouths/mouth2/idle_0.png"))).convert("RGBA"),
+                      "mouth_scared": Image.open(io.BytesIO(zrgs.read(f"{base_prefix}Animated body parts/Mouths/mouth5/idle_0.png"))).convert("RGBA"),
+                      "mouth_angry": Image.open(io.BytesIO(zrgs.read(f"{base_prefix}Animated body parts/Mouths/mouth6/idle_0.png"))).convert("RGBA"),
+                      "mouth_shocked": Image.open(io.BytesIO(zrgs.read(f"{base_prefix}Animated body parts/Mouths/mouth4/idle_0.png"))).convert("RGBA"),
+                  }
+                  sheet = oswap.assemble_rgs_character_sheet(
+                      parts,
+                      rgs_regions,
+                      outfit_rgb=outfit_pal[ridx % len(outfit_pal)],
+                      hair_rgb=hair_pal[ridx % len(hair_pal)],
+                      skin_rgb=skin_pal[ridx % len(skin_pal)],
+                  )
+                  if clean_alpha_pass:
+                      sheet = calpha.clean_rgba_alpha(sheet)
+                  sheet.save(out_png, format="PNG")
+              gender = "female" if ridx % 2 == 1 else "male"
+              characters_meta.append({
+                  "id": cid,
+                  "name": f"Stylized Character {ridx + 1:02d}",
+                  "gender": gender,
+                  "age": "young_adult",
+                  "genre": "stylized_cartoon",
+                  "role_tags": [gender, "cartoon", "hero" if ridx < 4 else "villager"],
+                  "layout": "rgs_modular_v1",
+                  "path": f"characters_modular/{cid}.png",
+                  "source": "RGS_Dev CC0 Vector Pack",
+                  "source_url": "https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d",
+                  "license": "CC0 1.0 Public Domain",
+                  "is_remix": True,
+                  "sort_order": 400 + ridx,
+              })
 
-        for ch_name, ch_dir in [("rgs_char1", "Char 1"), ("rgs_char2", "Char 2"), ("rgs_char3", "Char 3")]:
-            for act in ("walk", "idle"):
-                sid = f"{ch_name}_{act}"
-                out_png = anims_dir / f"{sid}.png"
-                out_json = anims_dir / f"{sid}.json"
-                if not (out_png.exists() and out_json.exists()):
-                    pref = f"{base_prefix}Full body animated characters/{ch_dir}/with hands/{act}_"
-                    files = sorted(
-                        [n for n in zrgs.namelist() if n.startswith(pref) and n.endswith(".png")],
-                        key=lambda x: int(re.search(r"_(\d+)\.png$", x).group(1)),
-                    )
-                    imgs = [Image.open(io.BytesIO(zrgs.read(fn))).convert("RGBA") for fn in files]
-                    _create_horizontal_strip_atlas(imgs, out_png, out_json, fps=12 if act == "walk" else 16)
-                animations_meta.append({
-                    "id": sid,
-                    "name": f"{ch_dir} {act.title()} Cycle",
-                    "action": act,
-                    "gender": "neutral",
-                    "role_tags": [act, "cartoon", ch_name],
-                    "path": f"animations_walk_run/{sid}.json",
-                    "image": f"animations_walk_run/{sid}.png",
-                    "source": "RGS_Dev CC0 Vector Pack",
-                    "source_url": "https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d",
-                    "license": "CC0 1.0 Public Domain",
-                })
+          for ch_name, ch_dir in [("rgs_char1", "Char 1"), ("rgs_char2", "Char 2"), ("rgs_char3", "Char 3")]:
+              for act in ("walk", "idle"):
+                  sid = f"{ch_name}_{act}"
+                  out_png = anims_dir / f"{sid}.png"
+                  out_json = anims_dir / f"{sid}.json"
+                  if not (out_png.exists() and out_json.exists()):
+                      pref = f"{base_prefix}Full body animated characters/{ch_dir}/with hands/{act}_"
+                      files = sorted(
+                          [n for n in zrgs.namelist() if n.startswith(pref) and n.endswith(".png")],
+                          key=lambda x: int(re.search(r"_(\d+)\.png$", x).group(1)),
+                      )
+                      imgs = [Image.open(io.BytesIO(zrgs.read(fn))).convert("RGBA") for fn in files]
+                      _create_horizontal_strip_atlas(imgs, out_png, out_json, fps=12 if act == "walk" else 16)
+                  animations_meta.append({
+                      "id": sid,
+                      "name": f"{ch_dir} {act.title()} Cycle",
+                      "action": act,
+                      "gender": "neutral",
+                      "role_tags": [act, "cartoon", ch_name],
+                      "path": f"animations_walk_run/{sid}.json",
+                      "image": f"animations_walk_run/{sid}.png",
+                      "source": "RGS_Dev CC0 Vector Pack",
+                      "source_url": "https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d",
+                      "license": "CC0 1.0 Public Domain",
+                  })
 
     # 5. SPRITEAI.IO CC0 1.0 WALK / RUN / CHARACTER SPRITE SHEETS
     print("[5/6] Fetching SpriteAI.io CC0 1.0 Sprite Sheets...")
