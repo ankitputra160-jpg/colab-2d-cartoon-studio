@@ -120,11 +120,17 @@ class ColabDiffusersBackend:
             except Exception as exc:
                 print(f"[ASSETS] FLUX load failed ({exc}); falling back to SDXL-Turbo.")
 
-        self.pipe = AutoPipelineForText2Image.from_pretrained(
-            "stabilityai/sdxl-turbo",
-            torch_dtype=torch.float16,
-            variant="fp16",
-        ).to("cuda")
+        try:
+            self.pipe = AutoPipelineForText2Image.from_pretrained(
+                "stabilityai/sdxl-turbo",
+                torch_dtype=torch.float16,
+                variant="fp16",
+            ).to("cuda")
+        except Exception:
+            self.pipe = AutoPipelineForText2Image.from_pretrained(
+                "stabilityai/sdxl-turbo",
+                torch_dtype=torch.float16,
+            ).to("cuda")
         self.kind = "colab_sdxl"
 
     def remove_background(self, im: Image.Image) -> Image.Image:
@@ -607,15 +613,29 @@ def build_asset_library(
                     source_kind = "modular_cutout_atlas"
                 elif diffusers_gen is not None and not seed_rel:
                     transparent = item.get("mode", "RGBA") == "RGBA"
-                    img = diffusers_gen.generate(
-                        prompt=item["prompt"],
-                        width=int(item.get("width", 1920 if not transparent else 720)),
-                        height=int(item.get("height", 1080 if not transparent else 1024)),
-                        seed=1000 + idx,
-                        transparent=transparent,
-                    )
-                    img.save(target_path, compress_level=4)
-                    source_kind = diffusers_gen.kind or "colab_gpu"
+                    try:
+                        img = diffusers_gen.generate(
+                            prompt=item["prompt"],
+                            width=int(item.get("width", 1920 if not transparent else 720)),
+                            height=int(item.get("height", 1080 if not transparent else 1024)),
+                            seed=1000 + idx,
+                            transparent=transparent,
+                        )
+                        img.save(target_path, compress_level=4)
+                        source_kind = diffusers_gen.kind or "colab_gpu"
+                        print(f"[ASSETS] GPU generated {cat}/{item['id']}", flush=True)
+                    except Exception as exc:
+                        print(f"[ASSETS] GPU gen error on {item['id']} ({exc}); falling back to modular/procedural.", flush=True)
+                        if cat in ("male_characters", "female_characters"):
+                            img = generate_modular_character(item, seed_root)
+                            source_kind = "modular_cutout"
+                        elif cat in ("village_house_town_backgrounds", "nature_mountain_forest_river_backgrounds"):
+                            img = generate_procedural_background(item, seed_root)
+                            source_kind = "procedural_painted"
+                        else:
+                            img = generate_procedural_prop(item, seed_root)
+                            source_kind = "procedural_cutout"
+                        img.save(target_path, compress_level=4)
                 elif cat in ("male_characters", "female_characters"):
                     img = generate_modular_character(item, seed_root)
                     img.save(target_path, compress_level=4)
