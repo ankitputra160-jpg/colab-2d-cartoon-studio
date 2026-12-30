@@ -549,6 +549,52 @@ def generate_procedural_prop(item: Dict[str, Any], seed_root: Path) -> Image.Ima
     return clean_alpha_edges(im)
 
 
+
+def generate_indian_train_assets(asset_root: Optional[Path] = None) -> Tuple[Path, Path]:
+    """Generate a painted 1920x1080 Indian train coach interior + transparent window cutout on GPU."""
+    root = Path(asset_root) if asset_root else LOCAL_ASSET_ROOT
+    bgs_dir = root / "backgrounds_2d"
+    ov_dir = root / "overlays"
+    bgs_dir.mkdir(parents=True, exist_ok=True)
+    ov_dir.mkdir(parents=True, exist_ok=True)
+
+    bg_out = bgs_dir / "bg_indian_train_interior.png"
+    ov_out = ov_dir / "train_window_frame.png"
+
+    gen = ColabDiffusersBackend(preferred="auto")
+    prompt = (
+        "2D TV cartoon animation background illustration, wide symmetrical interior view of classic "
+        "Indian railway blue sleeper train coach cabin, two clean large rectangular windows across upper wall, "
+        "empty blue cushioned side benches at bottom, luggage rack, ceiling fan, clean ink outlines, "
+        "rich painted storybook colors, ZERO people inside, empty seats"
+    )
+    im = gen.generate(prompt=prompt, width=1920, height=1080, seed=4091, transparent=False).convert("RGB")
+    im.save(bg_out, format="PNG")
+
+    # Build transparent-window overlay directly from the painted train cabin art (zero grey code-drawn box!)
+    ov = im.convert("RGBA")
+    arr = np.array(ov)
+    H, W = arr.shape[:2]
+    # Punch crisp transparent window glass areas with soft inner frame shadow on upper-left & upper-right bays
+    mask = Image.new("L", (W, H), 255)
+    d = ImageDraw.Draw(mask)
+    panes = [
+        (int(W * 0.08), int(H * 0.11), int(W * 0.43), int(H * 0.46)),
+        (int(W * 0.57), int(H * 0.11), int(W * 0.92), int(H * 0.46)),
+    ]
+    for x0, y0, x1, y1 in panes:
+        d.rounded_rectangle((x0, y0, x1, y1), radius=24, fill=0)
+    mask = mask.filter(ImageFilter.GaussianBlur(radius=2.0))
+    arr[..., 3] = np.array(mask)
+    ov_im = Image.fromarray(arr, mode="RGBA")
+    # Paint thin crisp dark-steel window sill frame border around transparent panes
+    ov_draw = ImageDraw.Draw(ov_im)
+    for x0, y0, x1, y1 in panes:
+        ov_draw.rounded_rectangle((x0 - 4, y0 - 4, x1 + 4, y1 + 4), radius=26, outline=(36, 48, 66, 255), width=8)
+    ov_im.save(ov_out, format="PNG")
+    print(f"[TRAIN] Saved painted train interior -> {bg_out} & cutout overlay -> {ov_out}")
+    return bg_out, ov_out
+
 def build_asset_library(
     output_dir: Optional[Path] = None,
     catalog_path: Path = DEFAULT_CATALOG_PATH,
