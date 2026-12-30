@@ -4,7 +4,7 @@
   "summary": {
     "total_characters": 106,
     "total_animations": 20,
-    "total_backgrounds": 28,
+    "total_backgrounds": 29,
     "characters_by_source": {
       "Saral Toons (FREE Tier)": 11,
       "Saral Toons (FREE Remix)": 39,
@@ -2925,6 +2925,23 @@
       "source": "OpenGameArt CC0 (40 Painted Game Backgrounds)",
       "source_url": "https://opengameart.org/sites/default/files/40-game-backgrounds-1-painted-style.zip",
       "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "bg_indian_train_interior",
+      "name": "Indian Railway Coach Interior",
+      "mood": "train railway indoor night",
+      "tags": [
+        "train",
+        "railway",
+        "interior",
+        "coach",
+        "indian",
+        "night"
+      ],
+      "path": "backgrounds_2d/bg_indian_train_interior.png",
+      "source": "Colab GPU Painted 2D Asset",
+      "source_url": "local://backgrounds_2d/bg_indian_train_interior.png",
+      "license": "Project Original Asset"
     }
   ]
 }

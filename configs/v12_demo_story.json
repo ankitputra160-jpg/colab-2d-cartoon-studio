@@ -86,8 +86,8 @@
     },
     {
       "id": "scene_02",
-      "mood": "sunset golden horror",
-      "background": "backgrounds_2d/bg_oga_sunset.png",
+      "mood": "evening sunset horror",
+      "background": "backgrounds_2d/bg_evening_panchayat.png",
       "camera": {
         "zoom_start": 1.02,
         "zoom_end": 1.07,
@@ -146,17 +146,17 @@
       "actors": [
         {
           "id": "raju",
-          "x": 0.36,
-          "y": 0.96,
-          "scale": 0.62,
+          "x": 0.24,
+          "y": 0.92,
+          "scale": 0.58,
           "facing": "right",
           "sitting": true
         },
         {
           "id": "meera",
-          "x": 0.66,
-          "y": 0.96,
-          "scale": 0.6,
+          "x": 0.76,
+          "y": 0.92,
+          "scale": 0.56,
           "facing": "left",
           "sitting": true
         }

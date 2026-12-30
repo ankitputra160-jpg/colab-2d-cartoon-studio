@@ -398,6 +398,43 @@ def _detect_saral_eye_anchor(
     return eye_mid, eye_pair, skin_rgb
 
 
+def _warp_pil_onto(
+    dst_im: Image.Image,
+    part_im: Image.Image,
+    px: float,
+    py: float,
+    world_m: Tuple[float, float, float, float, float, float],
+) -> None:
+    """Zero-NumPy C-accelerated PIL affine warp + alpha_composite onto RGBA dst_im."""
+    a, b, tx, c, d, ty = mat_mul(world_m, (1.0, 0.0, -px, 0.0, 1.0, -py))
+    det = a * d - b * c
+    if abs(det) < 1e-8:
+        return
+    ia, ib, itx = d / det, -b / det, (b * ty - d * tx) / det
+    ic, id_, ity = -c / det, a / det, (c * tx - a * ty) / det
+    # Compute tight destination bounding box of the 4 transformed part corners to avoid full-canvas transform
+    pw, ph = part_im.size
+    xs = [tx, a * pw + tx, b * ph + tx, a * pw + b * ph + tx]
+    ys = [ty, c * pw + ty, d * ph + ty, c * pw + d * ph + ty]
+    x0 = max(0, int(math.floor(min(xs))) - 2)
+    y0 = max(0, int(math.floor(min(ys))) - 2)
+    x1 = min(dst_im.width, int(math.ceil(max(xs))) + 2)
+    y1 = min(dst_im.height, int(math.ceil(max(ys))) + 2)
+    if x1 <= x0 or y1 <= y0:
+        return
+    bw, bh = x1 - x0, y1 - y0
+    # Shift inverse transform into local ROI [x0:x1, y0:y1]
+    loc_tx = ia * x0 + ib * y0 + itx
+    loc_ty = ic * x0 + id_ * y0 + ity
+    patch = part_im.transform(
+        (bw, bh),
+        Image.Transform.AFFINE,
+        (ia, ib, loc_tx, ic, id_, loc_ty),
+        resample=Image.Resampling.BILINEAR,
+    )
+    dst_im.alpha_composite(patch, dest=(x0, y0))
+
+
 def _warp_and_composite_arr(
     dst_arr: np.ndarray,
     part_arr: np.ndarray,
@@ -644,7 +681,8 @@ class PuppetRigRenderer:
         else:
             ex, ey = hw * 0.50, hh * 0.48
         self.face_eye_xy = (ex, ey)
-        self.face_mouth_xy = (ex, min(hh * 0.84, ey + hh * 0.22))
+        mouth_drop = 0.14 if (ey / max(hh, 1)) > 0.54 else 0.22
+        self.face_mouth_xy = (ex, min(hh * 0.78, ey + hh * mouth_drop))
 
         if raw_crops.get("eye_white") is not None:
             ew = raw_crops["eye_white"]
@@ -698,13 +736,21 @@ class PuppetRigRenderer:
 
         pose_vals = sample_preset_pose(preset_name, t_sec, talk_energy=talk_energy)
         bones = solve_fk_skeleton(self.meta, pose_vals, root_x=root_x, root_y=root_y, scale=scale, facing=facing)
-        dst_arr = np.zeros((ch, cw, 4), dtype=np.uint8)
+        if HAS_CV2:
+            dst_arr = np.zeros((ch, cw, 4), dtype=np.uint8)
+            dst_im = None
+        else:
+            dst_arr = None
+            dst_im = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
 
         def _draw(part_key: str, m: Tuple[float, float, float, float, float, float]) -> None:
             if part_key not in self.part_arrs:
                 return
             px, py = self.pivots[part_key]
-            _warp_and_composite_arr(dst_arr, self.part_arrs[part_key], px, py, m)
+            if HAS_CV2 and dst_arr is not None:
+                _warp_and_composite_arr(dst_arr, self.part_arrs[part_key], px, py, m)
+            elif dst_im is not None:
+                _warp_pil_onto(dst_im, self.parts[part_key], px, py, m)
 
         # Back-to-front hierarchical render order
         head_m = bones["head"]
@@ -807,7 +853,7 @@ class PuppetRigRenderer:
         _draw("forearm_R", bones["forearm_R"])
         _draw(f"hand_{pose_vals.get('hand_R', 'open')}", bones["hand_R"])
 
-        return Image.fromarray(dst_arr, mode="RGBA"), (0.5, 0.94)
+        return (Image.fromarray(dst_arr, mode="RGBA") if dst_arr is not None else dst_im), (0.5, 0.94)
 
 
 class SpriteSheetAnimator:
