@@ -6,6 +6,7 @@ saves persistently to Google Drive (when mounted) or local assets/, and emits as
 """
 
 import argparse
+import gc
 import json
 import math
 import os
@@ -125,27 +126,30 @@ class ColabDiffusersBackend:
                 "stabilityai/sdxl-turbo",
                 torch_dtype=torch.float16,
                 variant="fp16",
+                use_safetensors=True,
+                low_cpu_mem_usage=True,
             ).to("cuda")
         except Exception:
             self.pipe = AutoPipelineForText2Image.from_pretrained(
                 "stabilityai/sdxl-turbo",
                 torch_dtype=torch.float16,
+                low_cpu_mem_usage=True,
             ).to("cuda")
+        if hasattr(self.pipe, "enable_attention_slicing"):
+            self.pipe.enable_attention_slicing()
+        if hasattr(self.pipe, "enable_vae_slicing"):
+            self.pipe.enable_vae_slicing()
+        gc.collect()
+        torch.cuda.empty_cache()
         self.kind = "colab_sdxl"
 
     def remove_background(self, im: Image.Image) -> Image.Image:
-        """Use cached rembg ONNX session with alpha matting and edge cleanup."""
+        """Use lightweight cached u2net rembg session + fast numpy edge cleanup (low RAM for T4)."""
         try:
             from rembg import new_session, remove
             if self.bg_remover is None:
-                self.bg_remover = new_session()
-            out = remove(
-                im.convert("RGBA"),
-                session=self.bg_remover,
-                alpha_matting=True,
-                alpha_matting_foreground_threshold=240,
-                alpha_matting_background_threshold=12,
-            )
+                self.bg_remover = new_session("u2net")
+            out = remove(im.convert("RGBA"), session=self.bg_remover, alpha_matting=False)
             return clean_alpha_edges(out)
         except Exception:
             # White-background chroma-key fallback
@@ -678,6 +682,17 @@ def build_asset_library(
                 entry["atlas_json"] = item["atlas_json"]
             manifest_cats[cat].append(entry)
         counts[cat] = len(manifest_cats[cat])
+        partial_manifest = {
+            "schema_version": "2.0",
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "asset_root": str(output_dir),
+            "category_counts": counts,
+            "categories": manifest_cats,
+        }
+        (output_dir / "asset_manifest.json").write_text(
+            json.dumps(partial_manifest, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
+        gc.collect()
 
     manifest = {
         "schema_version": "2.0",
