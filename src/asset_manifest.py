@@ -192,3 +192,117 @@ def crop_atlas_frame(
     cropped = atlas_img.crop((x, y, x + w, y + h))
     pivot = info.get("pivot") or atlas_meta.get("pivot") or {"x": 0.5, "y": 1.0}
     return cropped, (float(pivot.get("x", 0.5)), float(pivot.get("y", 1.0)))
+
+# --- Master Asset Catalog Resolver ---
+def load_master_manifest(
+    manifest_path: Optional[Union[str, Path]] = None,
+    asset_root: Optional[Union[str, Path]] = None,
+) -> Dict[str, Any]:
+    """Load assets_manifest.json from explicit path, active asset_root, assets/, or repo root."""
+    root = resolve_asset_root(asset_root)
+    candidates: List[Path] = []
+    if manifest_path is not None:
+        candidates.append(Path(manifest_path))
+    candidates.extend([
+        root / "assets_manifest.json",
+        LOCAL_ASSET_ROOT / "assets_manifest.json",
+        REPO_ROOT / "assets_manifest.json",
+    ])
+    for cand in candidates:
+        if cand.exists():
+            return json.loads(cand.read_text(encoding="utf-8"))
+    raise FileNotFoundError(f"assets_manifest.json not found in {[str(c) for c in candidates]}")
+
+
+_ROLE_KEYWORDS = {
+    "hero": ["villager", "young_man", "casual", "hero", "man", "sam", "boy"],
+    "heroine": ["woman", "girl", "saree", "heroine", "riya", "rekha", "queen", "princess"],
+    "woman": ["woman", "female", "saree", "riya", "rekha", "mother", "girl"],
+    "girl": ["girl", "riya", "princess", "female"],
+    "man": ["man", "male", "villager", "sam", "ratan", "soldier"],
+    "boy": ["boy", "teen", "ratan", "sam_shorts"],
+    "villain": ["tantrik", "baba", "horror", "witch", "scary", "seth"],
+    "witch": ["witch", "chudail", "horror", "scary"],
+    "ghost": ["witch", "chudail", "horror", "zombie"],
+    "tantrik": ["tantrik", "baba", "sage", "elder"],
+    "elder": ["elder", "queen", "tantrik", "old", "mother"],
+    "police": ["soldier", "guard", "police", "officer"],
+    "soldier": ["soldier", "guard", "officer"],
+    "farmer": ["villager", "farmer", "man", "poppy", "beekeeper"],
+    "narrator": ["elder", "sage", "villager", "man"],
+}
+
+_MOOD_KEYWORDS = {
+    "train": ["train", "railway", "interior", "coach"],
+    "horror": ["night", "horror", "dark", "halloween", "haunted", "spooky", "ghost"],
+    "night": ["night", "moon", "dark", "evening", "halloween"],
+    "village": ["village", "rural", "panchayat", "morning", "house", "farm"],
+    "forest": ["forest", "jungle", "tree", "woods", "nature"],
+    "mountain": ["mountain", "hill", "peak", "valley"],
+    "sunset": ["sunset", "dusk", "evening", "golden"],
+    "market": ["market", "town", "bazaar", "street", "city"],
+    "house": ["house", "interior", "room", "kitchen", "cozy", "indoor"],
+    "river": ["river", "lake", "water", "seaside", "nature"],
+}
+
+
+def resolve_asset(
+    role: str,
+    scene_mood: str = "",
+    category: str = "characters",
+    manifest_path: Optional[Union[str, Path]] = None,
+    asset_root: Optional[Union[str, Path]] = None,
+    index: int = 0,
+) -> Optional[Dict[str, Any]]:
+    """Smart resolver over assets_manifest.json matching role, tags, gender/age, and scene mood.
+
+    Prioritizes Indian modular characters (Saral Toons) before CC0 fallbacks when role is Indian/cartoon.
+    """
+    manifest = load_master_manifest(manifest_path=manifest_path, asset_root=asset_root)
+    cat_key = category.lower()
+    if cat_key in ("character", "characters", "characters_modular", "male_characters", "female_characters"):
+        items = manifest.get("characters", [])
+    elif cat_key in ("animation", "animations", "animations_walk_run", "walk", "run"):
+        items = manifest.get("animations", [])
+    elif cat_key in ("background", "backgrounds", "backgrounds_2d", "bg"):
+        items = manifest.get("backgrounds", [])
+    else:
+        items = manifest.get(cat_key, [])
+
+    if not items:
+        return None
+
+    role_l = (role or "").lower().strip()
+    mood_l = (scene_mood or "").lower().strip()
+    tokens = set(t for t in (role_l + " " + mood_l).replace("_", " ").replace("-", " ").split() if t)
+    for key, extra in _ROLE_KEYWORDS.items():
+        if key in role_l:
+            tokens.update(extra)
+    for key, extra in _MOOD_KEYWORDS.items():
+        if key in role_l or key in mood_l:
+            tokens.update(extra)
+
+    def _score(item: Dict[str, Any]) -> Tuple[int, int, int]:
+        blob = " ".join([
+            str(item.get("id", "")),
+            str(item.get("name", "")),
+            str(item.get("gender", "")),
+            str(item.get("genre", "")),
+            " ".join(item.get("role_tags", [])),
+            " ".join(item.get("tags", [])),
+        ]).lower().replace("_", " ").replace("-", " ")
+        blob_words = set(blob.split())
+        exact = len(tokens & blob_words)
+        substr = sum(1 for tk in tokens if tk in blob)
+        indian_bonus = 2 if ("indian" in blob or "saral" in str(item.get("layout", ""))) and "horror" not in blob_words else 0
+        if "horror" in tokens or "witch" in tokens or "tantrik" in tokens:
+            indian_bonus = 2 if "saral" in str(item.get("layout", "")) else 0
+        # Prefer base characters before remixes when scores tie
+        base_bonus = 1 if not item.get("is_remix", False) else 0
+        return (exact * 3 + substr + indian_bonus, base_bonus, -int(item.get("sort_order", 0)))
+
+    ranked = sorted(items, key=_score, reverse=True)
+    if _score(ranked[0])[0] > 0:
+        return ranked[0]
+    return ranked[index % len(ranked)]
+

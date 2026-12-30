@@ -468,71 +468,23 @@ def generate_procedural_background(item: Dict[str, Any], seed_root: Path) -> Ima
             im = Image.fromarray(arr.astype(np.uint8), mode="RGB")
         return im
 
-    # Nature / Mountain / Forest / River procedural layered watercolor parallax landscapes
-    palettes = {
-        "mountain_dawn": ((110, 152, 206), (250, 210, 168), (82, 108, 138), (58, 92, 68), (44, 74, 48)),
-        "misty_green": ((156, 198, 202), (225, 238, 224), (92, 136, 114), (62, 112, 74), (42, 86, 52)),
-        "forest_sunbeam": ((132, 186, 164), (242, 232, 186), (72, 116, 82), (48, 92, 54), (32, 66, 38)),
-        "river_day": ((104, 178, 232), (218, 240, 250), (96, 136, 102), (68, 122, 64), (48, 96, 48)),
-        "golden_harvest": ((112, 176, 228), (248, 228, 168), (138, 148, 84), (192, 168, 52), (164, 136, 38)),
-        "sunrise_pastel": ((124, 142, 202), (255, 198, 148), (118, 112, 136), (76, 116, 72), (56, 94, 52)),
-        "sunset_glow": ((78, 62, 132), (248, 146, 86), (104, 68, 96), (68, 62, 72), (44, 44, 52)),
-        "starry_night": ((16, 24, 58), (48, 72, 122), (34, 48, 84), (24, 44, 54), (16, 32, 40)),
-        "monsoon_slate": ((76, 92, 118), (156, 174, 186), (64, 96, 86), (48, 112, 64), (36, 88, 48)),
-    }
-    sky_t, sky_b, hill_far, hill_mid, fg_col = palettes.get(theme, palettes["river_day"])
-    im = _paint_sky_gradient(W, H, sky_t, sky_b)
-    draw = ImageDraw.Draw(im, "RGBA")
-    rng = np.random.default_rng(abs(hash(item["id"])) % (2 ** 31))
-
-    # Sun or Moon
-    sun_x = int(rng.integers(320, 1600))
-    sun_y = int(rng.integers(140, 340))
-    sun_col = (242, 246, 255, 220) if theme == "starry_night" else (255, 238, 175, 210)
-    draw.ellipse((sun_x - 75, sun_y - 75, sun_x + 75, sun_y + 75), fill=sun_col)
-
-    if theme == "starry_night":
-        for _ in range(110):
-            sx, sy = int(rng.integers(20, W - 20)), int(rng.integers(20, int(H * 0.52)))
-            draw.ellipse((sx - 2, sy - 2, sx + 2, sy + 2), fill=(255, 255, 240, 200))
-
-    # Far ridge / mountain silhouettes
-    pts_far = [(0, H)]
-    for x in range(0, W + 80, 80):
-        peak = int(H * 0.48 - abs(math.sin(x * 0.0032 + rng.random() * 0.4)) * 180)
-        pts_far.append((x, peak))
-    pts_far.append((W, H))
-    draw.polygon(pts_far, fill=hill_far + (255,))
-
-    # Mid rolling hills
-    pts_mid = [(0, H)]
-    for x in range(0, W + 80, 80):
-        y_m = int(H * 0.64 + math.sin(x * 0.0045 + 1.2) * 55)
-        pts_mid.append((x, y_m))
-    pts_mid.append((W, H))
-    draw.polygon(pts_mid, fill=hill_mid + (255,))
-
-    # Optional river/lake ribbon
-    tags = set(item.get("tags", []))
-    if tags & {"river", "lake", "pond", "waterfall", "coast", "water"}:
-        draw.polygon([(0, int(H * 0.72)), (W, int(H * 0.70)), (W, int(H * 0.90)), (0, int(H * 0.94))], fill=(92, 162, 202, 225))
-        for _ in range(18):
-            rx = int(rng.integers(100, W - 200))
-            ry = int(rng.integers(int(H * 0.73), int(H * 0.88)))
-            draw.line((rx, ry, rx + int(rng.integers(45, 120)), ry), fill=(225, 245, 255, 145), width=4)
-
-    # Foreground meadow & layered trees
-    draw.polygon([(0, int(H * 0.83)), (W, int(H * 0.81)), (W, H), (0, H)], fill=fg_col + (255,))
-    for tx in range(90, W, int(rng.integers(210, 320))):
-        th = int(rng.integers(180, 320))
-        ty = int(H * 0.84)
-        draw.rectangle((tx - 12, ty - th // 2, tx + 12, ty + 18), fill=(86, 56, 36, 255))
-        draw.ellipse((tx - 85, ty - th, tx + 85, ty - th // 3), fill=(fg_col[0], min(255, fg_col[1] + 24), fg_col[2], 245))
-
-    # Subtle watercolor paper texture
-    tex = rng.normal(0.0, 4.5, (H, W, 1)).astype(np.float32)
-    arr = np.clip(np.array(im, dtype=np.float32) + tex, 0, 255).astype(np.uint8)
-    return Image.fromarray(arr, mode="RGB").filter(ImageFilter.SMOOTH_MORE)
+    # Reuse real downloaded CC0 OpenGameArt painted backgrounds or starter painted plates (never PIL triangles)
+    bg_candidates = sorted((seed_root / "backgrounds_2d").glob("*.png")) if (seed_root / "backgrounds_2d").exists() else []
+    if not bg_candidates:
+        bg_candidates = sorted((seed_root / "backgrounds").glob("*.png"))
+    if bg_candidates:
+        chosen = bg_candidates[abs(hash(item["id"])) % len(bg_candidates)]
+        im = Image.open(chosen).convert("RGB").resize((W, H), Image.Resampling.LANCZOS)
+        if sum(ord(c) for c in item["id"]) % 2 == 1:
+            im = im.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        if theme in ("starry_night", "moonlit_night"):
+            arr = np.array(im, dtype=np.float32)
+            arr[..., 0] *= 0.45
+            arr[..., 1] *= 0.56
+            arr[..., 2] = np.clip(arr[..., 2] * 0.96 + 24.0, 0, 255)
+            im = Image.fromarray(arr.astype(np.uint8), mode="RGB")
+        return im
+    return _paint_sky_gradient(W, H, (124, 178, 224), (218, 238, 248))
 
 
 def generate_procedural_prop(item: Dict[str, Any], seed_root: Path) -> Image.Image:

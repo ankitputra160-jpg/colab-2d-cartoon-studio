@@ -16,12 +16,19 @@ from asset_manifest import (
     AssetLibrary,
     crop_atlas_frame,
     load_sprite_atlas,
+    resolve_asset,
     resolve_asset_file,
     resolve_asset_root,
 )
 from outfit_swap import swap_outfit_palette
 from lipsync_rhubarb import viseme_at
-from puppet_rig_engine import PuppetRigRenderer, select_puppet_preset
+from puppet_rig_engine import (
+    PuppetRigRenderer,
+    SpriteSheetAnimator,
+    apply_ambient_lighting,
+    draw_ground_contact_shadow,
+    select_puppet_preset,
+)
 
 CROSS_DISSOLVE_SEC = 0.35
 
@@ -433,6 +440,7 @@ def _render_scene_frame(
     rms_p90: float,
     visemes: Dict[str, Any],
     caption_font: Optional[ImageFont.FreeTypeFont],
+    sprite_strips: Optional[Dict[str, SpriteSheetAnimator]] = None,
 ) -> Image.Image:
     sid = scene_cfg["id"]
     s_prog = (t_sec - s_start) / max(0.01, (s_end - s_start))
@@ -476,6 +484,30 @@ def _render_scene_frame(
         squash_x = 1.0 / math.sqrt(stretch_y)
         tilt = math.sin(t_sec * 4.5 + a_idx) * (2.2 * talk_energy + 0.35)
 
+        scene_mood = str(scene_cfg.get("mood") or scene_cfg.get("background", ""))
+        stage_w_s, stage_h_s = stage.size
+
+        # Walk/Run Sprite-Strip mode (e.g., SpriteAI / Kenney / RGS horizontal strip)
+        strip_key = actor.get("sprite_strip") or aid
+        if sprite_strips and (actor.get("use_sprite_strip") or (actor.get("pose") in ("walk", "run") and strip_key in sprite_strips)) and strip_key in sprite_strips:
+            target_px_h = max(60, int(stage_h_s * actor["scale"] * scale_mul))
+            anim_im, anim_piv = sprite_strips[strip_key].sample_frame(
+                t_sec, target_h=target_px_h, facing=actor.get("facing", "right")
+            )
+            anim_im, opacity = apply_vanish_fx(anim_im, t_sec, actor.get("vanish"))
+            if anim_im is None or opacity <= 0.01:
+                continue
+            anim_im = apply_ambient_lighting(anim_im, scene_mood)
+            ax_frac = float(actor.get("x", 0.5))
+            if actor.get("walk_speed_x"):
+                ax_frac = (ax_frac + float(actor["walk_speed_x"]) * (t_sec - s_start)) % 1.15 - 0.05
+            foot_x = int(stage_w_s * ax_frac)
+            foot_y = int(stage_h_s * (actor["y"] + y_shift))
+            if not actor.get("sitting", False):
+                draw_ground_contact_shadow(stage, foot_x, foot_y - 4, anim_im.width, alpha_max=85)
+            stage.alpha_composite(anim_im, dest=(int(foot_x - anim_im.width * anim_piv[0]), int(foot_y - anim_im.height * anim_piv[1])))
+            continue
+
         if aid in rigs:
             preset, eye_state = select_puppet_preset(is_talking, norm_amp, t_sec, s_prog, actor, shot=active_shot)
             spk_key = speaking_id if speaking_id == aid else aid
@@ -491,7 +523,7 @@ def _render_scene_frame(
                 mv = "E" if active_shot.get("reaction_emotion") in ("shock", "shocked") else "X"
             else:
                 mv = "X"
-            target_px_h = max(60, int(H * actor["scale"] * scale_mul))
+            target_px_h = max(60, int(stage_h_s * actor["scale"] * scale_mul))
             actor_im, pivot = rigs[aid].render_character(
                 target_px_h,
                 preset,
@@ -504,8 +536,13 @@ def _render_scene_frame(
             actor_im, opacity = apply_vanish_fx(actor_im, t_sec, actor.get("vanish"))
             if actor_im is None or opacity <= 0.01:
                 continue
-            px = int(W * actor["x"] - actor_im.width * pivot[0])
-            py = int(H * (actor["y"] + y_shift) - actor_im.height * pivot[1])
+            actor_im = apply_ambient_lighting(actor_im, scene_mood)
+            foot_x = int(stage_w_s * actor["x"])
+            foot_y = int(stage_h_s * (actor["y"] + y_shift))
+            if not actor.get("sitting", False):
+                draw_ground_contact_shadow(stage, foot_x, foot_y - 6, actor_im.width, alpha_max=90)
+            px = int(foot_x - actor_im.width * pivot[0])
+            py = int(foot_y - actor_im.height * pivot[1])
             stage.alpha_composite(actor_im, dest=(px, py))
             continue
 
@@ -524,6 +561,15 @@ def _render_scene_frame(
         if actor_im is None or opacity <= 0.01:
             continue
 
+        actor_im = apply_ambient_lighting(actor_im, scene_mood)
+        if not actor.get("sitting", False):
+            draw_ground_contact_shadow(
+                stage,
+                int(stage.width * actor["x"]),
+                int(stage.height * (actor["y"] + y_shift)) - 4,
+                max(80, int(stage.height * actor["scale"] * scale_mul * 0.45)),
+                alpha_max=82,
+            )
         composite_actor(
             stage,
             actor_im,
@@ -699,8 +745,19 @@ def render_video(
     rigs: Dict[str, PuppetRigRenderer] = {}
     pose_crop_cache: Dict[Tuple[str, str], Tuple[Image.Image, Tuple[float, float]]] = {}
 
+    sprite_strips: Dict[str, SpriteSheetAnimator] = {}
     for cid, c in cfg.get("characters", {}).items():
         palette = c.get("outfit_shift", episode_palette)
+        if c.get("sprite_strip"):
+            sp = resolve_asset_file(c["sprite_strip"], asset_root=asset_root)
+            if sp.exists():
+                sprite_strips[cid] = SpriteSheetAnimator(sp)
+        sheet_ref = c.get("sheet")
+        if sheet_ref:
+            sp = resolve_asset_file(sheet_ref, asset_root=asset_root)
+            if sp.exists():
+                rigs[cid] = PuppetRigRenderer(sp, c.get("layout", "saral_standard_v1"), palette_shift=palette)
+                continue
         rig_ref = c.get("rig_json") or (f"assets/rigs/{c['rig_id']}.json" if c.get("rig_id") else None)
         if rig_ref:
             rig_p = resolve_asset_file(rig_ref, asset_root=asset_root)
@@ -709,6 +766,16 @@ def render_video(
                 sheet_p = rig_p.parent / r_meta["sheet"]
                 rigs[cid] = PuppetRigRenderer(sheet_p, r_meta, palette_shift=palette)
                 continue
+            # Auto-resolve from master assets_manifest.json if legacy rig was replaced
+            try:
+                resolved = resolve_asset(c.get("role", cid), "", "characters", asset_root=asset_root)
+                if resolved:
+                    rp = resolve_asset_file(resolved["path"], asset_root=asset_root)
+                    if rp.exists():
+                        rigs[cid] = PuppetRigRenderer(rp, resolved.get("layout", "saral_standard_v1"), palette_shift=palette)
+                        continue
+            except Exception:
+                pass
         atlas_ref = c.get("atlas_json") or c.get("atlas")
         if not atlas_ref and c.get("atlas_id") and lib is not None:
             aitem = lib.get(c["atlas_id"])
@@ -731,6 +798,14 @@ def render_video(
         if palette:
             im = swap_outfit_palette(im, palette)
         chars[cid] = im
+
+    for s in cfg["scenes"]:
+        for act in s.get("actors", []):
+            st_ref = act.get("sprite_strip")
+            if st_ref and st_ref not in sprite_strips:
+                sp = resolve_asset_file(st_ref, asset_root=asset_root)
+                if sp.exists():
+                    sprite_strips[st_ref] = SpriteSheetAnimator(sp)
 
     props_cache: Dict[str, Image.Image] = {}
     for s in cfg["scenes"]:
@@ -782,6 +857,7 @@ def render_video(
                 scene_map[sid], lines, scene_shots[sid], t_sec, s_start, s_end, f_idx, W, H, is_shorts,
                 bgs, parallax_cache, overlays_cache, chars, atlases, rigs, pose_crop_cache, props_cache,
                 rms, rms_p90, visemes, caption_font,
+                sprite_strips=sprite_strips,
             )
 
             dt_in = t_sec - s_start
@@ -791,6 +867,7 @@ def render_video(
                     scene_map[prev_sid], p_lines, scene_shots[prev_sid], t_sec, p_start, p_end, f_idx, W, H, is_shorts,
                     bgs, parallax_cache, overlays_cache, chars, atlases, rigs, pose_crop_cache, props_cache,
                     rms, rms_p90, visemes, caption_font,
+                    sprite_strips=sprite_strips,
                 )
                 blend_alpha = ease_in_out_cubic(dt_in / CROSS_DISSOLVE_SEC)
                 curr_frame = Image.blend(prev_frame, curr_frame, blend_alpha)

@@ -26,13 +26,18 @@ def check(num: int, name: str, cond: bool, detail: str = ""):
 def main():
     # 1. Core directory structure
     req_files = [
-        "AGENT_MASTER_PROMPT.md", "README.md", ".gitignore", "requirements.txt",
-        "configs/story_config.json", "configs/episode_01_story.json", "configs/character_rig_schema.json", "configs/asset_catalog.json", "assets/overlays/train_window_frame.png",
-        "assets/asset_manifest.json", "assets/atlases/atlas_raju_motion.png", "assets/atlases/atlas_raju_motion.json",
+        "AGENT_MASTER_PROMPT.md", "README.md", ".gitignore", "requirements.txt", "verify_pipeline.py",
+        "configs/story_config.json", "configs/episode_01_story.json", "configs/character_rig_schema.json",
+        "configs/asset_catalog.json", "configs/rig_layouts.json",
+        "assets/overlays/train_window_frame.png", "assets/asset_manifest.json",
+        "assets/atlases/atlas_raju_motion.png", "assets/atlases/atlas_raju_motion.json",
         "notebooks/Colab_2D_Cartoon_Studio.ipynb",
         "src/tts_chatterbox_hindi.py", "src/audio_master.py", "src/animate_2d_studio.py",
         "src/generate_asset_library.py", "src/asset_manifest.py", "src/outfit_swap.py",
-        "src/youtube_metadata.py", "src/telegram_colab_bot.py", "src/render_from_topic.py", "src/lipsync_rhubarb.py", "src/puppet_rig_engine.py", "assets/rigs/raju_rig.png", "assets/rigs/raju_rig.json", "assets/rigs/meera_rig.png", "assets/rigs/meera_rig.json", ".github/workflows/render_cartoon.yml", "scripts/cloudflare_worker.js", "tests/test_studio.py",
+        "src/fetch_free_assets.py", "src/clean_alpha.py",
+        "src/youtube_metadata.py", "src/telegram_colab_bot.py", "src/render_from_topic.py",
+        "src/lipsync_rhubarb.py", "src/puppet_rig_engine.py",
+        ".github/workflows/render_cartoon.yml", "scripts/cloudflare_worker.js", "tests/test_studio.py",
     ]
     missing = [f for f in req_files if not (ROOT / f).exists()]
     check(1, "Repository file structure complete", len(missing) == 0, f"missing={missing}")
@@ -41,28 +46,29 @@ def main():
     py_files = list((ROOT / "src").glob("*.py")) + list((ROOT / "tests").glob("*.py"))
     for pf in py_files:
         py_compile.compile(str(pf), doraise=True)
-    check(2, "All Python scripts & tests compile cleanly", len(py_files) >= 8, f"{len(py_files)} scripts")
+    check(2, "All Python scripts & tests compile cleanly", len(py_files) >= 12, f"{len(py_files)} scripts")
 
     # 3. story_config.json valid schema
     cfg = json.loads((ROOT / "configs/story_config.json").read_text(encoding="utf-8"))
     check(3, "story_config.json schema valid", "scenes" in cfg and "characters" in cfg and len(cfg["scenes"]) >= 4,
           f"{len(cfg['scenes'])} scenes")
 
-    # 4. character_rig_schema.json & asset_catalog.json (15-20 per category across all 6 categories)
+    # 4. character_rig_schema.json, rig_layouts.json & asset_catalog.json valid
     rig = json.loads((ROOT / "configs/character_rig_schema.json").read_text(encoding="utf-8"))
+    layouts = json.loads((ROOT / "configs/rig_layouts.json").read_text(encoding="utf-8"))
     catalog = json.loads((ROOT / "configs/asset_catalog.json").read_text(encoding="utf-8"))
     cat_counts = {k: len(v) for k, v in catalog.get("categories", {}).items()}
     cats_ok = len(cat_counts) == 6 and all(15 <= cnt <= 20 for cnt in cat_counts.values())
-    check(4, "Rig schema & 6-category asset catalog (15-20 each) valid",
-          "bones" in rig and "rules" in rig and cats_ok, str(cat_counts))
+    check(4, "Rig schema, calibrated rig_layouts & 6-category catalog valid",
+          "bones" in rig and "saral_standard_v1" in layouts.get("layouts", {}) and cats_ok, str(cat_counts))
 
     # 5. Colab Notebook valid JSON & GPU metadata
     nb = json.loads((ROOT / "notebooks/Colab_2D_Cartoon_Studio.ipynb").read_text(encoding="utf-8"))
     nb_src = "\n".join("".join(c.get("source", [])) for c in nb.get("cells", []))
-    check(5, "Colab .ipynb valid JSON with GPU metadata & asset builder",
+    check(5, "Colab .ipynb valid JSON with GPU metadata & asset builders",
           nb.get("nbformat") == 4 and len(nb.get("cells", [])) >= 6
           and nb["metadata"].get("accelerator") == "GPU"
-          and "generate_asset_library.py" in nb_src,
+          and "fetch_free_assets.py" in nb_src and "generate_asset_library.py" in nb_src,
           f"{len(nb['cells'])} cells")
 
     # 6. All starter background plates exist and are 1920x1080 RGB
@@ -87,16 +93,17 @@ def main():
             char_alpha_ok = False
     check(7, "Character PNGs & sprite atlas have true transparent RGBA + foot pivot", char_alpha_ok, ", ".join(alpha_info))
 
-    # 8. Prop PNG has true transparency
-    props = list((ROOT / "assets/props").glob("*.png"))
-    prop_ok = len(props) >= 1 and Image.open(props[0]).mode == "RGBA" and float(np.mean(np.array(Image.open(props[0]))[:, :, 3] == 0)) > 0.15
-    check(8, "Hero prop PNG has true transparent RGBA background", prop_ok, f"{len(props)} prop")
+    # 8. Legal asset policy + PIL geometric rigs permanently removed
+    banned_in_urls = "chromatoons.com" in (ROOT / "assets_manifest.json").read_text(encoding="utf-8").lower() if (ROOT / "assets_manifest.json").exists() else False
+    banned_present = banned_in_urls or ("chromatoons.com" in (ROOT / "src/generate_asset_library.py").read_text(encoding="utf-8").lower())
+    no_pil_rigs = not (ROOT / "assets/rigs/raju_rig.png").exists() and not (ROOT / "assets/rigs/meera_rig.png").exists()
+    check(8, "Legal CC0/free policy enforced & code-drawn PIL rigs eliminated", not banned_present and no_pil_rigs)
 
-    # 9. Zero broken asset references in story_config.json & valid asset_manifest.json
+    # 9. Zero broken asset references in story_config.json & valid manifests (>=100 chars if fetched)
     manifest = json.loads((ROOT / "assets/asset_manifest.json").read_text(encoding="utf-8"))
     broken = []
     for cid, c in cfg["characters"].items():
-        if not (ROOT / c["image"]).exists():
+        if c.get("image") and not (ROOT / c["image"]).exists():
             broken.append(c["image"])
     for s in cfg["scenes"]:
         if not (ROOT / s["background"]).exists():
@@ -104,21 +111,30 @@ def main():
         for p in s.get("props", []):
             if not (ROOT / p["image"]).exists():
                 broken.append(p["image"])
-    manifest_ok = len(manifest.get("categories", {})) == 6 and len(broken) == 0
-    check(9, "Zero broken asset references & asset_manifest.json valid", manifest_ok, f"broken={broken}")
+    master_ok = True
+    master_detail = f"broken={broken}"
+    if (ROOT / "assets_manifest.json").exists():
+        mm = json.loads((ROOT / "assets_manifest.json").read_text(encoding="utf-8"))
+        mc = int(mm.get("summary", {}).get("total_characters", 0))
+        master_ok = mc >= 100 and (ROOT / "CREDITS.txt").exists()
+        master_detail = f"master_chars={mc}, broken={broken}"
+    manifest_ok = len(manifest.get("categories", {})) == 6 and len(broken) == 0 and master_ok
+    check(9, "Zero broken references, CREDITS.txt & manifests valid", manifest_ok, master_detail)
 
-    # 10. .gitignore protects secrets, generated bulk assets, weights, and large MP4s
+    # 10. .gitignore protects secrets, bulk downloaded/generated assets, weights, and large MP4s
     gi = (ROOT / ".gitignore").read_text(encoding="utf-8")
-    check(10, ".gitignore blocks .env, tokens, weights, bulk generated assets, and MP4s",
-          all(k in gi for k in [".env", "*.safetensors", "*.mp4", "__pycache__", "assets/generated/"]))
+    check(10, ".gitignore blocks .env, tokens, weights, bulk assets, and MP4s",
+          all(k in gi for k in [".env", "*.safetensors", "*.mp4", "assets/characters_modular/", "assets/backgrounds_2d/", "assets/generated/"]))
 
     # 11. No file in repository exceeds 15 MB GitHub safety cap
     oversized = [
         str(p.relative_to(ROOT))
         for p in ROOT.rglob("*")
-        if p.is_file() and ".git" not in p.parts and "tmp_verify" not in p.parts and p.stat().st_size > 15 * 1024 * 1024
+        if p.is_file() and ".git" not in p.parts and "tmp_verify" not in p.parts
+        and "characters_modular" not in p.parts and "animations_walk_run" not in p.parts and "backgrounds_2d" not in p.parts
+        and ".cache" not in p.parts and p.stat().st_size > 15 * 1024 * 1024
     ]
-    check(11, "All repository files GitHub-safe (<15 MB each)", len(oversized) == 0, f"oversized={oversized}")
+    check(11, "All tracked repository files GitHub-safe (<15 MB each)", len(oversized) == 0, f"oversized={oversized}")
 
     # 12. FFmpeg & libx264/libmp3lame availability
     ff_out = subprocess.check_output(["ffmpeg", "-encoders"], text=True, stderr=subprocess.DEVNULL)

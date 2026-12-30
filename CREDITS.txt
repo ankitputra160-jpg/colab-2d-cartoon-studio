@@ -1,0 +1,37 @@
+COLAB 2D CARTOON STUDIO - LEGAL ASSET CREDITS & LICENSES
+========================================================
+Strictly ZERO assets from chromatoons.com or Pro/paid packs.
+
+## 1. Saral Toons - FREE Tier Only (Commercial YouTube Video Use Allowed; No PNG File Resale)
+- saral_sam_pant: Sam (Young Man in Pants) -> https://saraltoons.com/characters/man/sam-in-pant/
+- saral_sam_shorts: Sam (Casual Shorts) -> https://saraltoons.com/author/jayantpaliwalgmail-com/
+- saral_ratan_shorts: Ratan (Village Boy in Shorts) -> https://saraltoons.com/author/jayantpaliwalgmail-com/
+- saral_riya: Riya (Indian Girl / Young Woman) -> https://saraltoons.com/author/jayantpaliwalgmail-com/
+- saral_rekha: Rekha (Indian Woman in Saree) -> https://saraltoons.com/author/jayantpaliwalgmail-com/
+- saral_soldier: Veer (Indian Soldier / Guard) -> https://saraltoons.com/author/jayantpaliwalgmail-com/
+- saral_princess: Rajkumari (Indian Princess / Festive) -> https://saraltoons.com/author/jayantpaliwalgmail-com/
+- saral_indian_queen: Maharani (Indian Queen / Noblewoman) -> https://saraltoons.com/author/jayantpaliwalgmail-com/
+- saral_witch_hat: Chudail (Horror Witch with Hat) -> https://saraltoons.com/author/jayantpaliwalgmail-com/
+- saral_witch_no_hat: Pretani (Horror Witch) -> https://saraltoons.com/author/jayantpaliwalgmail-com/
+- saral_indian_tantrik: Tantrik Baba (Mystic Sage / Elder) -> https://saraltoons.com/author/jayantpaliwalgmail-com/
+
+## 2. Kenney.nl (100% CC0 Public Domain)
+- Toon Characters 1: https://kenney.nl/assets/toon-characters-1
+- Modular Characters: https://kenney.nl/assets/modular-characters
+
+## 3. RGS_Dev Modular Animated Vector Characters (100% CC0 Public Domain)
+- Pack: https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d
+
+## 4. SpriteAI.io (100% CC0 1.0 Public Domain)
+- Hub: https://spriteai.io/free-sprite-sheets
+
+## 5. OpenGameArt CC0 2D Painted Backgrounds
+- bg_oga_castle_hill: https://opengameart.org/sites/default/files/Background2Final_0.png
+- bg_oga_sunset: https://opengameart.org/sites/default/files/sunset_1.png
+- bg_oga_oil_landscape: https://opengameart.org/sites/default/files/Backdrop_OIl_Sim.png
+- bg_oga_cartoon_00: https://opengameart.org/sites/default/files/background_1_00.png
+- bg_oga_cartoon_01: https://opengameart.org/sites/default/files/background_1_01.png
+- bg_oga_seamless_hd: https://opengameart.org/sites/default/files/landscape_4.png
+- bg_oga_desert_far: https://opengameart.org/sites/default/files/rocky-far-mountains_0.png
+- oga_halloween: https://opengameart.org/sites/default/files/HalloweenBackgrounds.zip
+- oga_40_painted: https://opengameart.org/sites/default/files/40-game-backgrounds-1-painted-style.zip

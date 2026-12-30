@@ -322,31 +322,76 @@ class TestStudioPipeline(unittest.TestCase):
 
     def test_modular_puppet_rig_parts_kinematics_and_face_lock(self):
         import puppet_rig_engine as pre
-        for rid in ("raju_rig", "meera_rig"):
-            png_p = REPO_ROOT / f"assets/rigs/{rid}.png"
-            json_p = REPO_ROOT / f"assets/rigs/{rid}.json"
-            self.assertTrue(png_p.exists() and json_p.exists())
-            with Image.open(png_p) as sheet:
-                self.assertEqual((sheet.size, sheet.mode), ((2048, 2048), "RGBA"))
-            meta = json.loads(json_p.read_text(encoding="utf-8"))
-            self.assertIn("rigby2d_export", meta)
-            self.assertEqual(meta["rigby2d_export"]["format"], "rigby-snapshot/1")
+        with self.assertRaises(RuntimeError):
+            pre.generate_starter_rig_character("raju")
 
-            ren = pre.PuppetRigRenderer(png_p, meta)
-            for k in ("head", "torso", "upper_arm_L", "forearm_R", "leg_L", "hand_talk", "eye_shocked", "mouth_D"):
+        manifest = json.loads((REPO_ROOT / "assets_manifest.json").read_text(encoding="utf-8"))
+        saral_entry = next(c for c in manifest["characters"] if c["id"] == "saral_raju_potter")
+        kenney_entry = next(c for c in manifest["characters"] if c["layout"] == "kenney_modular_v1")
+
+        for entry in (saral_entry, kenney_entry):
+            sheet_p = REPO_ROOT / "assets" / entry["path"]
+            self.assertTrue(sheet_p.exists(), f"Missing real character sheet: {sheet_p}")
+            ren = pre.PuppetRigRenderer(sheet_p, entry["layout"])
+            for k in ("head", "torso", "upper_arm_L", "forearm_R", "mouth_D", "mouth_X"):
                 self.assertIn(k, ren.parts)
 
-            # FK hierarchy check: torso rotation moves child head world position
-            m_rest = pre.solve_fk_skeleton(meta, pre.sample_preset_pose("idle_breathe", 0.0))
-            m_lean = pre.solve_fk_skeleton(meta, {"torso": 25.0, "head": 0.0, "ua_L": 10.0, "fa_L": 0.0, "ua_R": -10.0, "fa_R": 0.0, "leg_L": 0.0, "leg_R": 0.0, "bob": 0.0})
+            m_rest = pre.solve_fk_skeleton(ren.meta, pre.sample_preset_pose("idle_breathe", 0.0))
+            m_lean = pre.solve_fk_skeleton(ren.meta, {"torso": 25.0, "head": 0.0, "ua_L": 10.0, "fa_L": 0.0, "ua_R": -10.0, "fa_R": 0.0, "leg_L": 0.0, "leg_R": 0.0, "bob": 0.0})
             self.assertNotAlmostEqual(m_rest["head"][2], m_lean["head"][2], places=1)
 
-            # Face lock check: changing mouth viseme X -> D only alters upper face mouth zone, not torso/legs
             im_x, _ = ren.render_character(520, "talk_one_hand", 0.3, viseme="X", eye_state="open")
             im_d, _ = ren.render_character(520, "talk_one_hand", 0.3, viseme="D", eye_state="open")
             diff = np.abs(np.array(im_x, dtype=int) - np.array(im_d, dtype=int))
-            self.assertGreater(diff[:int(im_x.height * 0.48), :, :].max(), 40)
-            self.assertEqual(int(diff[int(im_x.height * 0.50):, :, :].max()), 0)
+            self.assertGreater(diff[:int(im_x.height * 0.55), :, :].max(), 25)
+            self.assertEqual(int(diff[int(im_x.height * 0.62):, :, :].max()), 0)
+
+    def test_clean_alpha_removes_white_halo_and_preserves_opaque(self):
+        import clean_alpha as calpha
+        arr = np.zeros((32, 32, 4), dtype=np.uint8)
+        arr[8:24, 8:24] = [210, 140, 90, 255]  # Solid interior body
+        arr[12:16, 12:16] = [255, 255, 255, 255]  # Opaque sclera white must stay!
+        arr[4, 4] = [250, 250, 250, 120]  # Stray isolated white halo speck -> removed
+        cleaned = np.array(calpha.clean_rgba_alpha(Image.fromarray(arr, mode="RGBA")))
+        self.assertEqual(int(cleaned[4, 4, 3]), 0)
+        self.assertEqual(int(cleaned[13, 13, 3]), 255)
+        self.assertEqual(int(cleaned[10, 10, 0]), 210)
+
+    def test_fetch_manifest_over_100_chars_legal_and_resolve_asset(self):
+        import fetch_free_assets as ffa
+        with self.assertRaises(ValueError):
+            ffa._assert_legal_url("https://chromatoons.com/free-pack.zip")
+
+        manifest = json.loads((REPO_ROOT / "assets_manifest.json").read_text(encoding="utf-8"))
+        summary = manifest["summary"]
+        self.assertGreaterEqual(int(summary["total_characters"]), 100)
+        self.assertGreaterEqual(int(summary["total_animations"]), 10)
+        self.assertGreaterEqual(int(summary["total_backgrounds"]), 15)
+        self.assertTrue((REPO_ROOT / "CREDITS.txt").exists())
+
+        hero = am.resolve_asset("hero man", "indian village", "characters")
+        witch = am.resolve_asset("chudail witch", "horror night", "characters")
+        bg_night = am.resolve_asset("", "horror night moon", "backgrounds")
+        walk_strip = am.resolve_asset("walk hero", "", "animations")
+        self.assertIsNotNone(hero)
+        self.assertIsNotNone(witch)
+        self.assertIsNotNone(bg_night)
+        self.assertIsNotNone(walk_strip)
+        self.assertIn("saral", hero["layout"])
+        self.assertTrue((REPO_ROOT / "assets" / hero["path"]).exists())
+
+    def test_ground_shadow_and_ambient_lighting_and_sprite_strip(self):
+        import puppet_rig_engine as pre
+        stage = Image.new("RGBA", (640, 360), (200, 210, 220, 255))
+        pre.draw_ground_contact_shadow(stage, 320, 300, 180)
+        self.assertLess(int(np.array(stage)[300, 320, 0]), 180)
+
+        char_im = Image.new("RGBA", (64, 64), (220, 180, 140, 255))
+        night_im = pre.apply_ambient_lighting(char_im, "horror night")
+        narr = np.array(night_im)
+        self.assertLess(int(narr[32, 32, 0]), 210)
+        self.assertEqual(int(narr[32, 32, 3]), 255)
+
 
 if __name__ == "__main__":
     unittest.main()

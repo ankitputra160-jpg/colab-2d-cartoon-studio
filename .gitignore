@@ -15,8 +15,15 @@
 models/
 checkpoints/
 
-# Bulk Generated Assets (Stored persistently in Google Drive inside Colab)
+# Bulk Downloaded & Remixed Assets (Stored in Google Drive / fetched automatically via src/fetch_free_assets.py)
 assets/generated/
+assets/characters_modular/
+assets/animations_walk_run/
+assets/backgrounds_2d/
+assets/.cache/
+assets/assets_manifest.json
+assets/CREDITS.txt
+*.zip
 
 # Rendered Videos & Large Audio Outputs
 output/

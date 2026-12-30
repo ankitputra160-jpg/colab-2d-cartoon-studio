@@ -1,0 +1,2930 @@
+{
+  "schema_version": "2.0",
+  "asset_root": "/data/user/0/ai.antigem/files/home/.gemini/antigravity-cli/brain/4c31ac01-8626-4475-8c14-26ffd7a31142/colab-2d-cartoon-studio/assets",
+  "summary": {
+    "total_characters": 106,
+    "total_animations": 20,
+    "total_backgrounds": 28,
+    "characters_by_source": {
+      "Saral Toons (FREE Tier)": 11,
+      "Saral Toons (FREE Remix)": 39,
+      "Kenney.nl Toon Characters 1": 6,
+      "Kenney.nl Toon Characters 1 (Variant)": 4,
+      "Kenney.nl Modular Characters": 30,
+      "RGS_Dev CC0 Vector Pack": 16
+    }
+  },
+  "characters": [
+    {
+      "id": "saral_sam_pant",
+      "name": "Sam (Young Man in Pants)",
+      "gender": "male",
+      "age": "young_adult",
+      "genre": "indian_village_modern",
+      "role_tags": [
+        "hero",
+        "young_man",
+        "villager",
+        "traveler",
+        "man",
+        "sam",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_sam_pant.png",
+      "source": "Saral Toons (FREE Tier)",
+      "source_url": "https://saraltoons.com/characters/man/sam-in-pant/",
+      "license": "Free for commercial YouTube & client videos (no PNG redistribution)",
+      "is_remix": false,
+      "sort_order": 0
+    },
+    {
+      "id": "saral_sam_shorts",
+      "name": "Sam (Casual Shorts)",
+      "gender": "male",
+      "age": "teen",
+      "genre": "indian_casual",
+      "role_tags": [
+        "boy",
+        "teen",
+        "hero",
+        "brother",
+        "friend",
+        "man",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_sam_shorts.png",
+      "source": "Saral Toons (FREE Tier)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (no PNG redistribution)",
+      "is_remix": false,
+      "sort_order": 1
+    },
+    {
+      "id": "saral_ratan_shorts",
+      "name": "Ratan (Village Boy in Shorts)",
+      "gender": "male",
+      "age": "child",
+      "genre": "indian_village",
+      "role_tags": [
+        "boy",
+        "kid",
+        "student",
+        "son",
+        "villager",
+        "ratan",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_ratan_shorts.png",
+      "source": "Saral Toons (FREE Tier)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (no PNG redistribution)",
+      "is_remix": false,
+      "sort_order": 2
+    },
+    {
+      "id": "saral_riya",
+      "name": "Riya (Indian Girl / Young Woman)",
+      "gender": "female",
+      "age": "young_adult",
+      "genre": "indian_village_modern",
+      "role_tags": [
+        "heroine",
+        "girl",
+        "woman",
+        "sister",
+        "student",
+        "riya",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_riya.png",
+      "source": "Saral Toons (FREE Tier)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (no PNG redistribution)",
+      "is_remix": false,
+      "sort_order": 3
+    },
+    {
+      "id": "saral_rekha",
+      "name": "Rekha (Indian Woman in Saree)",
+      "gender": "female",
+      "age": "adult",
+      "genre": "indian_village_traditional",
+      "role_tags": [
+        "woman",
+        "mother",
+        "saree",
+        "wife",
+        "villager",
+        "rekha",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_rekha.png",
+      "source": "Saral Toons (FREE Tier)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (no PNG redistribution)",
+      "is_remix": false,
+      "sort_order": 4
+    },
+    {
+      "id": "saral_soldier",
+      "name": "Veer (Indian Soldier / Guard)",
+      "gender": "male",
+      "age": "adult",
+      "genre": "indian_action_authority",
+      "role_tags": [
+        "soldier",
+        "police",
+        "guard",
+        "officer",
+        "man",
+        "hero",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_soldier.png",
+      "source": "Saral Toons (FREE Tier)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (no PNG redistribution)",
+      "is_remix": false,
+      "sort_order": 5
+    },
+    {
+      "id": "saral_princess",
+      "name": "Rajkumari (Indian Princess / Festive)",
+      "gender": "female",
+      "age": "young_adult",
+      "genre": "indian_royal_folktale",
+      "role_tags": [
+        "princess",
+        "heroine",
+        "woman",
+        "bride",
+        "royal",
+        "folktale",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_princess.png",
+      "source": "Saral Toons (FREE Tier)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (no PNG redistribution)",
+      "is_remix": false,
+      "sort_order": 6
+    },
+    {
+      "id": "saral_indian_queen",
+      "name": "Maharani (Indian Queen / Noblewoman)",
+      "gender": "female",
+      "age": "adult",
+      "genre": "indian_royal_folktale",
+      "role_tags": [
+        "queen",
+        "elder",
+        "woman",
+        "mother",
+        "noble",
+        "royal",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_indian_queen.png",
+      "source": "Saral Toons (FREE Tier)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (no PNG redistribution)",
+      "is_remix": false,
+      "sort_order": 7
+    },
+    {
+      "id": "saral_witch_hat",
+      "name": "Chudail (Horror Witch with Hat)",
+      "gender": "female",
+      "age": "ageless",
+      "genre": "indian_horror_mystery",
+      "role_tags": [
+        "witch",
+        "chudail",
+        "ghost",
+        "villain",
+        "horror",
+        "scary",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_witch_hat.png",
+      "source": "Saral Toons (FREE Tier)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (no PNG redistribution)",
+      "is_remix": false,
+      "sort_order": 8
+    },
+    {
+      "id": "saral_witch_no_hat",
+      "name": "Pretani (Horror Witch)",
+      "gender": "female",
+      "age": "ageless",
+      "genre": "indian_horror_mystery",
+      "role_tags": [
+        "witch",
+        "chudail",
+        "ghost",
+        "villain",
+        "horror",
+        "night",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_witch_no_hat.png",
+      "source": "Saral Toons (FREE Tier)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (no PNG redistribution)",
+      "is_remix": false,
+      "sort_order": 9
+    },
+    {
+      "id": "saral_indian_tantrik",
+      "name": "Tantrik Baba (Mystic Sage / Elder)",
+      "gender": "male",
+      "age": "elder",
+      "genre": "indian_horror_folktale",
+      "role_tags": [
+        "tantrik",
+        "baba",
+        "elder",
+        "sage",
+        "villain",
+        "mystic",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_indian_tantrik.png",
+      "source": "Saral Toons (FREE Tier)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (no PNG redistribution)",
+      "is_remix": false,
+      "sort_order": 10
+    },
+    {
+      "id": "saral_raju_potter",
+      "name": "Raju (Potter in Terracotta Kurta)",
+      "gender": "male",
+      "age": "young_adult",
+      "genre": "indian_village",
+      "role_tags": [
+        "hero",
+        "potter",
+        "villager",
+        "man",
+        "raju",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_raju_potter.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/characters/man/sam-in-pant/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 100
+    },
+    {
+      "id": "saral_mohan_farmer",
+      "name": "Mohan (Village Farmer)",
+      "gender": "male",
+      "age": "adult",
+      "genre": "indian_village",
+      "role_tags": [
+        "farmer",
+        "villager",
+        "man",
+        "friend",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_mohan_farmer.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/characters/man/sam-in-pant/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 101
+    },
+    {
+      "id": "saral_arjun_traveler",
+      "name": "Arjun (Train Traveler)",
+      "gender": "male",
+      "age": "young_adult",
+      "genre": "indian_modern",
+      "role_tags": [
+        "hero",
+        "traveler",
+        "train",
+        "man",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_arjun_traveler.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/characters/man/sam-in-pant/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 102
+    },
+    {
+      "id": "saral_rohit_shopkeeper",
+      "name": "Rohit (Village Shopkeeper)",
+      "gender": "male",
+      "age": "adult",
+      "genre": "indian_village",
+      "role_tags": [
+        "shopkeeper",
+        "man",
+        "villager",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_rohit_shopkeeper.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/characters/man/sam-in-pant/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 103
+    },
+    {
+      "id": "saral_kabir_teacher",
+      "name": "Master Kabir (School Teacher)",
+      "gender": "male",
+      "age": "adult",
+      "genre": "indian_town",
+      "role_tags": [
+        "teacher",
+        "man",
+        "sage",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_kabir_teacher.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/characters/man/sam-in-pant/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 104
+    },
+    {
+      "id": "saral_sonu_boy",
+      "name": "Sonu (Village Boy in Saffron)",
+      "gender": "male",
+      "age": "child",
+      "genre": "indian_village",
+      "role_tags": [
+        "boy",
+        "kid",
+        "son",
+        "student",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_sonu_boy.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 105
+    },
+    {
+      "id": "saral_chintu_student",
+      "name": "Chintu (School Boy)",
+      "gender": "male",
+      "age": "child",
+      "genre": "indian_town",
+      "role_tags": [
+        "boy",
+        "student",
+        "kid",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_chintu_student.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 106
+    },
+    {
+      "id": "saral_babloo_friend",
+      "name": "Babloo (Teen Friend)",
+      "gender": "male",
+      "age": "teen",
+      "genre": "indian_casual",
+      "role_tags": [
+        "boy",
+        "teen",
+        "friend",
+        "man",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_babloo_friend.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 107
+    },
+    {
+      "id": "saral_aman_modern",
+      "name": "Aman (Teen Boy)",
+      "gender": "male",
+      "age": "teen",
+      "genre": "indian_casual",
+      "role_tags": [
+        "boy",
+        "teen",
+        "brother",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_aman_modern.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 108
+    },
+    {
+      "id": "saral_vikram_casual",
+      "name": "Vikram (Forest Ranger / Man)",
+      "gender": "male",
+      "age": "young_adult",
+      "genre": "indian_village",
+      "role_tags": [
+        "man",
+        "forest",
+        "hero",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_vikram_casual.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 109
+    },
+    {
+      "id": "saral_kiran_boy",
+      "name": "Kiran (Young Man)",
+      "gender": "male",
+      "age": "young_adult",
+      "genre": "indian_village",
+      "role_tags": [
+        "man",
+        "villager",
+        "student",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_kiran_boy.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 110
+    },
+    {
+      "id": "saral_inspector_rathore",
+      "name": "Inspector Rathore (Police)",
+      "gender": "male",
+      "age": "adult",
+      "genre": "indian_authority",
+      "role_tags": [
+        "police",
+        "inspector",
+        "officer",
+        "man",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_inspector_rathore.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 111
+    },
+    {
+      "id": "saral_guard_dev",
+      "name": "Guard Dev (Forest/Train Guard)",
+      "gender": "male",
+      "age": "adult",
+      "genre": "indian_authority",
+      "role_tags": [
+        "guard",
+        "soldier",
+        "officer",
+        "man",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_guard_dev.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 112
+    },
+    {
+      "id": "saral_hawaldar_ram",
+      "name": "Hawaldar Ram (Village Guard)",
+      "gender": "male",
+      "age": "adult",
+      "genre": "indian_authority",
+      "role_tags": [
+        "guard",
+        "police",
+        "man",
+        "villager",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_hawaldar_ram.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/characters/man/sam-in-pant/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 113
+    },
+    {
+      "id": "saral_seth_ji",
+      "name": "Seth Ji (Wealthy Merchant)",
+      "gender": "male",
+      "age": "elder",
+      "genre": "indian_village",
+      "role_tags": [
+        "seth",
+        "merchant",
+        "elder",
+        "villain",
+        "man",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_seth_ji.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 114
+    },
+    {
+      "id": "saral_pandit_sharma",
+      "name": "Pandit Sharma (Village Elder)",
+      "gender": "male",
+      "age": "elder",
+      "genre": "indian_village",
+      "role_tags": [
+        "elder",
+        "sage",
+        "narrator",
+        "man",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_pandit_sharma.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 115
+    },
+    {
+      "id": "saral_baba_forest",
+      "name": "Kala Baba (Dark Tantrik)",
+      "gender": "male",
+      "age": "elder",
+      "genre": "indian_horror",
+      "role_tags": [
+        "tantrik",
+        "villain",
+        "horror",
+        "elder",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_baba_forest.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 116
+    },
+    {
+      "id": "saral_sadhu_sage",
+      "name": "Rishi Baba (Kind Sage)",
+      "gender": "male",
+      "age": "elder",
+      "genre": "indian_folktale",
+      "role_tags": [
+        "sage",
+        "elder",
+        "good",
+        "man",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_sadhu_sage.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 117
+    },
+    {
+      "id": "saral_meera_saree",
+      "name": "Meera (Village Woman in Teal Saree)",
+      "gender": "female",
+      "age": "adult",
+      "genre": "indian_village",
+      "role_tags": [
+        "heroine",
+        "woman",
+        "saree",
+        "meera",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_meera_saree.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 118
+    },
+    {
+      "id": "saral_kavita_saree",
+      "name": "Kavita (Woman in Crimson Saree)",
+      "gender": "female",
+      "age": "adult",
+      "genre": "indian_village",
+      "role_tags": [
+        "woman",
+        "mother",
+        "saree",
+        "villager",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_kavita_saree.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 119
+    },
+    {
+      "id": "saral_lakshmi_saree",
+      "name": "Lakshmi (Woman in Festive Saree)",
+      "gender": "female",
+      "age": "adult",
+      "genre": "indian_village",
+      "role_tags": [
+        "woman",
+        "saree",
+        "festive",
+        "mother",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_lakshmi_saree.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 120
+    },
+    {
+      "id": "saral_sita_saree",
+      "name": "Sita (Village Mother in Green)",
+      "gender": "female",
+      "age": "adult",
+      "genre": "indian_village",
+      "role_tags": [
+        "woman",
+        "mother",
+        "saree",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_sita_saree.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 121
+    },
+    {
+      "id": "saral_geeta_saree",
+      "name": "Geeta (Woman in Indigo Saree)",
+      "gender": "female",
+      "age": "adult",
+      "genre": "indian_town",
+      "role_tags": [
+        "woman",
+        "teacher",
+        "saree",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_geeta_saree.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 122
+    },
+    {
+      "id": "saral_anita_woman",
+      "name": "Anita (Young Woman in Pink)",
+      "gender": "female",
+      "age": "young_adult",
+      "genre": "indian_modern",
+      "role_tags": [
+        "woman",
+        "girl",
+        "heroine",
+        "sister",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_anita_woman.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 123
+    },
+    {
+      "id": "saral_pooja_girl",
+      "name": "Pooja (College Girl)",
+      "gender": "female",
+      "age": "young_adult",
+      "genre": "indian_modern",
+      "role_tags": [
+        "girl",
+        "student",
+        "woman",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_pooja_girl.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 124
+    },
+    {
+      "id": "saral_neha_traveler",
+      "name": "Neha (Girl Traveler)",
+      "gender": "female",
+      "age": "young_adult",
+      "genre": "indian_modern",
+      "role_tags": [
+        "girl",
+        "traveler",
+        "woman",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_neha_traveler.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 125
+    },
+    {
+      "id": "saral_radha_saree",
+      "name": "Radha (Young Bride in Red Saree)",
+      "gender": "female",
+      "age": "young_adult",
+      "genre": "indian_village",
+      "role_tags": [
+        "woman",
+        "saree",
+        "bride",
+        "heroine",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_radha_saree.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 126
+    },
+    {
+      "id": "saral_priya_saree",
+      "name": "Priya (Girl in Yellow Saree)",
+      "gender": "female",
+      "age": "young_adult",
+      "genre": "indian_village",
+      "role_tags": [
+        "woman",
+        "girl",
+        "saree",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_priya_saree.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 127
+    },
+    {
+      "id": "saral_divya_royal",
+      "name": "Divya (Princess in Peacock Gown)",
+      "gender": "female",
+      "age": "young_adult",
+      "genre": "indian_royal",
+      "role_tags": [
+        "princess",
+        "royal",
+        "girl",
+        "heroine",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_divya_royal.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 128
+    },
+    {
+      "id": "saral_tara_royal",
+      "name": "Tara (Royal Maiden in Red)",
+      "gender": "female",
+      "age": "young_adult",
+      "genre": "indian_royal",
+      "role_tags": [
+        "princess",
+        "royal",
+        "woman",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_tara_royal.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 129
+    },
+    {
+      "id": "saral_rani_dadi",
+      "name": "Rani Dadi (Grandmother in Maroon)",
+      "gender": "female",
+      "age": "elder",
+      "genre": "indian_village",
+      "role_tags": [
+        "elder",
+        "grandmother",
+        "woman",
+        "saree",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_rani_dadi.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 130
+    },
+    {
+      "id": "saral_maharani_gold",
+      "name": "Rajmata (Queen in Gold)",
+      "gender": "female",
+      "age": "elder",
+      "genre": "indian_royal",
+      "role_tags": [
+        "queen",
+        "elder",
+        "royal",
+        "woman",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_maharani_gold.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 131
+    },
+    {
+      "id": "saral_chudail_train",
+      "name": "Bhel Puri Chudail (Red Horror Witch)",
+      "gender": "female",
+      "age": "ageless",
+      "genre": "indian_horror",
+      "role_tags": [
+        "chudail",
+        "witch",
+        "horror",
+        "ghost",
+        "villain",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_chudail_train.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 132
+    },
+    {
+      "id": "saral_chudail_night",
+      "name": "Raat Ki Chudail (Night Ghost)",
+      "gender": "female",
+      "age": "ageless",
+      "genre": "indian_horror",
+      "role_tags": [
+        "chudail",
+        "witch",
+        "horror",
+        "ghost",
+        "night",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_chudail_night.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 133
+    },
+    {
+      "id": "saral_chudail_saree",
+      "name": "Saree Wali Chudail (Village Ghost)",
+      "gender": "female",
+      "age": "ageless",
+      "genre": "indian_horror",
+      "role_tags": [
+        "chudail",
+        "horror",
+        "ghost",
+        "saree",
+        "villain",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_chudail_saree.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 134
+    },
+    {
+      "id": "saral_maya_village",
+      "name": "Maya (Village Dancer / Festive)",
+      "gender": "female",
+      "age": "adult",
+      "genre": "indian_folktale",
+      "role_tags": [
+        "woman",
+        "festive",
+        "folktale",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_maya_village.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 135
+    },
+    {
+      "id": "saral_gopal_seth",
+      "name": "Gopal (Village Youth)",
+      "gender": "male",
+      "age": "young_adult",
+      "genre": "indian_village",
+      "role_tags": [
+        "man",
+        "hero",
+        "villager",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_gopal_seth.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 136
+    },
+    {
+      "id": "saral_hari_farmer",
+      "name": "Hari (Farmer Youth)",
+      "gender": "male",
+      "age": "young_adult",
+      "genre": "indian_village",
+      "role_tags": [
+        "farmer",
+        "man",
+        "villager",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_hari_farmer.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 137
+    },
+    {
+      "id": "saral_sunita_teacher",
+      "name": "Sunita Madam (School Teacher)",
+      "gender": "female",
+      "age": "adult",
+      "genre": "indian_town",
+      "role_tags": [
+        "teacher",
+        "woman",
+        "school",
+        "indian"
+      ],
+      "layout": "saral_standard_v1",
+      "path": "characters_modular/saral_sunita_teacher.png",
+      "source": "Saral Toons (FREE Remix)",
+      "source_url": "https://saraltoons.com/author/jayantpaliwalgmail-com/",
+      "license": "Free for commercial YouTube & client videos (skin-safe variant)",
+      "is_remix": true,
+      "sort_order": 138
+    },
+    {
+      "id": "kenney_toon_male_person",
+      "name": "Toon Male person",
+      "gender": "male",
+      "age": "adult",
+      "genre": "modern_cartoon",
+      "role_tags": [
+        "man",
+        "hero",
+        "modern"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_toon_male_person.png",
+      "source": "Kenney.nl Toon Characters 1",
+      "source_url": "https://kenney.nl/assets/toon-characters-1",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": false,
+      "sort_order": 200
+    },
+    {
+      "id": "kenney_toon_male_person_saffron_festive",
+      "name": "Toon Male person (saffron_festive)",
+      "gender": "male",
+      "age": "adult",
+      "genre": "modern_cartoon",
+      "role_tags": [
+        "man",
+        "hero",
+        "modern",
+        "saffron_festive"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_toon_male_person_saffron_festive.png",
+      "source": "Kenney.nl Toon Characters 1 (Variant)",
+      "source_url": "https://kenney.nl/assets/toon-characters-1",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 220
+    },
+    {
+      "id": "kenney_toon_female_person",
+      "name": "Toon Female person",
+      "gender": "female",
+      "age": "adult",
+      "genre": "modern_cartoon",
+      "role_tags": [
+        "woman",
+        "heroine",
+        "modern"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_toon_female_person.png",
+      "source": "Kenney.nl Toon Characters 1",
+      "source_url": "https://kenney.nl/assets/toon-characters-1",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": false,
+      "sort_order": 201
+    },
+    {
+      "id": "kenney_toon_female_person_emerald_village",
+      "name": "Toon Female person (emerald_village)",
+      "gender": "female",
+      "age": "adult",
+      "genre": "modern_cartoon",
+      "role_tags": [
+        "woman",
+        "heroine",
+        "modern",
+        "emerald_village"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_toon_female_person_emerald_village.png",
+      "source": "Kenney.nl Toon Characters 1 (Variant)",
+      "source_url": "https://kenney.nl/assets/toon-characters-1",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 221
+    },
+    {
+      "id": "kenney_toon_male_adventurer",
+      "name": "Toon Male adventurer",
+      "gender": "male",
+      "age": "adult",
+      "genre": "adventure_cartoon",
+      "role_tags": [
+        "man",
+        "adventurer",
+        "hero"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_toon_male_adventurer.png",
+      "source": "Kenney.nl Toon Characters 1",
+      "source_url": "https://kenney.nl/assets/toon-characters-1",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": false,
+      "sort_order": 202
+    },
+    {
+      "id": "kenney_toon_male_adventurer_royal_indigo",
+      "name": "Toon Male adventurer (royal_indigo)",
+      "gender": "male",
+      "age": "adult",
+      "genre": "adventure_cartoon",
+      "role_tags": [
+        "man",
+        "adventurer",
+        "hero",
+        "royal_indigo"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_toon_male_adventurer_royal_indigo.png",
+      "source": "Kenney.nl Toon Characters 1 (Variant)",
+      "source_url": "https://kenney.nl/assets/toon-characters-1",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 222
+    },
+    {
+      "id": "kenney_toon_female_adventurer",
+      "name": "Toon Female adventurer",
+      "gender": "female",
+      "age": "adult",
+      "genre": "adventure_cartoon",
+      "role_tags": [
+        "woman",
+        "adventurer",
+        "heroine"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_toon_female_adventurer.png",
+      "source": "Kenney.nl Toon Characters 1",
+      "source_url": "https://kenney.nl/assets/toon-characters-1",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": false,
+      "sort_order": 203
+    },
+    {
+      "id": "kenney_toon_female_adventurer_crimson_mela",
+      "name": "Toon Female adventurer (crimson_mela)",
+      "gender": "female",
+      "age": "adult",
+      "genre": "adventure_cartoon",
+      "role_tags": [
+        "woman",
+        "adventurer",
+        "heroine",
+        "crimson_mela"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_toon_female_adventurer_crimson_mela.png",
+      "source": "Kenney.nl Toon Characters 1 (Variant)",
+      "source_url": "https://kenney.nl/assets/toon-characters-1",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 223
+    },
+    {
+      "id": "kenney_toon_robot",
+      "name": "Toon Robot",
+      "gender": "neutral",
+      "age": "ageless",
+      "genre": "scifi_cartoon",
+      "role_tags": [
+        "robot",
+        "comedy"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_toon_robot.png",
+      "source": "Kenney.nl Toon Characters 1",
+      "source_url": "https://kenney.nl/assets/toon-characters-1",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": false,
+      "sort_order": 204
+    },
+    {
+      "id": "kenney_toon_zombie",
+      "name": "Toon Zombie",
+      "gender": "male",
+      "age": "ageless",
+      "genre": "horror_cartoon",
+      "role_tags": [
+        "zombie",
+        "horror",
+        "ghost"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_toon_zombie.png",
+      "source": "Kenney.nl Toon Characters 1",
+      "source_url": "https://kenney.nl/assets/toon-characters-1",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": false,
+      "sort_order": 205
+    },
+    {
+      "id": "kenney_mod_01",
+      "name": "Town Man 01 (Red)",
+      "gender": "male",
+      "age": "adult",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "male",
+        "adult",
+        "villager",
+        "crowd",
+        "red"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_01.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 300
+    },
+    {
+      "id": "kenney_mod_02",
+      "name": "Town Woman 02 (Yellow)",
+      "gender": "female",
+      "age": "adult",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "female",
+        "adult",
+        "villager",
+        "crowd",
+        "yellow"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_02.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 301
+    },
+    {
+      "id": "kenney_mod_03",
+      "name": "Town Man 03 (White)",
+      "gender": "male",
+      "age": "adult",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "male",
+        "adult",
+        "villager",
+        "crowd",
+        "white"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_03.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 302
+    },
+    {
+      "id": "kenney_mod_04",
+      "name": "Town Woman 04 (Blue)",
+      "gender": "female",
+      "age": "adult",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "female",
+        "adult",
+        "villager",
+        "crowd",
+        "blue"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_04.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 303
+    },
+    {
+      "id": "kenney_mod_05",
+      "name": "Town Man 05 (Navy)",
+      "gender": "male",
+      "age": "adult",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "male",
+        "adult",
+        "villager",
+        "crowd",
+        "navy"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_05.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 304
+    },
+    {
+      "id": "kenney_mod_06",
+      "name": "Town Woman 06 (Grey)",
+      "gender": "female",
+      "age": "adult",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "female",
+        "adult",
+        "villager",
+        "crowd",
+        "grey"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_06.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 305
+    },
+    {
+      "id": "kenney_mod_07",
+      "name": "Town Man 07 (Green)",
+      "gender": "male",
+      "age": "adult",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "male",
+        "adult",
+        "villager",
+        "crowd",
+        "green"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_07.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 306
+    },
+    {
+      "id": "kenney_mod_08",
+      "name": "Town Woman 08 (Pine)",
+      "gender": "female",
+      "age": "adult",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "female",
+        "adult",
+        "villager",
+        "crowd",
+        "pine"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_08.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 307
+    },
+    {
+      "id": "kenney_mod_09",
+      "name": "Town Man 09 (Red)",
+      "gender": "male",
+      "age": "adult",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "male",
+        "adult",
+        "villager",
+        "crowd",
+        "red"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_09.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 308
+    },
+    {
+      "id": "kenney_mod_10",
+      "name": "Town Woman 10 (Yellow)",
+      "gender": "female",
+      "age": "adult",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "female",
+        "adult",
+        "villager",
+        "crowd",
+        "yellow"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_10.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 309
+    },
+    {
+      "id": "kenney_mod_11",
+      "name": "Town Man 11 (White)",
+      "gender": "male",
+      "age": "adult",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "male",
+        "adult",
+        "villager",
+        "crowd",
+        "white"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_11.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 310
+    },
+    {
+      "id": "kenney_mod_12",
+      "name": "Town Woman 12 (Blue)",
+      "gender": "female",
+      "age": "adult",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "female",
+        "adult",
+        "villager",
+        "crowd",
+        "blue"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_12.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 311
+    },
+    {
+      "id": "kenney_mod_13",
+      "name": "Town Man 13 (Navy)",
+      "gender": "male",
+      "age": "adult",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "male",
+        "adult",
+        "villager",
+        "crowd",
+        "navy"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_13.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 312
+    },
+    {
+      "id": "kenney_mod_14",
+      "name": "Town Woman 14 (Grey)",
+      "gender": "female",
+      "age": "adult",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "female",
+        "adult",
+        "villager",
+        "crowd",
+        "grey"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_14.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 313
+    },
+    {
+      "id": "kenney_mod_15",
+      "name": "Town Man 15 (Green)",
+      "gender": "male",
+      "age": "adult",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "male",
+        "adult",
+        "villager",
+        "crowd",
+        "green"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_15.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 314
+    },
+    {
+      "id": "kenney_mod_16",
+      "name": "Town Woman 16 (Pine)",
+      "gender": "female",
+      "age": "adult",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "female",
+        "adult",
+        "villager",
+        "crowd",
+        "pine"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_16.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 315
+    },
+    {
+      "id": "kenney_mod_17",
+      "name": "Town Man 17 (Red)",
+      "gender": "male",
+      "age": "adult",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "male",
+        "adult",
+        "villager",
+        "crowd",
+        "red"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_17.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 316
+    },
+    {
+      "id": "kenney_mod_18",
+      "name": "Town Woman 18 (Yellow)",
+      "gender": "female",
+      "age": "adult",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "female",
+        "adult",
+        "villager",
+        "crowd",
+        "yellow"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_18.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 317
+    },
+    {
+      "id": "kenney_mod_19",
+      "name": "Town Man 19 (White)",
+      "gender": "male",
+      "age": "adult",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "male",
+        "adult",
+        "villager",
+        "crowd",
+        "white"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_19.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 318
+    },
+    {
+      "id": "kenney_mod_20",
+      "name": "Town Woman 20 (Blue)",
+      "gender": "female",
+      "age": "adult",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "female",
+        "adult",
+        "villager",
+        "crowd",
+        "blue"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_20.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 319
+    },
+    {
+      "id": "kenney_mod_21",
+      "name": "Town Man 21 (Navy)",
+      "gender": "male",
+      "age": "adult",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "male",
+        "adult",
+        "villager",
+        "crowd",
+        "navy"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_21.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 320
+    },
+    {
+      "id": "kenney_mod_22",
+      "name": "Town Woman 22 (Grey)",
+      "gender": "female",
+      "age": "adult",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "female",
+        "adult",
+        "villager",
+        "crowd",
+        "grey"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_22.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 321
+    },
+    {
+      "id": "kenney_mod_23",
+      "name": "Town Man 23 (Green)",
+      "gender": "male",
+      "age": "adult",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "male",
+        "adult",
+        "villager",
+        "crowd",
+        "green"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_23.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 322
+    },
+    {
+      "id": "kenney_mod_24",
+      "name": "Town Woman 24 (Pine)",
+      "gender": "female",
+      "age": "adult",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "female",
+        "adult",
+        "villager",
+        "crowd",
+        "pine"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_24.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 323
+    },
+    {
+      "id": "kenney_mod_25",
+      "name": "Town Man 25 (Red)",
+      "gender": "male",
+      "age": "elder",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "male",
+        "elder",
+        "villager",
+        "crowd",
+        "red"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_25.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 324
+    },
+    {
+      "id": "kenney_mod_26",
+      "name": "Town Woman 26 (Yellow)",
+      "gender": "female",
+      "age": "elder",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "female",
+        "elder",
+        "villager",
+        "crowd",
+        "yellow"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_26.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 325
+    },
+    {
+      "id": "kenney_mod_27",
+      "name": "Town Man 27 (White)",
+      "gender": "male",
+      "age": "elder",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "male",
+        "elder",
+        "villager",
+        "crowd",
+        "white"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_27.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 326
+    },
+    {
+      "id": "kenney_mod_28",
+      "name": "Town Woman 28 (Blue)",
+      "gender": "female",
+      "age": "elder",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "female",
+        "elder",
+        "villager",
+        "crowd",
+        "blue"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_28.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 327
+    },
+    {
+      "id": "kenney_mod_29",
+      "name": "Town Man 29 (Navy)",
+      "gender": "male",
+      "age": "elder",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "male",
+        "elder",
+        "villager",
+        "crowd",
+        "navy"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_29.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 328
+    },
+    {
+      "id": "kenney_mod_30",
+      "name": "Town Woman 30 (Grey)",
+      "gender": "female",
+      "age": "elder",
+      "genre": "town_village_crowd",
+      "role_tags": [
+        "female",
+        "elder",
+        "villager",
+        "crowd",
+        "grey"
+      ],
+      "layout": "kenney_modular_v1",
+      "path": "characters_modular/kenney_mod_30.png",
+      "source": "Kenney.nl Modular Characters",
+      "source_url": "https://kenney.nl/assets/modular-characters",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 329
+    },
+    {
+      "id": "rgs_mod_01",
+      "name": "Stylized Character 01",
+      "gender": "male",
+      "age": "young_adult",
+      "genre": "stylized_cartoon",
+      "role_tags": [
+        "male",
+        "cartoon",
+        "hero"
+      ],
+      "layout": "rgs_modular_v1",
+      "path": "characters_modular/rgs_mod_01.png",
+      "source": "RGS_Dev CC0 Vector Pack",
+      "source_url": "https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 400
+    },
+    {
+      "id": "rgs_mod_02",
+      "name": "Stylized Character 02",
+      "gender": "female",
+      "age": "young_adult",
+      "genre": "stylized_cartoon",
+      "role_tags": [
+        "female",
+        "cartoon",
+        "hero"
+      ],
+      "layout": "rgs_modular_v1",
+      "path": "characters_modular/rgs_mod_02.png",
+      "source": "RGS_Dev CC0 Vector Pack",
+      "source_url": "https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 401
+    },
+    {
+      "id": "rgs_mod_03",
+      "name": "Stylized Character 03",
+      "gender": "male",
+      "age": "young_adult",
+      "genre": "stylized_cartoon",
+      "role_tags": [
+        "male",
+        "cartoon",
+        "hero"
+      ],
+      "layout": "rgs_modular_v1",
+      "path": "characters_modular/rgs_mod_03.png",
+      "source": "RGS_Dev CC0 Vector Pack",
+      "source_url": "https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 402
+    },
+    {
+      "id": "rgs_mod_04",
+      "name": "Stylized Character 04",
+      "gender": "female",
+      "age": "young_adult",
+      "genre": "stylized_cartoon",
+      "role_tags": [
+        "female",
+        "cartoon",
+        "hero"
+      ],
+      "layout": "rgs_modular_v1",
+      "path": "characters_modular/rgs_mod_04.png",
+      "source": "RGS_Dev CC0 Vector Pack",
+      "source_url": "https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 403
+    },
+    {
+      "id": "rgs_mod_05",
+      "name": "Stylized Character 05",
+      "gender": "male",
+      "age": "young_adult",
+      "genre": "stylized_cartoon",
+      "role_tags": [
+        "male",
+        "cartoon",
+        "villager"
+      ],
+      "layout": "rgs_modular_v1",
+      "path": "characters_modular/rgs_mod_05.png",
+      "source": "RGS_Dev CC0 Vector Pack",
+      "source_url": "https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 404
+    },
+    {
+      "id": "rgs_mod_06",
+      "name": "Stylized Character 06",
+      "gender": "female",
+      "age": "young_adult",
+      "genre": "stylized_cartoon",
+      "role_tags": [
+        "female",
+        "cartoon",
+        "villager"
+      ],
+      "layout": "rgs_modular_v1",
+      "path": "characters_modular/rgs_mod_06.png",
+      "source": "RGS_Dev CC0 Vector Pack",
+      "source_url": "https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 405
+    },
+    {
+      "id": "rgs_mod_07",
+      "name": "Stylized Character 07",
+      "gender": "male",
+      "age": "young_adult",
+      "genre": "stylized_cartoon",
+      "role_tags": [
+        "male",
+        "cartoon",
+        "villager"
+      ],
+      "layout": "rgs_modular_v1",
+      "path": "characters_modular/rgs_mod_07.png",
+      "source": "RGS_Dev CC0 Vector Pack",
+      "source_url": "https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 406
+    },
+    {
+      "id": "rgs_mod_08",
+      "name": "Stylized Character 08",
+      "gender": "female",
+      "age": "young_adult",
+      "genre": "stylized_cartoon",
+      "role_tags": [
+        "female",
+        "cartoon",
+        "villager"
+      ],
+      "layout": "rgs_modular_v1",
+      "path": "characters_modular/rgs_mod_08.png",
+      "source": "RGS_Dev CC0 Vector Pack",
+      "source_url": "https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 407
+    },
+    {
+      "id": "rgs_mod_09",
+      "name": "Stylized Character 09",
+      "gender": "male",
+      "age": "young_adult",
+      "genre": "stylized_cartoon",
+      "role_tags": [
+        "male",
+        "cartoon",
+        "villager"
+      ],
+      "layout": "rgs_modular_v1",
+      "path": "characters_modular/rgs_mod_09.png",
+      "source": "RGS_Dev CC0 Vector Pack",
+      "source_url": "https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 408
+    },
+    {
+      "id": "rgs_mod_10",
+      "name": "Stylized Character 10",
+      "gender": "female",
+      "age": "young_adult",
+      "genre": "stylized_cartoon",
+      "role_tags": [
+        "female",
+        "cartoon",
+        "villager"
+      ],
+      "layout": "rgs_modular_v1",
+      "path": "characters_modular/rgs_mod_10.png",
+      "source": "RGS_Dev CC0 Vector Pack",
+      "source_url": "https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 409
+    },
+    {
+      "id": "rgs_mod_11",
+      "name": "Stylized Character 11",
+      "gender": "male",
+      "age": "young_adult",
+      "genre": "stylized_cartoon",
+      "role_tags": [
+        "male",
+        "cartoon",
+        "villager"
+      ],
+      "layout": "rgs_modular_v1",
+      "path": "characters_modular/rgs_mod_11.png",
+      "source": "RGS_Dev CC0 Vector Pack",
+      "source_url": "https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 410
+    },
+    {
+      "id": "rgs_mod_12",
+      "name": "Stylized Character 12",
+      "gender": "female",
+      "age": "young_adult",
+      "genre": "stylized_cartoon",
+      "role_tags": [
+        "female",
+        "cartoon",
+        "villager"
+      ],
+      "layout": "rgs_modular_v1",
+      "path": "characters_modular/rgs_mod_12.png",
+      "source": "RGS_Dev CC0 Vector Pack",
+      "source_url": "https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 411
+    },
+    {
+      "id": "rgs_mod_13",
+      "name": "Stylized Character 13",
+      "gender": "male",
+      "age": "young_adult",
+      "genre": "stylized_cartoon",
+      "role_tags": [
+        "male",
+        "cartoon",
+        "villager"
+      ],
+      "layout": "rgs_modular_v1",
+      "path": "characters_modular/rgs_mod_13.png",
+      "source": "RGS_Dev CC0 Vector Pack",
+      "source_url": "https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 412
+    },
+    {
+      "id": "rgs_mod_14",
+      "name": "Stylized Character 14",
+      "gender": "female",
+      "age": "young_adult",
+      "genre": "stylized_cartoon",
+      "role_tags": [
+        "female",
+        "cartoon",
+        "villager"
+      ],
+      "layout": "rgs_modular_v1",
+      "path": "characters_modular/rgs_mod_14.png",
+      "source": "RGS_Dev CC0 Vector Pack",
+      "source_url": "https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 413
+    },
+    {
+      "id": "rgs_mod_15",
+      "name": "Stylized Character 15",
+      "gender": "male",
+      "age": "young_adult",
+      "genre": "stylized_cartoon",
+      "role_tags": [
+        "male",
+        "cartoon",
+        "villager"
+      ],
+      "layout": "rgs_modular_v1",
+      "path": "characters_modular/rgs_mod_15.png",
+      "source": "RGS_Dev CC0 Vector Pack",
+      "source_url": "https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 414
+    },
+    {
+      "id": "rgs_mod_16",
+      "name": "Stylized Character 16",
+      "gender": "female",
+      "age": "young_adult",
+      "genre": "stylized_cartoon",
+      "role_tags": [
+        "female",
+        "cartoon",
+        "villager"
+      ],
+      "layout": "rgs_modular_v1",
+      "path": "characters_modular/rgs_mod_16.png",
+      "source": "RGS_Dev CC0 Vector Pack",
+      "source_url": "https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d",
+      "license": "CC0 1.0 Public Domain",
+      "is_remix": true,
+      "sort_order": 415
+    }
+  ],
+  "animations": [
+    {
+      "id": "toon_male_walk",
+      "name": "Male person Walk Cycle",
+      "action": "walk",
+      "gender": "male",
+      "role_tags": [
+        "walk",
+        "man"
+      ],
+      "path": "animations_walk_run/toon_male_walk.json",
+      "image": "animations_walk_run/toon_male_walk.png",
+      "source": "Kenney.nl Toon Characters 1",
+      "source_url": "https://kenney.nl/assets/toon-characters-1",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "toon_male_run",
+      "name": "Male person Run Cycle",
+      "action": "run",
+      "gender": "male",
+      "role_tags": [
+        "run",
+        "man"
+      ],
+      "path": "animations_walk_run/toon_male_run.json",
+      "image": "animations_walk_run/toon_male_run.png",
+      "source": "Kenney.nl Toon Characters 1",
+      "source_url": "https://kenney.nl/assets/toon-characters-1",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "toon_female_walk",
+      "name": "Female person Walk Cycle",
+      "action": "walk",
+      "gender": "female",
+      "role_tags": [
+        "walk",
+        "woman"
+      ],
+      "path": "animations_walk_run/toon_female_walk.json",
+      "image": "animations_walk_run/toon_female_walk.png",
+      "source": "Kenney.nl Toon Characters 1",
+      "source_url": "https://kenney.nl/assets/toon-characters-1",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "toon_female_run",
+      "name": "Female person Run Cycle",
+      "action": "run",
+      "gender": "female",
+      "role_tags": [
+        "run",
+        "woman"
+      ],
+      "path": "animations_walk_run/toon_female_run.json",
+      "image": "animations_walk_run/toon_female_run.png",
+      "source": "Kenney.nl Toon Characters 1",
+      "source_url": "https://kenney.nl/assets/toon-characters-1",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "toon_adventurer_male_walk",
+      "name": "Male adventurer Walk Cycle",
+      "action": "walk",
+      "gender": "male",
+      "role_tags": [
+        "walk",
+        "adventurer",
+        "man"
+      ],
+      "path": "animations_walk_run/toon_adventurer_male_walk.json",
+      "image": "animations_walk_run/toon_adventurer_male_walk.png",
+      "source": "Kenney.nl Toon Characters 1",
+      "source_url": "https://kenney.nl/assets/toon-characters-1",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "toon_adventurer_female_walk",
+      "name": "Female adventurer Walk Cycle",
+      "action": "walk",
+      "gender": "female",
+      "role_tags": [
+        "walk",
+        "adventurer",
+        "woman"
+      ],
+      "path": "animations_walk_run/toon_adventurer_female_walk.json",
+      "image": "animations_walk_run/toon_adventurer_female_walk.png",
+      "source": "Kenney.nl Toon Characters 1",
+      "source_url": "https://kenney.nl/assets/toon-characters-1",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "rgs_char1_walk",
+      "name": "Char 1 Walk Cycle",
+      "action": "walk",
+      "gender": "neutral",
+      "role_tags": [
+        "walk",
+        "cartoon",
+        "rgs_char1"
+      ],
+      "path": "animations_walk_run/rgs_char1_walk.json",
+      "image": "animations_walk_run/rgs_char1_walk.png",
+      "source": "RGS_Dev CC0 Vector Pack",
+      "source_url": "https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "rgs_char1_idle",
+      "name": "Char 1 Idle Cycle",
+      "action": "idle",
+      "gender": "neutral",
+      "role_tags": [
+        "idle",
+        "cartoon",
+        "rgs_char1"
+      ],
+      "path": "animations_walk_run/rgs_char1_idle.json",
+      "image": "animations_walk_run/rgs_char1_idle.png",
+      "source": "RGS_Dev CC0 Vector Pack",
+      "source_url": "https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "rgs_char2_walk",
+      "name": "Char 2 Walk Cycle",
+      "action": "walk",
+      "gender": "neutral",
+      "role_tags": [
+        "walk",
+        "cartoon",
+        "rgs_char2"
+      ],
+      "path": "animations_walk_run/rgs_char2_walk.json",
+      "image": "animations_walk_run/rgs_char2_walk.png",
+      "source": "RGS_Dev CC0 Vector Pack",
+      "source_url": "https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "rgs_char2_idle",
+      "name": "Char 2 Idle Cycle",
+      "action": "idle",
+      "gender": "neutral",
+      "role_tags": [
+        "idle",
+        "cartoon",
+        "rgs_char2"
+      ],
+      "path": "animations_walk_run/rgs_char2_idle.json",
+      "image": "animations_walk_run/rgs_char2_idle.png",
+      "source": "RGS_Dev CC0 Vector Pack",
+      "source_url": "https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "rgs_char3_walk",
+      "name": "Char 3 Walk Cycle",
+      "action": "walk",
+      "gender": "neutral",
+      "role_tags": [
+        "walk",
+        "cartoon",
+        "rgs_char3"
+      ],
+      "path": "animations_walk_run/rgs_char3_walk.json",
+      "image": "animations_walk_run/rgs_char3_walk.png",
+      "source": "RGS_Dev CC0 Vector Pack",
+      "source_url": "https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "rgs_char3_idle",
+      "name": "Char 3 Idle Cycle",
+      "action": "idle",
+      "gender": "neutral",
+      "role_tags": [
+        "idle",
+        "cartoon",
+        "rgs_char3"
+      ],
+      "path": "animations_walk_run/rgs_char3_idle.json",
+      "image": "animations_walk_run/rgs_char3_idle.png",
+      "source": "RGS_Dev CC0 Vector Pack",
+      "source_url": "https://rgsdev.itch.io/free-cc0-modular-animated-vector-characters-2d",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "spriteai_wren_walk",
+      "name": "Spriteai Wren Walk",
+      "action": "walk",
+      "gender": "neutral",
+      "role_tags": [
+        "walk",
+        "hero",
+        "adventurer"
+      ],
+      "path": "animations_walk_run/spriteai_wren_walk.json",
+      "image": "animations_walk_run/spriteai_wren_walk.png",
+      "source": "SpriteAI.io CC0 1.0",
+      "source_url": "https://spriteai.io/free/packs/wren.zip",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "spriteai_wren_run",
+      "name": "Spriteai Wren Run",
+      "action": "run",
+      "gender": "neutral",
+      "role_tags": [
+        "run",
+        "hero",
+        "adventurer"
+      ],
+      "path": "animations_walk_run/spriteai_wren_run.json",
+      "image": "animations_walk_run/spriteai_wren_run.png",
+      "source": "SpriteAI.io CC0 1.0",
+      "source_url": "https://spriteai.io/free/packs/wren.zip",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "spriteai_wren_idle",
+      "name": "Spriteai Wren Idle",
+      "action": "idle",
+      "gender": "neutral",
+      "role_tags": [
+        "idle",
+        "hero"
+      ],
+      "path": "animations_walk_run/spriteai_wren_idle.json",
+      "image": "animations_walk_run/spriteai_wren_idle.png",
+      "source": "SpriteAI.io CC0 1.0",
+      "source_url": "https://spriteai.io/free/packs/wren.zip",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "spriteai_wren_jump",
+      "name": "Spriteai Wren Jump",
+      "action": "jump",
+      "gender": "neutral",
+      "role_tags": [
+        "jump",
+        "hero"
+      ],
+      "path": "animations_walk_run/spriteai_wren_jump.json",
+      "image": "animations_walk_run/spriteai_wren_jump.png",
+      "source": "SpriteAI.io CC0 1.0",
+      "source_url": "https://spriteai.io/free/packs/wren.zip",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "spriteai_forest_mage_cast",
+      "name": "Spriteai Forest Mage Cast",
+      "action": "cast",
+      "gender": "neutral",
+      "role_tags": [
+        "magic",
+        "sage",
+        "fantasy"
+      ],
+      "path": "animations_walk_run/spriteai_forest_mage_cast.json",
+      "image": "animations_walk_run/spriteai_forest_mage_cast.png",
+      "source": "SpriteAI.io CC0 1.0",
+      "source_url": "https://spriteai.io/free/packs/forest-mage.zip",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "spriteai_poppy_farmer",
+      "name": "Spriteai Poppy Farmer",
+      "action": "walk",
+      "gender": "neutral",
+      "role_tags": [
+        "farmer",
+        "girl",
+        "village"
+      ],
+      "path": "animations_walk_run/spriteai_poppy_farmer.json",
+      "image": "animations_walk_run/spriteai_poppy_farmer.png",
+      "source": "SpriteAI.io CC0 1.0",
+      "source_url": "https://spriteai.io/free/kits/honeybell-seaside-farm.zip",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "spriteai_barnaby_beekeeper",
+      "name": "Spriteai Barnaby Beekeeper",
+      "action": "walk",
+      "gender": "neutral",
+      "role_tags": [
+        "farmer",
+        "man",
+        "village"
+      ],
+      "path": "animations_walk_run/spriteai_barnaby_beekeeper.json",
+      "image": "animations_walk_run/spriteai_barnaby_beekeeper.png",
+      "source": "SpriteAI.io CC0 1.0",
+      "source_url": "https://spriteai.io/free/kits/honeybell-seaside-farm.zip",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "spriteai_biscuit_corgi",
+      "name": "Spriteai Biscuit Corgi",
+      "action": "walk",
+      "gender": "neutral",
+      "role_tags": [
+        "dog",
+        "animal",
+        "pet",
+        "village"
+      ],
+      "path": "animations_walk_run/spriteai_biscuit_corgi.json",
+      "image": "animations_walk_run/spriteai_biscuit_corgi.png",
+      "source": "SpriteAI.io CC0 1.0",
+      "source_url": "https://spriteai.io/free/kits/honeybell-seaside-farm.zip",
+      "license": "CC0 1.0 Public Domain"
+    }
+  ],
+  "backgrounds": [
+    {
+      "id": "bg_village_morning",
+      "name": "Village Morning",
+      "mood": "village morning",
+      "tags": [
+        "village",
+        "morning",
+        "indian",
+        "rural",
+        "lane"
+      ],
+      "path": "backgrounds_2d/bg_village_morning.png",
+      "source": "Studio Starter Painted Set",
+      "source_url": "local://assets/backgrounds",
+      "license": "Project Original Asset"
+    },
+    {
+      "id": "bg_cozy_house_interior",
+      "name": "Cozy House Interior",
+      "mood": "house indoor",
+      "tags": [
+        "house",
+        "interior",
+        "cozy",
+        "indian",
+        "room"
+      ],
+      "path": "backgrounds_2d/bg_cozy_house_interior.png",
+      "source": "Studio Starter Painted Set",
+      "source_url": "local://assets/backgrounds",
+      "license": "Project Original Asset"
+    },
+    {
+      "id": "bg_village_market",
+      "name": "Village Market",
+      "mood": "market daytime",
+      "tags": [
+        "market",
+        "village",
+        "bazaar",
+        "indian",
+        "crowd"
+      ],
+      "path": "backgrounds_2d/bg_village_market.png",
+      "source": "Studio Starter Painted Set",
+      "source_url": "local://assets/backgrounds",
+      "license": "Project Original Asset"
+    },
+    {
+      "id": "bg_evening_panchayat",
+      "name": "Evening Panchayat",
+      "mood": "village evening",
+      "tags": [
+        "panchayat",
+        "evening",
+        "sunset",
+        "banyan",
+        "indian"
+      ],
+      "path": "backgrounds_2d/bg_evening_panchayat.png",
+      "source": "Studio Starter Painted Set",
+      "source_url": "local://assets/backgrounds",
+      "license": "Project Original Asset"
+    },
+    {
+      "id": "bg_oga_castle_hill",
+      "name": "Castle Hill",
+      "mood": "castle hill",
+      "tags": [
+        "hill",
+        "mountain",
+        "adventure",
+        "day"
+      ],
+      "path": "backgrounds_2d/bg_oga_castle_hill.png",
+      "source": "OpenGameArt CC0",
+      "source_url": "https://opengameart.org/sites/default/files/Background2Final_0.png",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "bg_oga_sunset",
+      "name": "Sunset",
+      "mood": "sunset evening",
+      "tags": [
+        "sunset",
+        "dusk",
+        "golden",
+        "evening"
+      ],
+      "path": "backgrounds_2d/bg_oga_sunset.png",
+      "source": "OpenGameArt CC0",
+      "source_url": "https://opengameart.org/sites/default/files/sunset_1.png",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "bg_oga_oil_landscape",
+      "name": "Oil Landscape",
+      "mood": "painted meadow",
+      "tags": [
+        "meadow",
+        "nature",
+        "village",
+        "day"
+      ],
+      "path": "backgrounds_2d/bg_oga_oil_landscape.png",
+      "source": "OpenGameArt CC0",
+      "source_url": "https://opengameart.org/sites/default/files/Backdrop_OIl_Sim.png",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "bg_oga_cartoon_00",
+      "name": "Cartoon 00",
+      "mood": "cartoon forest",
+      "tags": [
+        "forest",
+        "cartoon",
+        "trees",
+        "day"
+      ],
+      "path": "backgrounds_2d/bg_oga_cartoon_00.png",
+      "source": "OpenGameArt CC0",
+      "source_url": "https://opengameart.org/sites/default/files/background_1_00.png",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "bg_oga_cartoon_01",
+      "name": "Cartoon 01",
+      "mood": "cartoon hills",
+      "tags": [
+        "mountain",
+        "hills",
+        "cartoon",
+        "nature"
+      ],
+      "path": "backgrounds_2d/bg_oga_cartoon_01.png",
+      "source": "OpenGameArt CC0",
+      "source_url": "https://opengameart.org/sites/default/files/background_1_01.png",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "bg_oga_seamless_hd",
+      "name": "Seamless Hd",
+      "mood": "river valley",
+      "tags": [
+        "river",
+        "valley",
+        "mountain",
+        "nature"
+      ],
+      "path": "backgrounds_2d/bg_oga_seamless_hd.png",
+      "source": "OpenGameArt CC0",
+      "source_url": "https://opengameart.org/sites/default/files/landscape_4.png",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "bg_oga_desert_far",
+      "name": "Desert Far",
+      "mood": "rocky desert",
+      "tags": [
+        "mountain",
+        "desert",
+        "rajasthan"
+      ],
+      "path": "backgrounds_2d/bg_oga_desert_far.png",
+      "source": "OpenGameArt CC0",
+      "source_url": "https://opengameart.org/sites/default/files/rocky-far-mountains_0.png",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "bg_oga_horror_night_01",
+      "name": "Spooky Moonlit Night 01",
+      "mood": "horror night",
+      "tags": [
+        "night",
+        "horror",
+        "moon",
+        "haunted",
+        "dark",
+        "train",
+        "trees"
+      ],
+      "path": "backgrounds_2d/bg_oga_horror_night_01.png",
+      "source": "OpenGameArt CC0 (HalloweenBackgrounds)",
+      "source_url": "https://opengameart.org/sites/default/files/HalloweenBackgrounds.zip",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "bg_oga_horror_night_02",
+      "name": "Spooky Moonlit Night 02",
+      "mood": "horror night",
+      "tags": [
+        "night",
+        "horror",
+        "moon",
+        "haunted",
+        "dark",
+        "train",
+        "trees"
+      ],
+      "path": "backgrounds_2d/bg_oga_horror_night_02.png",
+      "source": "OpenGameArt CC0 (HalloweenBackgrounds)",
+      "source_url": "https://opengameart.org/sites/default/files/HalloweenBackgrounds.zip",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "bg_oga_horror_night_03",
+      "name": "Spooky Moonlit Night 03",
+      "mood": "horror night",
+      "tags": [
+        "night",
+        "horror",
+        "moon",
+        "haunted",
+        "dark",
+        "train",
+        "trees"
+      ],
+      "path": "backgrounds_2d/bg_oga_horror_night_03.png",
+      "source": "OpenGameArt CC0 (HalloweenBackgrounds)",
+      "source_url": "https://opengameart.org/sites/default/files/HalloweenBackgrounds.zip",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "bg_oga_painted_01",
+      "name": "Bg 01",
+      "mood": "painted nature",
+      "tags": [
+        "painted",
+        "nature"
+      ],
+      "path": "backgrounds_2d/bg_oga_painted_01.png",
+      "source": "OpenGameArt CC0 (40 Painted Game Backgrounds)",
+      "source_url": "https://opengameart.org/sites/default/files/40-game-backgrounds-1-painted-style.zip",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "bg_oga_painted_02",
+      "name": "Bg 02",
+      "mood": "painted nature",
+      "tags": [
+        "painted",
+        "nature"
+      ],
+      "path": "backgrounds_2d/bg_oga_painted_02.png",
+      "source": "OpenGameArt CC0 (40 Painted Game Backgrounds)",
+      "source_url": "https://opengameart.org/sites/default/files/40-game-backgrounds-1-painted-style.zip",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "bg_oga_painted_03",
+      "name": "Bg 03",
+      "mood": "painted nature",
+      "tags": [
+        "painted",
+        "nature"
+      ],
+      "path": "backgrounds_2d/bg_oga_painted_03.png",
+      "source": "OpenGameArt CC0 (40 Painted Game Backgrounds)",
+      "source_url": "https://opengameart.org/sites/default/files/40-game-backgrounds-1-painted-style.zip",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "bg_oga_painted_04",
+      "name": "Bg 04",
+      "mood": "painted nature",
+      "tags": [
+        "painted",
+        "nature"
+      ],
+      "path": "backgrounds_2d/bg_oga_painted_04.png",
+      "source": "OpenGameArt CC0 (40 Painted Game Backgrounds)",
+      "source_url": "https://opengameart.org/sites/default/files/40-game-backgrounds-1-painted-style.zip",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "bg_oga_painted_05",
+      "name": "Bg 05",
+      "mood": "painted nature",
+      "tags": [
+        "painted",
+        "nature"
+      ],
+      "path": "backgrounds_2d/bg_oga_painted_05.png",
+      "source": "OpenGameArt CC0 (40 Painted Game Backgrounds)",
+      "source_url": "https://opengameart.org/sites/default/files/40-game-backgrounds-1-painted-style.zip",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "bg_oga_painted_06",
+      "name": "Bg 06",
+      "mood": "painted nature",
+      "tags": [
+        "painted",
+        "nature"
+      ],
+      "path": "backgrounds_2d/bg_oga_painted_06.png",
+      "source": "OpenGameArt CC0 (40 Painted Game Backgrounds)",
+      "source_url": "https://opengameart.org/sites/default/files/40-game-backgrounds-1-painted-style.zip",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "bg_oga_painted_07",
+      "name": "Bg 07",
+      "mood": "painted nature",
+      "tags": [
+        "painted",
+        "nature"
+      ],
+      "path": "backgrounds_2d/bg_oga_painted_07.png",
+      "source": "OpenGameArt CC0 (40 Painted Game Backgrounds)",
+      "source_url": "https://opengameart.org/sites/default/files/40-game-backgrounds-1-painted-style.zip",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "bg_oga_painted_08",
+      "name": "Bg 08",
+      "mood": "painted nature",
+      "tags": [
+        "painted",
+        "nature"
+      ],
+      "path": "backgrounds_2d/bg_oga_painted_08.png",
+      "source": "OpenGameArt CC0 (40 Painted Game Backgrounds)",
+      "source_url": "https://opengameart.org/sites/default/files/40-game-backgrounds-1-painted-style.zip",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "bg_oga_painted_09",
+      "name": "Bg 09",
+      "mood": "painted nature",
+      "tags": [
+        "painted",
+        "nature"
+      ],
+      "path": "backgrounds_2d/bg_oga_painted_09.png",
+      "source": "OpenGameArt CC0 (40 Painted Game Backgrounds)",
+      "source_url": "https://opengameart.org/sites/default/files/40-game-backgrounds-1-painted-style.zip",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "bg_oga_painted_10",
+      "name": "Bg 10",
+      "mood": "painted nature",
+      "tags": [
+        "painted",
+        "nature"
+      ],
+      "path": "backgrounds_2d/bg_oga_painted_10.png",
+      "source": "OpenGameArt CC0 (40 Painted Game Backgrounds)",
+      "source_url": "https://opengameart.org/sites/default/files/40-game-backgrounds-1-painted-style.zip",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "bg_oga_painted_11",
+      "name": "Bg 11",
+      "mood": "painted nature",
+      "tags": [
+        "painted",
+        "nature"
+      ],
+      "path": "backgrounds_2d/bg_oga_painted_11.png",
+      "source": "OpenGameArt CC0 (40 Painted Game Backgrounds)",
+      "source_url": "https://opengameart.org/sites/default/files/40-game-backgrounds-1-painted-style.zip",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "bg_oga_painted_12",
+      "name": "Bg 12",
+      "mood": "painted nature",
+      "tags": [
+        "painted",
+        "nature"
+      ],
+      "path": "backgrounds_2d/bg_oga_painted_12.png",
+      "source": "OpenGameArt CC0 (40 Painted Game Backgrounds)",
+      "source_url": "https://opengameart.org/sites/default/files/40-game-backgrounds-1-painted-style.zip",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "bg_oga_painted_13",
+      "name": "Bg 13",
+      "mood": "painted nature",
+      "tags": [
+        "painted",
+        "nature"
+      ],
+      "path": "backgrounds_2d/bg_oga_painted_13.png",
+      "source": "OpenGameArt CC0 (40 Painted Game Backgrounds)",
+      "source_url": "https://opengameart.org/sites/default/files/40-game-backgrounds-1-painted-style.zip",
+      "license": "CC0 1.0 Public Domain"
+    },
+    {
+      "id": "bg_oga_painted_14",
+      "name": "Bg 14",
+      "mood": "painted nature",
+      "tags": [
+        "painted",
+        "nature"
+      ],
+      "path": "backgrounds_2d/bg_oga_painted_14.png",
+      "source": "OpenGameArt CC0 (40 Painted Game Backgrounds)",
+      "source_url": "https://opengameart.org/sites/default/files/40-game-backgrounds-1-painted-style.zip",
+      "license": "CC0 1.0 Public Domain"
+    }
+  ]
+}

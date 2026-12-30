@@ -30,7 +30,7 @@ REPO_ROOT = SRC_DIR.parent
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from asset_manifest import AssetLibrary, REQUIRED_CATEGORIES, resolve_asset_root
+from asset_manifest import AssetLibrary, REQUIRED_CATEGORIES, load_master_manifest, resolve_asset, resolve_asset_file, resolve_asset_root
 from youtube_metadata import build_youtube_metadata
 
 TELEGRAM_MAX_VIDEO_BYTES = 49_500_000  # 50 MB Bot API limit
@@ -167,8 +167,27 @@ def get_gpu_status() -> Dict[str, Any]:
 
 
 def get_asset_library_status(asset_root: Optional[Path] = None) -> Dict[str, Any]:
-    """Return ready asset count vs total cataloged assets (target 108 across 6 categories)."""
+    """Return ready asset count vs total cataloged assets (preferring 100+ master manifest)."""
     root = asset_root or resolve_asset_root()
+    try:
+        master = load_master_manifest(asset_root=root)
+        sm = master.get("summary", {})
+        c_n = int(sm.get("total_characters", len(master.get("characters", []))))
+        a_n = int(sm.get("total_animations", len(master.get("animations", []))))
+        b_n = int(sm.get("total_backgrounds", len(master.get("backgrounds", []))))
+        if c_n > 0:
+            return {
+                "asset_root": str(root),
+                "ready": c_n + a_n + b_n,
+                "total": max(100, c_n) + a_n + b_n,
+                "per_category": {
+                    "characters": f"{c_n}/100+",
+                    "animations": f"{a_n}",
+                    "backgrounds": f"{b_n}",
+                },
+            }
+    except Exception:
+        pass
     try:
         lib = AssetLibrary.auto_discover(asset_root=root)
         total = sum(len(v) for v in lib.by_category.values())
@@ -263,18 +282,21 @@ def build_cartoon_story_config(
         },
         "characters": {
             "raju": {
+                "role": "hero",
                 "image": raju_img,
                 "voice_ref": str((REPO_ROOT / "assets/voices/raju_ref.wav").resolve()),
                 "cfg_weight": 0.35,
                 "exaggeration": 0.60,
             },
             "meera": {
+                "role": "heroine",
                 "image": meera_img,
                 "voice_ref": str((REPO_ROOT / "assets/voices/meera_ref.wav").resolve()),
                 "cfg_weight": 0.35,
                 "exaggeration": 0.62,
             },
             "seth": {
+                "role": "elder",
                 "image": seth_img,
                 "voice_ref": str((REPO_ROOT / "assets/voices/seth_ref.wav").resolve()),
                 "cfg_weight": 0.30,
@@ -326,6 +348,24 @@ def build_cartoon_story_config(
             },
         ],
     }
+    try:
+        mood = "horror night" if any(k in clean_input.lower() for k in ("ghost", "horror", "bhoot", "chudail", "भूत", "चुड़ैल", "डरावनी")) else "indian village"
+        for cid, role in (("raju", "hero man"), ("meera", "heroine woman saree"), ("seth", "elder tantrik" if "horror" in mood else "elder merchant")):
+            res = resolve_asset(role, mood, "characters", asset_root=root)
+            if res:
+                rp = resolve_asset_file(res["path"], asset_root=root)
+                if rp.exists():
+                    cfg["characters"][cid]["sheet"] = str(rp)
+                    cfg["characters"][cid]["layout"] = res.get("layout", "saral_standard_v1")
+        for sc in cfg["scenes"]:
+            sc_mood = mood if "sc" else "village"
+            bgr = resolve_asset("", sc.get("mood", mood), "backgrounds", asset_root=root)
+            if bgr:
+                bp = resolve_asset_file(bgr["path"], asset_root=root)
+                if bp.exists():
+                    sc["background"] = str(bp)
+    except Exception:
+        pass
     return cfg
 
 
@@ -472,7 +512,7 @@ def handle_message(
         send_telegram_text(bot_token, chat_id, f"🎨 Starting/resuming 108-asset library build in {asset_root}...")
         try:
             subprocess.run(
-                [sys.executable, str(SRC_DIR / "generate_asset_library.py"), "--output-dir", str(asset_root), "--mode", "auto"],
+                [sys.executable, str(SRC_DIR / "fetch_free_assets.py"), "--asset-root", str(asset_root)],
                 check=True,
             )
             info = get_asset_library_status(asset_root=asset_root)

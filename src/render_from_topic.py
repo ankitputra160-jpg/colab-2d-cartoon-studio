@@ -15,7 +15,7 @@ REPO_ROOT = SRC_DIR.parent
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from asset_manifest import AssetLibrary, REQUIRED_CATEGORIES, resolve_asset_root
+from asset_manifest import AssetLibrary, REQUIRED_CATEGORIES, load_master_manifest, resolve_asset, resolve_asset_file, resolve_asset_root
 from telegram_colab_bot import (
     build_cartoon_story_config,
     load_telegram_credentials,
@@ -47,10 +47,16 @@ def build_topic_story_config(
         cfg = build_cartoon_story_config(topic, ratio=ratio, asset_root=root, episode_num=episode_num)
         cfg["language"] = language
         cfg["fps"] = 24
-        for cname, rfile in (("raju", "raju_rig.json"), ("meera", "meera_rig.json")):
-            rp = REPO_ROOT / "assets/rigs" / rfile
-            if rp.exists() and cname in cfg.get("characters", {}):
-                cfg["characters"][cname]["rig_json"] = str(rp.resolve())
+        try:
+            for cname, role in (("raju", "hero man"), ("meera", "heroine woman saree")):
+                res = resolve_asset(role, clean_topic_mood := ("horror night" if "ghost" in topic.lower() or "chudail" in topic.lower() or "भूत" in topic else "village"), "characters", asset_root=root)
+                if res and cname in cfg.get("characters", {}):
+                    sp = resolve_asset_file(res["path"], asset_root=root)
+                    if sp.exists():
+                        cfg["characters"][cname]["sheet"] = str(sp)
+                        cfg["characters"][cname]["layout"] = res.get("layout", "saral_standard_v1")
+        except Exception:
+            pass
         for sc in cfg.get("scenes", []):
             for ln in sc.get("lines", []):
                 if sc["id"] == "scene_03":
@@ -81,10 +87,17 @@ def build_topic_story_config(
         "meera": {"image": meera_img, "voice_ref": str((REPO_ROOT / "assets/voices/meera_ref.wav").resolve()), "cfg_weight": 0.35, "exaggeration": 0.64},
         "seth": {"image": seth_img, "voice_ref": str((REPO_ROOT / "assets/voices/seth_ref.wav").resolve()), "cfg_weight": 0.30, "exaggeration": 0.72},
     }
-    for cname, rfile in (("raju", "raju_rig.json"), ("meera", "meera_rig.json")):
-        rp = REPO_ROOT / "assets/rigs" / rfile
-        if rp.exists():
-            chars[cname]["rig_json"] = str(rp.resolve())
+    try:
+        ep_mood = "horror night" if any(k in clean.lower() for k in ("ghost", "chudail", "horror", "भूत", "चुड़ैल")) else "indian village"
+        for cname, role in (("raju", "hero man"), ("meera", "heroine woman saree"), ("seth", "elder merchant")):
+            res = resolve_asset(role, ep_mood, "characters", asset_root=root)
+            if res:
+                sp = resolve_asset_file(res["path"], asset_root=root)
+                if sp.exists():
+                    chars[cname]["sheet"] = str(sp)
+                    chars[cname]["layout"] = res.get("layout", "saral_standard_v1")
+    except Exception:
+        pass
 
     return {
         "project_name": slug,
@@ -92,7 +105,7 @@ def build_topic_story_config(
         "aspect_ratio": ratio,
         "width": w,
         "height": h,
-        "fps": 24,
+        "fps": 30,
         "anti_reused_content": {
             "episode_id": f"ep_{episode_num:03d}",
             "outfit_palette_shift": "emerald_village",
@@ -168,20 +181,16 @@ def build_topic_story_config(
 
 
 def ensure_assets_ready(asset_root: Path) -> Path:
-    manifest_file = asset_root / "asset_manifest.json"
-    if manifest_file.exists():
+    master_file = asset_root / "assets_manifest.json"
+    if master_file.exists():
         try:
-            lib = AssetLibrary.auto_discover(manifest_path=str(manifest_file), asset_root=asset_root)
-            ready = sum(1 for c in REQUIRED_CATEGORIES for it in lib.by_category.get(c, []) if it.get("ready"))
-            if ready >= 90:
-                return manifest_file
+            m = load_master_manifest(manifest_path=master_file, asset_root=asset_root)
+            if int(m.get("summary", {}).get("total_characters", 0)) >= 100:
+                return master_file
         except Exception:
             pass
-    subprocess.run(
-        [sys.executable, str(SRC_DIR / "generate_asset_library.py"), "--output-dir", str(asset_root), "--mode", "procedural"],
-        check=True,
-    )
-    return manifest_file
+    subprocess.run([sys.executable, str(SRC_DIR / "fetch_free_assets.py"), "--asset-root", str(asset_root)], check=True)
+    return master_file if master_file.exists() else (asset_root / "asset_manifest.json")
 
 
 def render_from_topic(
