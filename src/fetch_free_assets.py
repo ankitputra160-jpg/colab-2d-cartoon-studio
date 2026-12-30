@@ -222,7 +222,7 @@ def _download_cached(
 
 
 def _download_kenney_zip(slug: str, dest_name: str, cache_dir: Path) -> Path:
-    """Resolve Kenney CC0 download link with required Referer header."""
+    """Resolve Kenney CC0 download link via data-download-id endpoint with required Referer."""
     page_url = f"https://kenney.nl/assets/{slug}"
     dest = cache_dir / dest_name
     if dest.exists() and dest.stat().st_size > 10000:
@@ -232,9 +232,15 @@ def _download_kenney_zip(slug: str, dest_name: str, cache_dir: Path) -> Path:
         shutil.copy2(pf, dest)
         return dest
     html = urllib.request.urlopen(urllib.request.Request(page_url, headers=HEADERS), timeout=30).read().decode("utf-8", errors="ignore")
-    m = re.search(r'href="(https://kenney\.nl/media/pages/assets/[^"]+?/download-link/[^"]+)"', html)
-    if not m:
-        m = re.search(r'href="([^"]*download-link[^"]+)"', html)
+    m_id = re.search(r'data-download-id=["\']([^"\']+)["\']', html)
+    if m_id:
+        dl_api = f"https://kenney.nl/download-link/{m_id.group(1)}"
+        raw = urllib.request.urlopen(
+            urllib.request.Request(dl_api, headers={**HEADERS, "Referer": page_url}), timeout=30
+        ).read().decode("utf-8")
+        dl_url = json.loads(raw)["url"]
+        return _download_cached(dl_url, dest_name, cache_dir, referer=page_url)
+    m = re.search(r'href="(https://kenney\.nl/media/pages/assets/[^"]+?/download-link/[^"]+)"', html) or re.search(r'href="([^"]*download-link[^"]+)"', html)
     if not m:
         raise RuntimeError(f"Could not find CC0 download link on {page_url}")
     dl_url = urllib.parse.urljoin(page_url, m.group(1))
