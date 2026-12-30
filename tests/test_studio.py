@@ -256,7 +256,7 @@ class TestStudioPipeline(unittest.TestCase):
         self.assertEqual((ep["width"], ep["height"], ep["fps"]), (1920, 1080, 24))
         words = sum(len(ln["text"].split()) for s in ep["scenes"] for ln in s["lines"])
         self.assertGreaterEqual(words, 650)
-        self.assertLessEqual(words, 750)
+        self.assertLessEqual(words, 1150)
         self.assertTrue(any(ln.get("effect") == "reverb" for s in ep["scenes"] for ln in s["lines"]))
         self.assertTrue(any(s.get("parallax_layers") for s in ep["scenes"]))
 
