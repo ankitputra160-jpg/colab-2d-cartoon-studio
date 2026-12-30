@@ -1,0 +1,175 @@
+{
+  "project_name": "v12_real_art_demo",
+  "language": "hi",
+  "aspect_ratio": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "anti_reused_content": {
+    "episode_id": "v12_showcase",
+    "unique_opening_hook": true,
+    "script_adaptation_rule": "original_real_art_showcase"
+  },
+  "characters": {
+    "raju": {
+      "sheet": "characters_modular/saral_raju_potter.png",
+      "layout": "saral_standard_v1",
+      "voice_ref": "assets/voices/raju_ref.wav",
+      "cfg_weight": 0.35,
+      "exaggeration": 0.62
+    },
+    "meera": {
+      "sheet": "characters_modular/saral_meera_saree.png",
+      "layout": "saral_standard_v1",
+      "voice_ref": "assets/voices/meera_ref.wav",
+      "cfg_weight": 0.35,
+      "exaggeration": 0.64
+    },
+    "chudail": {
+      "sheet": "characters_modular/saral_chudail_train.png",
+      "layout": "saral_standard_v1",
+      "voice_ref": "assets/voices/seth_ref.wav",
+      "cfg_weight": 0.3,
+      "exaggeration": 0.78
+    },
+    "walker": {
+      "sprite_strip": "animations_walk_run/toon_male_walk.json",
+      "image": "assets/characters/char_raju_front.png",
+      "voice_ref": "assets/voices/raju_ref.wav"
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "mood": "indian village morning",
+      "background": "backgrounds_2d/bg_village_morning.png",
+      "camera": {
+        "zoom_start": 1.0,
+        "zoom_end": 1.06,
+        "pan_x": 0.02
+      },
+      "actors": [
+        {
+          "id": "walker",
+          "x": 0.08,
+          "y": 0.9,
+          "scale": 0.38,
+          "facing": "right",
+          "use_sprite_strip": true,
+          "pose": "walk",
+          "walk_speed_x": 0.055
+        },
+        {
+          "id": "raju",
+          "x": 0.35,
+          "y": 0.94,
+          "scale": 0.64,
+          "facing": "right"
+        },
+        {
+          "id": "meera",
+          "x": 0.66,
+          "y": 0.94,
+          "scale": 0.62,
+          "facing": "left"
+        }
+      ],
+      "props": [],
+      "lines": [
+        {
+          "speaker": "raju",
+          "text": "सुबह-सुबह गाँव की सड़क पर चहल-पहल है मीरा! आज रात वाली ट्रेन से हमें शहर पहुँचना है।",
+          "reaction_speaker": "meera",
+          "reaction_emotion": "happy"
+        }
+      ]
+    },
+    {
+      "id": "scene_02",
+      "mood": "sunset golden horror",
+      "background": "backgrounds_2d/bg_oga_sunset.png",
+      "camera": {
+        "zoom_start": 1.02,
+        "zoom_end": 1.07,
+        "pan_x": -0.02
+      },
+      "actors": [
+        {
+          "id": "meera",
+          "x": 0.3,
+          "y": 0.94,
+          "scale": 0.62,
+          "facing": "right"
+        },
+        {
+          "id": "chudail",
+          "x": 0.72,
+          "y": 0.94,
+          "scale": 0.65,
+          "facing": "left",
+          "vanish": {
+            "start_sec": 10.6,
+            "duration_sec": 0.6
+          }
+        }
+      ],
+      "props": [],
+      "lines": [
+        {
+          "speaker": "chudail",
+          "text": "अंधेरे जंगल से आगे कोई नहीं जा सकता! यह रात की आखिरी गाड़ी अब मेरी है!",
+          "effect": "reverb",
+          "reaction_speaker": "meera",
+          "reaction_emotion": "shocked"
+        }
+      ]
+    },
+    {
+      "id": "scene_03",
+      "mood": "train railway night",
+      "background": "backgrounds_2d/bg_indian_train_interior.png",
+      "parallax_layers": [
+        {
+          "image": "backgrounds_2d/bg_oga_horror_night_01.png",
+          "scroll_speed_x": -0.26,
+          "motion_blur": 8,
+          "y": 0.0,
+          "scale_h": 1.0
+        }
+      ],
+      "foreground_overlay": "assets/overlays/train_window_frame.png",
+      "camera": {
+        "zoom_start": 1.0,
+        "zoom_end": 1.05,
+        "pan_x": 0.0
+      },
+      "actors": [
+        {
+          "id": "raju",
+          "x": 0.36,
+          "y": 0.96,
+          "scale": 0.62,
+          "facing": "right",
+          "sitting": true
+        },
+        {
+          "id": "meera",
+          "x": 0.66,
+          "y": 0.96,
+          "scale": 0.6,
+          "facing": "left",
+          "sitting": true
+        }
+      ],
+      "props": [],
+      "lines": [
+        {
+          "speaker": "meera",
+          "text": "राजू, बाहर देखो! सच की रोशनी से हर अंधेरा गायब हो गया!",
+          "reaction_speaker": "raju",
+          "reaction_emotion": "happy"
+        }
+      ]
+    }
+  ]
+}

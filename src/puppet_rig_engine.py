@@ -204,24 +204,31 @@ def solve_fk_skeleton(
     leg_L = mat_mul(hips, mat2d(skel["hip_L"][0], skel["hip_L"][1], pose_vals.get("leg_L", 0.0)))
     leg_R = mat_mul(hips, mat2d(skel["hip_R"][0], skel["hip_R"][1], pose_vals.get("leg_R", 0.0)))
     leg_u_len = float(skel.get("leg_upper_len", 160.0))
+    knee_L_vec = skel.get("knee_L_vec", [0.0, leg_u_len])
+    knee_R_vec = skel.get("knee_R_vec", [0.0, leg_u_len])
     knee_ang_L = max(-10.0, -pose_vals.get("leg_L", 0.0) * 0.45) if pose_vals.get("leg_L", 0.0) > 5.0 else 0.0
     knee_ang_R = max(-10.0, -pose_vals.get("leg_R", 0.0) * 0.45) if pose_vals.get("leg_R", 0.0) > 5.0 else 0.0
-    if pose_vals.get("leg_L", 0.0) < -30.0:  # Sit bend at knee
+    if pose_vals.get("leg_L", 0.0) < -30.0:
         knee_ang_L = 75.0
         knee_ang_R = 72.0
-    leg_lower_L = mat_mul(leg_L, mat2d(0.0, leg_u_len, knee_ang_L))
-    leg_lower_R = mat_mul(leg_R, mat2d(0.0, leg_u_len, knee_ang_R))
+    leg_lower_L = mat_mul(leg_L, mat2d(float(knee_L_vec[0]), float(knee_L_vec[1]), knee_ang_L))
+    leg_lower_R = mat_mul(leg_R, mat2d(float(knee_R_vec[0]), float(knee_R_vec[1]), knee_ang_R))
 
     torso = mat_mul(hips, mat2d(0.0, 0.0, pose_vals.get("torso", 0.0)))
     head = mat_mul(torso, mat2d(skel["neck"][0], skel["neck"][1], pose_vals.get("head", 0.0)))
 
+    elbow_L_vec = skel.get("elbow_L_vec", [0.0, skel["upper_arm_len"]])
+    elbow_R_vec = skel.get("elbow_R_vec", [0.0, skel["upper_arm_len"]])
+    wrist_L_vec = skel.get("wrist_L_vec", [0.0, skel["forearm_len"]])
+    wrist_R_vec = skel.get("wrist_R_vec", [0.0, skel["forearm_len"]])
+
     ua_L = mat_mul(torso, mat2d(skel["shoulder_L"][0], skel["shoulder_L"][1], pose_vals.get("ua_L", 12.0)))
-    fa_L = mat_mul(ua_L, mat2d(0.0, skel["upper_arm_len"], pose_vals.get("fa_L", -10.0)))
-    hand_L = mat_mul(fa_L, mat2d(0.0, skel["forearm_len"], 0.0))
+    fa_L = mat_mul(ua_L, mat2d(float(elbow_L_vec[0]), float(elbow_L_vec[1]), pose_vals.get("fa_L", -10.0)))
+    hand_L = mat_mul(fa_L, mat2d(float(wrist_L_vec[0]), float(wrist_L_vec[1]), 0.0))
 
     ua_R = mat_mul(torso, mat2d(skel["shoulder_R"][0], skel["shoulder_R"][1], pose_vals.get("ua_R", -12.0)))
-    fa_R = mat_mul(ua_R, mat2d(0.0, skel["upper_arm_len"], pose_vals.get("fa_R", 10.0)))
-    hand_R = mat_mul(fa_R, mat2d(0.0, skel["forearm_len"], 0.0))
+    fa_R = mat_mul(ua_R, mat2d(float(elbow_R_vec[0]), float(elbow_R_vec[1]), pose_vals.get("fa_R", 10.0)))
+    hand_R = mat_mul(fa_R, mat2d(float(wrist_R_vec[0]), float(wrist_R_vec[1]), 0.0))
 
     return {
         "hips": hips,
@@ -334,8 +341,26 @@ def _load_layout_spec(layout_name: str) -> Dict[str, Any]:
     return spec
 
 
-def _detect_saral_eye_anchor(head_im: Image.Image) -> Tuple[Optional[Tuple[float, float]], Optional[Tuple[int, int, int]]]:
-    """Locate interior transparent eye-cutout centroid inside central face + median skin color."""
+def _limb_anchors(im: Image.Image, inset_px: float = 5.0) -> Tuple[Tuple[float, float], Tuple[float, float]]:
+    """Return (top_pivot_xy, bottom_attach_offset_dx_dy) computed from tight opaque limb pixels."""
+    arr = np.array(im.convert("RGBA"))[..., 3] > 60
+    h, w = arr.shape
+    ys, xs = np.where(arr)
+    if len(ys) < 10:
+        return ((w * 0.5, h * 0.15), (0.0, h * 0.72))
+    top_band = ys <= (ys.min() + max(4, int(h * 0.16)))
+    bot_band = ys >= (ys.max() - max(4, int(h * 0.16)))
+    px = float(xs[top_band].mean())
+    py = float(ys[top_band].mean()) + inset_px * 0.4
+    bx = float(xs[bot_band].mean())
+    by = float(ys[bot_band].mean()) - inset_px
+    return ((px, py), (bx - px, max(12.0, by - py)))
+
+
+def _detect_saral_eye_anchor(
+    head_im: Image.Image,
+) -> Tuple[Optional[Tuple[float, float]], Optional[Tuple[Tuple[float, float], Tuple[float, float]]], Optional[Tuple[int, int, int]]]:
+    """Locate interior eye-cutout left/right centers + median skin RGB."""
     arr = np.array(head_im.convert("RGBA"))
     h, w = arr.shape[:2]
     a = arr[..., 3] > 50
@@ -345,14 +370,24 @@ def _detect_saral_eye_anchor(head_im: Image.Image) -> Tuple[Optional[Tuple[float
     has_rt = np.maximum.accumulate(a[:, ::-1], axis=1)[:, ::-1]
     holes = (~a) & has_up & has_dn & has_lt & has_rt
 
-    # Restrict strictly to face eye-zone so long hair side gaps don't pull centroid off-face
     band = np.zeros_like(holes)
-    band[int(h * 0.28):int(h * 0.66), int(w * 0.24):int(w * 0.78)] = True
+    band[int(h * 0.28):int(h * 0.64), int(w * 0.18):int(w * 0.82)] = True
     eh = holes & band
     ys, xs = np.where(eh)
-    eye_pt = (float(xs.mean()), float(ys.mean())) if len(ys) >= 20 else None
+    eye_mid = None
+    eye_pair = None
+    if len(ys) >= 16:
+        mid_x = float(xs.mean())
+        left_m = xs < mid_x
+        right_m = xs >= mid_x
+        if np.any(left_m) and np.any(right_m):
+            lx, ly = float(xs[left_m].mean()), float(ys[left_m].mean())
+            rx, ry = float(xs[right_m].mean()), float(ys[right_m].mean())
+            eye_pair = ((lx, ly), (rx, ry))
+            eye_mid = ((lx + rx) * 0.5, (ly + ry) * 0.5)
+        else:
+            eye_mid = (mid_x, float(ys.mean()))
 
-    # Median warm skin RGB for synthesizing fallback eyelids when missing (e.g., Witch)
     rgb = arr[..., :3].astype(np.float32)
     lum = rgb.mean(axis=-1)
     skin_mask = a & (lum > 90) & (lum < 245) & (rgb[..., 0] >= rgb[..., 2] - 4)
@@ -360,7 +395,7 @@ def _detect_saral_eye_anchor(head_im: Image.Image) -> Tuple[Optional[Tuple[float
     if int(skin_mask.sum()) > 30:
         med = np.median(rgb[skin_mask], axis=0)
         skin_rgb = (int(med[0]), int(med[1]), int(med[2]))
-    return eye_pt, skin_rgb
+    return eye_mid, eye_pair, skin_rgb
 
 
 def _warp_and_composite_arr(
@@ -526,17 +561,53 @@ class PuppetRigRenderer:
             leg_l_h = ll.height if ll else 80.0
             hips_y = -(leg_l_h * 0.65)
 
-        ua_im = raw_crops.get("upper_arm_L") or raw_crops.get("upper_arm_R")
-        fa_im = raw_crops.get("forearm_L") or raw_crops.get("forearm_R")
-        ua_len = (ua_im.height * 0.78) if ua_im else bh * 0.30
-        fa_len = (fa_im.height * 0.78) if fa_im else bh * 0.28
+        # Register torso, head, hair first cleanly
+        bp = piv_spec.get("body", [0.50, 0.92])
+        self._register_part("torso", body_im, (bw * bp[0], bh * bp[1]))
+        hp = piv_spec.get("head", [0.50, 0.84])
+        self._register_part("head", head_im, (hw * hp[0], hh * hp[1]))
 
-        # Torso bottom rests at hips; shoulders sit below neck stub
-        sh_y = -bh * (0.76 if self.mode == "saral" else 0.78)
-        sh_x = bw * (0.34 if not is_robe_rig else 0.26)
-        neck_y = -bh * (0.87 if self.mode == "saral" else 0.90)
-        hip_dx = bw * (0.19 if not is_robe_rig else 0.16)
+        if raw_crops.get("hair_back") is not None:
+            hb = raw_crops["hair_back"]
+            self._register_part("hair_back", hb, (hb.width * 0.5, hb.height * 0.80))
+        if raw_crops.get("hair_front") is not None:
+            hf = raw_crops["hair_front"]
+            self._register_part("hair_front", hf, (hf.width * 0.5, hf.height * 0.78))
 
+        # Auto-compute exact top/distal anchors on arms, hands, and legs so every joint snaps seamlessly!
+        limb_vecs: Dict[str, Tuple[float, float]] = {}
+        for k in ("upper_arm_L", "upper_arm_R", "forearm_L", "forearm_R"):
+            im = raw_crops.get(k) or raw_crops.get(k.replace("_R", "_L")) or raw_crops.get(k.replace("_L", "_R"))
+            if im is not None:
+                top_p, dist_v = _limb_anchors(im, inset_px=6.0)
+                self._register_part(k, im, top_p)
+                limb_vecs[k] = dist_v
+
+        for hname in HAND_POSES:
+            im = raw_crops.get(f"hand_{hname}") or raw_crops.get("hand_open") or raw_crops.get("hand_fist")
+            if im is not None:
+                top_p, _ = _limb_anchors(im, inset_px=4.0)
+                self._register_part(f"hand_{hname}", im, top_p)
+
+        for side in ("L", "R"):
+            uk, lk = f"leg_upper_{side}", f"leg_lower_{side}"
+            uim, lim = raw_crops.get(uk), raw_crops.get(lk)
+            if uim is not None:
+                top_p, dist_v = _limb_anchors(uim, inset_px=8.0)
+                self._register_part(uk, uim, top_p)
+                limb_vecs[uk] = dist_v
+            if lim is not None:
+                top_p, _ = _limb_anchors(lim, inset_px=6.0)
+                self._register_part(lk, lim, top_p)
+
+        ua_len = limb_vecs.get("upper_arm_L", (0.0, bh * 0.30))[1]
+        fa_len = limb_vecs.get("forearm_L", (0.0, bh * 0.28))[1]
+
+        # Shoulders tucked slightly inward inside torso shoulder cuffs so zero shoulder gap occurs
+        sh_y = -bh * (0.74 if self.mode == "saral" else 0.78)
+        sh_x = bw * (0.28 if not is_robe_rig else 0.22)
+        neck_y = -bh * (0.85 if self.mode == "saral" else 0.90)
+        hip_dx = bw * (0.18 if not is_robe_rig else 0.15)
         ref_h = abs(hips_y) + bh * 0.88 + hh * 0.90
         self.is_robe_rig = is_robe_rig
 
@@ -552,61 +623,28 @@ class PuppetRigRenderer:
                 "shoulder_R": [float(sh_x), float(sh_y)],
                 "upper_arm_len": float(ua_len),
                 "forearm_len": float(fa_len),
-                "leg_upper_len": float(leg_u_h * 0.82),
+                "leg_upper_len": float(limb_vecs.get("leg_upper_L", (0.0, leg_u_h * 0.82))[1]),
+                "elbow_L_vec": list(limb_vecs.get("upper_arm_L", (0.0, ua_len))),
+                "elbow_R_vec": list(limb_vecs.get("upper_arm_R", (0.0, ua_len))),
+                "wrist_L_vec": list(limb_vecs.get("forearm_L", (0.0, fa_len))),
+                "wrist_R_vec": list(limb_vecs.get("forearm_R", (0.0, fa_len))),
+                "knee_L_vec": list(limb_vecs.get("leg_upper_L", (0.0, leg_u_h * 0.82))),
+                "knee_R_vec": list(limb_vecs.get("leg_upper_R", (0.0, leg_u_h * 0.82))),
                 "hip_L": [-float(hip_dx), 0.0],
                 "hip_R": [float(hip_dx), 0.0],
             },
         }
         self.meta["rigby2d_export"] = export_to_rigby2d_json(self.meta)
 
-        # Register torso, head, hair
-        bp = piv_spec.get("body", [0.50, 0.92])
-        self._register_part("torso", body_im, (bw * bp[0], bh * bp[1]))
-        hp = piv_spec.get("head", [0.50, 0.84])
-        self._register_part("head", head_im, (hw * hp[0], hh * hp[1]))
-
-        if raw_crops.get("hair_back") is not None:
-            hb = raw_crops["hair_back"]
-            self._register_part("hair_back", hb, (hb.width * 0.5, hb.height * 0.25))
-        if raw_crops.get("hair_front") is not None:
-            hf = raw_crops["hair_front"]
-            self._register_part("hair_front", hf, (hf.width * 0.5, hf.height * 0.65))
-
-        # Register arms & hands
-        for k in ("upper_arm_L", "upper_arm_R", "forearm_L", "forearm_R"):
-            im = raw_crops.get(k) or raw_crops.get(k.replace("_R", "_L")) or raw_crops.get(k.replace("_L", "_R"))
-            if im is not None:
-                pv = piv_spec.get(k, [0.50, 0.16])
-                self._register_part(k, im, (im.width * pv[0], im.height * pv[1]))
-
-        for hname in HAND_POSES:
-            im = raw_crops.get(f"hand_{hname}") or raw_crops.get("hand_open") or raw_crops.get("hand_fist")
-            if im is not None:
-                pv = piv_spec.get(f"hand_{hname}", [0.50, 0.22])
-                self._register_part(f"hand_{hname}", im, (im.width * pv[0], im.height * pv[1]))
-
-        # Register legs (upper + lower)
-        for side in ("L", "R"):
-            uk = f"leg_upper_{side}"
-            lk = f"leg_lower_{side}"
-            uim = raw_crops.get(uk)
-            lim = raw_crops.get(lk)
-            if uim is not None:
-                pv = piv_spec.get(uk, [0.50, 0.16])
-                self._register_part(uk, uim, (uim.width * pv[0], uim.height * pv[1]))
-            if lim is not None:
-                pv = piv_spec.get(lk, [0.45, 0.14])
-                self._register_part(lk, lim, (lim.width * pv[0], lim.height * pv[1]))
-
-        # Eye parts + hole detection for face-locked blink/gaze/mouth visemes
-        eye_pt, skin_med = _detect_saral_eye_anchor(head_im)
+        eye_pt, eye_pair, skin_med = _detect_saral_eye_anchor(head_im)
         self.saral_has_cutout_eyes = eye_pt is not None and raw_crops.get("eye_ball") is not None
+        self.face_eye_pair = eye_pair
         if eye_pt is not None:
             ex, ey = eye_pt
         else:
             ex, ey = hw * 0.50, hh * 0.48
         self.face_eye_xy = (ex, ey)
-        self.face_mouth_xy = (ex, min(hh * 0.86, ey + hh * 0.20))
+        self.face_mouth_xy = (ex, min(hh * 0.84, ey + hh * 0.22))
 
         if raw_crops.get("eye_white") is not None:
             ew = raw_crops["eye_white"]
@@ -655,7 +693,7 @@ class PuppetRigRenderer:
         base_h = float(self.meta.get("reference_height_px", 780.0))
         scale = max(0.12, scale_px_h / base_h)
         cw = max(180, int(round(920 * scale)))
-        ch = max(220, int(round(980 * scale)))
+        ch = max(240, int(round(1180 * scale)))
         root_x, root_y = cw * 0.5, ch * 0.94
 
         pose_vals = sample_preset_pose(preset_name, t_sec, talk_energy=talk_energy)
@@ -671,7 +709,10 @@ class PuppetRigRenderer:
         # Back-to-front hierarchical render order
         head_m = bones["head"]
         if "hair_back" in self.part_arrs:
-            _draw("hair_back", head_m)
+            hb_im = self.parts["hair_back"]
+            if hb_im.height >= hb_im.width * 0.45:
+                hpx_b = self.pivots["head"][1]
+                _draw("hair_back", mat_mul(head_m, (0.92, 0.0, 0.0, 0.0, 0.92, -hpx_b * 0.10)))
 
         # Left arm (far arm)
         _draw("upper_arm_L", bones["upper_arm_L"])
@@ -715,31 +756,45 @@ class PuppetRigRenderer:
             mouth_dx, mouth_dy = mx - hpx, my - hpy
 
             # 1. Cutout eyes behind Saral face mask
+            eye_sep_px = (
+                abs(self.face_eye_pair[1][0] - self.face_eye_pair[0][0])
+                if getattr(self, "face_eye_pair", None)
+                else self.parts["head"].width * 0.28
+            )
             if "eye_white" in self.part_arrs:
-                _draw("eye_white", mat_mul(head_m, (1.0, 0.0, eye_dx, 0.0, 1.0, eye_dy)))
+                ew_im = self.parts["eye_white"]
+                ew_sx = min(0.85, (eye_sep_px * 1.48) / max(ew_im.width, 1))
+                _draw("eye_white", mat_mul(head_m, (ew_sx, 0.0, eye_dx, 0.0, 0.88, eye_dy)))
             if "eye_ball" in self.part_arrs:
-                sep = max(14.0, self.parts["head"].width * 0.14)
-                gaze_x = math.sin(t_sec * 1.3) * 2.5 if eye_state == "open" else 0.0
-                _draw("eye_ball", mat_mul(head_m, (1.0, 0.0, eye_dx - sep + gaze_x, 0.0, 1.0, eye_dy)))
-                _draw("eye_ball", mat_mul(head_m, (1.0, 0.0, eye_dx + sep + gaze_x, 0.0, 1.0, eye_dy)))
+                gaze_x = math.sin(t_sec * 1.3) * 1.8 if eye_state == "open" else 0.0
+                if getattr(self, "face_eye_pair", None):
+                    (lx, ly), (rx, ry) = self.face_eye_pair
+                    _draw("eye_ball", mat_mul(head_m, (1.05, 0.0, (lx - hpx) + gaze_x, 0.0, 1.05, ly - hpy)))
+                    _draw("eye_ball", mat_mul(head_m, (1.05, 0.0, (rx - hpx) + gaze_x, 0.0, 1.05, ry - hpy)))
+                else:
+                    sep = max(14.0, self.parts["head"].width * 0.13)
+                    _draw("eye_ball", mat_mul(head_m, (1.05, 0.0, eye_dx - sep + gaze_x, 0.0, 1.05, eye_dy)))
+                    _draw("eye_ball", mat_mul(head_m, (1.05, 0.0, eye_dx + sep + gaze_x, 0.0, 1.05, eye_dy)))
 
             # 2. Face head shell
             _draw("head", head_m)
 
             # 3. Blinking eyelid overlay when eyes blink/closed
             if eye_state in ("blink", "closed") and "eye_lid" in self.part_arrs:
+                el_im = self.parts["eye_lid"]
+                el_sx = min(0.82, (eye_sep_px * 1.42) / max(el_im.width, 1))
                 blink_sy = 0.65 if eye_state == "blink" else 1.0
-                _draw("eye_lid", mat_mul(head_m, (0.95, 0.0, eye_dx, 0.0, blink_sy, eye_dy)))
+                _draw("eye_lid", mat_mul(head_m, (el_sx, 0.0, eye_dx, 0.0, blink_sy, eye_dy)))
 
             # 4. Expressive eyebrows
             brow_key = f"brow_{eye_state if eye_state in EYE_STATES else 'open'}"
             if brow_key in self.part_arrs:
-                brow_dy = eye_dy - max(16.0, self.parts["head"].height * 0.10)
-                _draw(brow_key, mat_mul(head_m, (1.0, 0.0, eye_dx, 0.0, 1.0, brow_dy)))
+                brow_dy = eye_dy - max(15.0, self.parts["head"].height * 0.10)
+                _draw(brow_key, mat_mul(head_m, (0.90, 0.0, eye_dx, 0.0, 0.90, brow_dy)))
 
-            # 5. Front hair / Witch hat
+            # 5. Front hair / Witch hat resting above forehead
             if "hair_front" in self.part_arrs:
-                _draw("hair_front", mat_mul(head_m, (1.0, 0.0, 0.0, 0.0, 1.0, -self.parts["head"].height * 0.25)))
+                _draw("hair_front", mat_mul(head_m, (0.92, 0.0, 0.0, 0.0, 0.92, -hpy * 0.56)))
 
             # 6. Face-locked Rhubarb Mouth Viseme
             m_key = f"mouth_{viseme if viseme in MOUTH_VISEMES else 'X'}"
