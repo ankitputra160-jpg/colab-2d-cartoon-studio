@@ -368,14 +368,19 @@ def fetch_and_build_all(
     print("[1/6] Fetching Saral Toons FREE Indian modular characters...")
     saral_sheets: Dict[str, Image.Image] = {}
     saral_info_map: Dict[str, Dict[str, Any]] = {}
+    consecutive_fail = 0
     for idx, item in enumerate(SARAL_FREE_CHARACTERS):
         cid = item["id"]
         out_png = chars_dir / f"{cid}.png"
         if not out_png.exists():
+            if consecutive_fail >= 2:
+                break
             try:
                 raw_p = _download_cached(item["url"], f"{cid}_raw.png", cache_dir, referer=item["page"], probe_names=item["probe_names"])
                 _standardize_saral_png(raw_p, out_png)
+                consecutive_fail = 0
             except Exception as exc:
+                consecutive_fail += 1
                 print(f"  [WARN] {cid} download skipped ({exc}); using fallback variant if needed")
                 continue
         saral_sheets[cid] = Image.open(out_png).convert("RGBA")
@@ -438,10 +443,11 @@ def fetch_and_build_all(
         ("saral_hari_farmer", "saral_sam_shorts", "saral_sam_pant", "terracotta_potter", "Hari (Farmer Youth)", "male", "young_adult", "indian_village", ["farmer", "man", "villager", "indian"]),
         ("saral_sunita_teacher", "saral_rekha", "saral_riya", "sky_school", "Sunita Madam (School Teacher)", "female", "adult", "indian_town", ["teacher", "woman", "school", "indian"]),
     ]
-    for ridx, (new_id, h_id, b_id, pal, name, gender, age, genre, tags) in enumerate(saral_remix_specs):
+    any_saral_key = next(iter(saral_sheets.keys()), None)
+    for ridx, (new_id, h_id, b_id, pal, name, gender, age, genre, tags) in enumerate(saral_remix_specs if any_saral_key else []):
         out_png = chars_dir / f"{new_id}.png"
-        h_key = h_id if h_id in saral_sheets else "saral_witch_hat"
-        b_key = b_id if b_id in saral_sheets else "saral_witch_hat"
+        h_key = h_id if h_id in saral_sheets else any_saral_key
+        b_key = b_id if b_id in saral_sheets else any_saral_key
         if not out_png.exists():
             mixed = oswap.mix_saral_characters(saral_sheets[h_key], saral_sheets[b_key], saral_regions, palette_name=pal)
             mixed.save(out_png, format="PNG")
@@ -595,7 +601,8 @@ def fetch_and_build_all(
         eye_list = _ls("PNG/Face/Eyes/")
         brow_list = _ls("PNG/Face/Eyebrows/black") + _ls("PNG/Face/Eyebrows/brown")
 
-        for kidx in range(30):
+        kenney_target = 30 if len(saral_sheets) >= 5 else 72
+        for kidx in range(kenney_target):
             cid = f"kenney_mod_{kidx + 1:02d}"
             out_png = chars_dir / f"{cid}.png"
             tint = skin_tints[kidx % len(skin_tints)]
@@ -672,7 +679,8 @@ def fetch_and_build_all(
         outfit_pal = [(220, 90, 45), (42, 130, 195), (56, 158, 92), (180, 52, 85), (218, 165, 38), (92, 72, 178), (36, 150, 145), (125, 62, 52)]
         hair_pal = [(35, 28, 25), (65, 42, 28), (110, 110, 115), (25, 25, 35)]
 
-        for ridx in range(16):
+        rgs_target = 16 if len(saral_sheets) >= 5 else 24
+        for ridx in range(rgs_target):
             cid = f"rgs_mod_{ridx + 1:02d}"
             out_png = chars_dir / f"{cid}.png"
             if not out_png.exists():
